@@ -361,32 +361,17 @@ namespace MuPDF.NET
         }
 
         /// <summary>
-        /// Convert a positive integer to an alphabetic sequence (legacy <c>Integer2Letter</c>: 0→A, 1→B, …).
+        /// Convert a positive integer to an alphabetic sequence (PDF page labels: 0→A, …, 25→Z, 26→AA, 27→BB).
         /// </summary>
         public static string IntegerToLetter(int i) => Integer2Letter(i);
 
         /// <inheritdoc cref="IntegerToLetter"/>
         public static string Integer2Letter(int i)
         {
+            // PDF 1.7 12.4.2: A–Z, then AA–ZZ, then AAA–ZZZ, …
             const string ls = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            int n = 1;
-            int a = i;
-            while (Math.Pow(26, n) <= a)
-            {
-                a -= (int)Math.Pow(26, n);
-                n++;
-            }
-
-            string result = "";
-            for (int j = n - 1; j >= 0; j--)
-            {
-                int power = (int)Math.Pow(26, j);
-                int f = a / power;
-                int g = a % power;
-                result += ls[f];
-                a = g;
-            }
-            return result;
+            int count = Math.DivRem(i, 26, out int index);
+            return new string(ls[index], count + 1);
         }
 
         /// <summary>Convert a positive integer to a Roman numeral (legacy <c>Integer2Roman</c>).</summary>
@@ -1252,9 +1237,8 @@ namespace MuPDF.NET
                 ["blocks"] = Constants.TextFlagsBlocks,
             };
             option = (option ?? "text").ToLowerInvariant();
-            Debug.Assert(formats.ContainsKey(option));
             if (!formats.ContainsKey(option))
-                option = "text";
+                throw new ValueErrorException($"unrecognized option: '{option}'");
             if (flags == null)
                 flags = formats[option];
             // page,
@@ -1336,7 +1320,7 @@ namespace MuPDF.NET
             };
             option = (option ?? "text").ToLowerInvariant();
             if (!formats.ContainsKey(option))
-                option = "text";
+                throw new ValueErrorException($"unrecognized option: '{option}'");
             if (flags == null)
                 flags = formats[option];
 
@@ -2828,6 +2812,10 @@ namespace MuPDF.NET
         /// <summary>
         /// Find tables on a page (MuPDF.NET <c>Utils.GetTables</c>).
         /// </summary>
+        /// <param name="strategy"><c>"lines"</c>, <c>"lines_strict"</c>, or <c>"text"</c>. Selects the line grid; does not turn layout analysis off.</param>
+        /// <param name="use_layout">When true (default), layout analysis gates or completes line-based detection. Pass false for line-based detection only.</param>
+        /// <param name="union">When true, fuse layout table grids with line-based candidates. Off by default.</param>
+        /// <param name="refine">When true, refine each table's cell grid and attach span placements. Off by default.</param>
         public static List<Table> GetTables(
             Page page,
             Rect clip = null,

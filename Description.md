@@ -1,6 +1,6 @@
 ## About
 
-**MuPDF.NET** 4.1 adds **.NET** bindings and abstractions to [MuPDF](https://mupdf.com) **1.28.6**, matching [PyMuPDF](https://pymupdf.io) 2.1.
+**MuPDF.NET** 4.2 adds **.NET** bindings and abstractions to [MuPDF](https://mupdf.com) **1.28.6**, matching [PyMuPDF](https://pymupdf.io) 2.2.
 
 Programs written in any .NET language (C#, Visual Basic .NET, F#) use the same API shape as PyMuPDF.
 
@@ -20,7 +20,7 @@ This is an optional, but **highly recommended**, step to enhance your solution b
 In your project folder do the following:
 
 - `dotnet msbuild -t:MuPDFNetSetupLayoutPython` (Python 3.11+ on `PATH`) 
-- creates a per-user venv and pip-installs **PyMuPDF** `pymupdf==2.1` (the worker; layout is `pymupdf.layout` in that package) plus the empty stub `pymupdf-layout==2.1`
+- creates a per-user venv and pip-installs **PyMuPDF** `pymupdf==2.2` (the worker; layout is `pymupdf.layout` in that package) plus the empty stub `pymupdf-layout==2.2`
 - This will include [PyMuPDF](https://pymupdf.io) in your solution, with [its own license conditions](https://pymupdf.io/licensing)
 - Check with `dotnet msbuild -t:MuPDFNetVerifyLayoutPython`
 - Full steps: [MuPDF.NET README — Layout analysis](https://github.com/ArtifexSoftware/MuPDF.NET#layout-analysis-optional).
@@ -34,7 +34,7 @@ With Layout enabled discover superior results when converting documents to Markd
 
 ## Office Files 
 
-See the separate commercial package [MuPDF.NET.Office](https://mupdf.com/mupdf-dotnet/office) **2.1.0** ([NuGet](https://www.nuget.org/packages/MuPDF.NET.Office)) for Office (DOC/DOCX, XLS/XLSX, PPT/PPTX) and HWP/HWPX file support.
+See the separate commercial package [MuPDF.NET.Office](https://mupdf.com/mupdf-dotnet/office) **2.2.0** ([NuGet](https://www.nuget.org/packages/MuPDF.NET.Office)) for Office (DOC/DOCX, XLS/XLSX, PPT/PPTX) and HWP/HWPX file support.
 
 Try a [free 60 day Office trial](https://mupdf.com/mupdf-dotnet/office/try).
 

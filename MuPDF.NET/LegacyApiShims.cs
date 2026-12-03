@@ -251,6 +251,13 @@ namespace MuPDF.NET
             return ((float)spareHeight, (float)scale);
         }
 
+        /// <summary>
+        /// Find tables on this page. Same parameters as <see cref="Utils.GetTables"/>.
+        /// </summary>
+        /// <param name="strategy"><c>"lines"</c>, <c>"lines_strict"</c>, or <c>"text"</c>. Selects the line grid; does not turn layout analysis off.</param>
+        /// <param name="use_layout">When true (default), layout analysis gates or completes line-based detection. Pass false for line-based detection only.</param>
+        /// <param name="union">When true, fuse layout table grids with line-based candidates. Off by default.</param>
+        /// <param name="refine">When true, refine each table's cell grid and attach span placements. Off by default.</param>
         public List<Table> GetTables(
             Rect clip = null,
             string vertical_strategy = "lines",

@@ -2,6 +2,17 @@
 
 Notable changes in each MuPDF.NET release.
 
+### [4.2.0] - 2026-12-02
+
+- Built on MuPDF **1.28.6**. Ported from [PyMuPDF](https://pypi.org/project/pymupdf/) **2.2**.
+- `Document.GetFormFields()` returns a `FormFields` synopsis of the PDF AcroForm (repair, CSV/JSON round-trip, field values).
+- `Page.SearchForFuzzy` finds approximate text with edit distance and hit quads.
+- TOC destinations use crop-box `Y1` (`SetToc` / `SetTocItem`). `DeletePages(from, to)` accepts negative page numbers. `ConvertToPdf` keeps links when the range does not start at page 0.
+- Tables: `Extract` keeps decimals such as `0.74`, `lines_strict` ignores opaque fill+stroke frames, ligature cells with empty bboxes, and clean Markdown keeps hyphens and line breaks.
+- `RemoveRotation` keeps Square and Circle annotations. Letter page labels continue `AA`, `BB` after `Z`. Unknown `GetText` options raise instead of falling back to `"text"`.
+- Optional layout analysis uses pymupdf **2.2**.
+- Office and HWP files: [MuPDF.NET.Office](https://www.nuget.org/packages/MuPDF.NET.Office) **2.2.0**.
+
 ### [4.1.2] - 2026-11-27
 
 - Layout analysis is switched with `MuPDF4LLM` in the same namespace as `Document` (`using MuPDF.NET;`): `SetLayout`, `LayoutEnabled`, `LayoutAvailable`, `SetLayoutProvider`.

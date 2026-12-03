@@ -26,7 +26,7 @@ namespace MuPDF.NET
         internal mupdf.PdfAnnot NativeWidget => _nativeWidget;
 
         // Values used when building a new widget before add_widget).
-        internal WidgetType InsertFieldType { get; private set; } = WidgetType.Unknown;
+        internal WidgetType InsertFieldType { get; set; } = WidgetType.Unknown;
         internal string InsertFieldName { get; private set; }
         internal string InsertFieldValue { get; private set; }
         internal bool? InsertFieldValueBool { get; private set; }
@@ -435,7 +435,23 @@ namespace MuPDF.NET
         }
 
         /// <summary>PDF object xref of this widget.</summary>
-        public int Xref => _insertMode ? 0 : _xref;
+        public int Xref
+        {
+            get => _xref;
+            set => _xref = value;
+        }
+
+        /// <summary>0-based page number for form-field synopsis widgets; null when the widget lives on a template.</summary>
+        public int? PageNumber { get; set; }
+
+        /// <summary>Template object xref when the widget lives on a /Template (form-field synopsis).</summary>
+        public int? TemplateXref { get; set; }
+
+        /// <summary>Parent field xref, or 0 if none (form-field synopsis).</summary>
+        public int ParentXref { get; set; }
+
+        /// <summary>Button on-state name for checkbox/radio (form-field synopsis).</summary>
+        public string BtnOnState { get; set; }
 
         /// <summary>Check if field is read only.</summary>
         public bool IsReadOnly => (FieldFlags & 1) != 0;

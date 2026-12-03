@@ -285,12 +285,15 @@ namespace MuPDF.NET
         /// <summary>Legacy name for <see cref="ExtractXml"/>.</summary>
         public string ExtractXML() => ExtractXml();
 
-        private void _getNewBlockList(Dictionary<string, object> page_dict, bool raw)
+        private void _getNewBlockList(Dictionary<string, object> page_dict, int raw)
         {
             JM_make_textpage_dict(NativeStextPage, page_dict, raw);
         }
 
-        private Dictionary<string, object> _textpage_dict(bool raw = false)
+        internal Dictionary<string, object> _textpage_dict(bool raw = false)
+            => _textpage_dict(raw ? 1 : 0);
+
+        internal Dictionary<string, object> _textpage_dict(int raw)
         {
             var page_dict = new Dictionary<string, object>
             {
@@ -1037,7 +1040,7 @@ namespace MuPDF.NET
         private void JM_make_textpage_dict(
             mupdf.FzStextPage tp,
             Dictionary<string, object> page_dict,
-            bool raw)
+            int raw)
         {
             using var text_buffer = mupdf.mupdf.fz_new_buffer(128);
             var block_list = new List<Dictionary<string, object>>();
@@ -1090,7 +1093,7 @@ namespace MuPDF.NET
         private void JM_make_text_block(
             mupdf.FzStextBlock block,
             Dictionary<string, object> block_dict,
-            bool raw,
+            int raw,
             mupdf.FzBuffer buff,
             mupdf.FzRect tp_rect)
         {
@@ -1129,7 +1132,7 @@ namespace MuPDF.NET
         private mupdf.FzRect JM_make_spanlist(
             Dictionary<string, object> line_dict,
             mupdf.fz_stext_line fzLine,
-            bool raw,
+            int raw,
             mupdf.FzBuffer buff,
             mupdf.FzRect tp_rect)
         {
@@ -1181,7 +1184,7 @@ namespace MuPDF.NET
                 {
                     if (old_size >= 0)
                     {
-                        if (raw)
+                        if (raw != 0)
                         {
                             span["chars"] = char_list;
                             char_list = null;
@@ -1228,11 +1231,16 @@ namespace MuPDF.NET
 
                 span_rect = mupdf.mupdf.fz_union_rect(span_rect, r);
 
-                if (raw)
+                if (raw != 0)
                 {
                     var char_dict = new Dictionary<string, object>();
                     char_dict["origin"] = new float[] { fzCh.origin.x, fzCh.origin.y };
                     char_dict["bbox"] = new float[] { r.x0, r.y0, r.x1, r.y1 };
+                    if (raw == 2)
+                    {
+                        using var q = Helpers.JM_char_quad(fzLine, fzCh);
+                        char_dict["quad"] = new Quad(q);
+                    }
                     char_dict["c"] = char.ConvertFromUtf32(fzCh.c);
                     char_dict["synthetic"] = (fzCh.flags & mupdf.mupdf.FZ_STEXT_SYNTHETIC) != 0;
                     if (char_list == null)
@@ -1247,7 +1255,7 @@ namespace MuPDF.NET
 
             if (span != null)
             {
-                if (raw)
+                if (raw != 0)
                 {
                     span["chars"] = char_list;
                     char_list = null;

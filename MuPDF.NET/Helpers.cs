@@ -2389,6 +2389,7 @@ namespace MuPDF.NET
             }
             int rot = JmNormRotation(rotate);
             int i = fp;
+            var pageMap = new Dictionary<int, int>();  // source page number -> output page number
             var internalLinks = new List<JmInternalLink>();  // collect PDF-wide internal links here
             while (true)  // interpret & write document pages as PDF pages
             {
@@ -2406,8 +2407,10 @@ namespace MuPDF.NET
                     dev.Dispose();
                     var page_obj = PdfAddPage(pdfout, mediabox, rot, resources, contents);
                     PdfInsertPage(pdfout, -1, page_obj);
+                    int outPno = mupdf.mupdf.pdf_count_pages(pdfout) - 1;
+                    pageMap[i] = outPno;
 
-                    using var pdf_page = pdfout.pdf_load_page(i);
+                    using var pdf_page = pdfout.pdf_load_page(outPno);
                     using var links = FzLoadLinks(page);
                     for (var node = links.m_internal; node != null; node = node.next)
                     {
@@ -2426,7 +2429,7 @@ namespace MuPDF.NET
                             var ret = mupdf.mupdf.ll_fz_resolve_link_outparams_fn(doc.m_internal, uri, outparams);
                             internalLinks.Add(new JmInternalLink
                             {
-                                Page = i,
+                                Page = outPno,
                                 Chapter = ret.chapter,
                                 PageLoc = ret.page,
                                 From = new mupdf.FzRect(rect),
@@ -2449,11 +2452,23 @@ namespace MuPDF.NET
             // insert any internal links collected before:
             foreach (var ilink in internalLinks)
             {
+                using var loc = new mupdf.FzLocation(ilink.Chapter, ilink.PageLoc);
+                int sourcePno = mupdf.mupdf.fz_page_number_from_location(doc, loc);
+                if (sourcePno >= 0 && !pageMap.ContainsKey(sourcePno))
+                    continue;
                 var pdf_page = pdfout.pdf_load_page(ilink.Page);
                 var dest = new mupdf.fz_link_dest();
                 dest.type = mupdf.fz_link_dest_type.FZ_LINK_DEST_XYZ;  // XYZ destination format
-                dest.loc.chapter = ilink.Chapter;
-                dest.loc.page = ilink.PageLoc;
+                if (sourcePno >= 0)
+                {
+                    dest.loc.chapter = 0;
+                    dest.loc.page = pageMap[sourcePno];
+                }
+                else
+                {
+                    dest.loc.chapter = ilink.Chapter;
+                    dest.loc.page = ilink.PageLoc;
+                }
                 dest.h = ilink.H;
                 dest.w = ilink.W;
                 dest.x = ilink.Xp;

@@ -260,45 +260,45 @@ namespace MuPDF.NET.Test
             {
                 new()
                 {
-                    new() { "REGIONE", "PROVINCIA/\nCITTA'\nMETROPOLITANA", "COMUNE", "NUMERO\nCOMUNI", "COMUNI\nCAPOLUOGO\n(CAP)", "COMUNI\nSUPERIORI\n15000\n.\nabitanti\n(SUP)", "COMUNI\nPARIO\nINFERIORI\n15000\n.\nabitanti\n(INF)", "COMUNIAL\nRINNOVOPER\nMOTIVIDIVERSI\nDASCADENZA\nNATURALE(*)", "COMUNI\nSCIOLTIAL\nRINNOVOPER\nSCADENZA\nNATURALE(#)", "POPOLAZIONE\nal31/12/2021\nDPR20/01/2023\n...", "SEZIONI\nRilevazioneal\n31/12/2023", "ELETTORI\nRilevazioneal\n31/12/2023" },
+                    new() { "REGIONE", "PROVINCIA/\nCITTA'\nMETROPOLITANA", "COMUNE", "NUMERO\nCOMUNI", "COMUNI\nCAPOLUOGO\n(CAP)", "COMUNI\nSUPERIORI\n15.000\nabitanti\n(SUP)", "COMUNI\nPARI O\nINFERIORI\n15.000\nabitanti\n(INF)", "COMUNI AL\nRINNOVO PER\nMOTIVI DIVERSI\nDA SCADENZA\nNATURALE (*)", "COMUNI\nSCIOLTI AL\nRINNOVO PER\nSCADENZA\nNATURALE (#)", "POPOLAZIONE\nal 31/12/2021\nD.P.R. 20/01/2023", "SEZIONI\nRilevazione al\n31/12/2023", "ELETTORI\nRilevazione al\n31/12/2023" },
                     new() { "", "", "CORVARA", "1", "", "", "INF", "", "", "206", "1", "510" },
-                    new() { "", "", "FARINDOLA", "1", "", "", "INF", "", "", "1357\n.", "2", "1578\n." },
-                    new() { "", "", "LETTOMANOPPELLO", "1", "", "", "INF", "", "", "2713\n.", "3", "2710\n." },
-                    new() { "", "", "MONTEBELLODIBERTONA", "1", "", "", "INF", "", "", "883", "2", "1139\n." },
-                    new() { "", "", "MONTESILVANO", "1", "", "SUP", "", "", "", "53402\n.", "52", "44600\n." },
-                    new() { "", "", "MOSCUFO", "1", "", "", "INF", "", "", "3092\n.", "3", "2851\n." },
-                    new() { "", "", "ROSCIANO", "1", "", "", "INF", "", "", "4038\n.", "6", "3697\n." },
+                    new() { "", "", "FARINDOLA", "1", "", "", "INF", "", "", "1.357", "2", "1.578" },
+                    new() { "", "", "LETTOMANOPPELLO", "1", "", "", "INF", "", "", "2.713", "3", "2.710" },
+                    new() { "", "", "MONTEBELLO DI BERTONA", "1", "", "", "INF", "", "", "883", "2", "1.139" },
+                    new() { "", "", "MONTESILVANO", "1", "", "SUP", "", "", "", "53.402", "52", "44.600" },
+                    new() { "", "", "MOSCUFO", "1", "", "", "INF", "", "", "3.092", "3", "2.851" },
+                    new() { "", "", "ROSCIANO", "1", "", "", "INF", "", "", "4.038", "6", "3.697" },
                     new() { "", "", "SALLE", "1", "", "", "INF", "", "", "270", "1", "698" },
                     new() { "", "", "VICOLI", "1", "", "", "INF", "", "", "381", "1", "495" },
-                    new() { "", "Totale", "", "17", "1", "2", "15", "0", "0", "209303\n.", "267", "185620\n." },
+                    new() { "", "Totale", "", "17", "1", "2", "15", "0", "0", "209.303", "267", "185.620" },
                     new() { "", "", "", "", "", "", "", "", "", "", "", "" },
                     new() { "", "TERAMO", "", "", "", "", "", "", "", "", "", "" },
-                    new() { "", "", "ANCARANO", "1", "", "", "INF", "", "", "1811\n.", "2", "1620\n." },
+                    new() { "", "", "ANCARANO", "1", "", "", "INF", "", "", "1.811", "2", "1.620" },
                     new() { "", "", "ARSITA", "1", "", "", "INF", "", "", "756", "1", "874" },
-                    new() { "", "", "ATRI", "1", "", "", "INF", "*", "", "10064\n.", "14", "9986\n." },
-                    new() { "", "", "CAMPLI", "1", "", "", "INF", "", "", "6630\n.", "11", "6568\n." },
-                    new() { "", "", "CANZANO", "1", "", "", "INF", "", "", "1794\n.", "3", "1653\n." },
-                    new() { "", "", "CASTIGLIONEMESSERRAIMONDO", "1", "", "", "INF", "", "", "2052\n.", "4", "1917\n." },
-                    new() { "", "", "CELLINOATTANASIO", "1", "", "", "INF", "", "", "2274\n.", "3", "2531\n." },
-                    new() { "", "", "CERMIGNANO", "1", "", "", "INF", "", "", "1459\n.", "3", "1839\n." },
-                    new() { "", "", "COLLEDARA", "1", "", "", "INF", "", "", "2097\n.", "4", "2281\n." },
-                    new() { "", "", "CORROPOLI", "1", "", "", "INF", "", "", "5108\n.", "5", "4467\n." },
-                    new() { "", "", "FANOADRIANO", "1", "", "", "INF", "", "", "257", "2", "277" },
-                    new() { "", "", "GIULIANOVA", "1", "", "SUP", "", "", "", "23442\n.", "23", "21806\n." },
+                    new() { "", "", "ATRI", "1", "", "", "INF", "*", "", "10.064", "14", "9.986" },
+                    new() { "", "", "CAMPLI", "1", "", "", "INF", "", "", "6.630", "11", "6.568" },
+                    new() { "", "", "CANZANO", "1", "", "", "INF", "", "", "1.794", "3", "1.653" },
+                    new() { "", "", "CASTIGLIONE MESSER RAIMONDO", "1", "", "", "INF", "", "", "2.052", "4", "1.917" },
+                    new() { "", "", "CELLINO ATTANASIO", "1", "", "", "INF", "", "", "2.274", "3", "2.531" },
+                    new() { "", "", "CERMIGNANO", "1", "", "", "INF", "", "", "1.459", "3", "1.839" },
+                    new() { "", "", "COLLEDARA", "1", "", "", "INF", "", "", "2.097", "4", "2.281" },
+                    new() { "", "", "CORROPOLI", "1", "", "", "INF", "", "", "5.108", "5", "4.467" },
+                    new() { "", "", "FANO ADRIANO", "1", "", "", "INF", "", "", "257", "2", "277" },
+                    new() { "", "", "GIULIANOVA", "1", "", "SUP", "", "", "", "23.442", "23", "21.806" },
                     new() { "", "", "MONTEFINO", "1", "", "", "INF", "", "", "967", "2", "915" },
-                    new() { "", "", "MORROD'ORO", "1", "", "", "INF", "", "", "3560\n.", "3", "3232\n." },
-                    new() { "", "", "MOSCIANOSANT'ANGELO", "1", "", "", "INF", "", "", "9088\n.", "9", "8365\n." },
-                    new() { "", "", "PENNASANT'ANDREA", "1", "", "", "INF", "", "", "1635\n.", "2", "1778\n." },
-                    new() { "", "", "PINETO", "1", "", "", "INF", "", "#", "14538\n.", "11", "13363\n." },
-                    new() { "", "", "ROCCASANTAMARIA", "1", "", "", "INF", "", "", "477", "1", "537" },
-                    new() { "", "", "SANT'EGIDIOALLAVIBRATA", "1", "", "", "INF", "", "", "9804\n.", "7", "8244\n." },
-                    new() { "", "", "SANT'OMERO", "1", "", "", "INF", "", "", "5112\n.", "7", "4767\n." },
-                    new() { "", "", "TORANONUOVO", "1", "", "", "INF", "", "", "1490\n.", "2", "1280\n." },
-                    new() { "", "", "TORRICELLASICURA", "1", "", "", "INF", "", "", "2460\n.", "4", "2658\n." },
-                    new() { "", "", "TOSSICIA", "1", "", "", "INF", "", "#", "1258\n.", "3", "1388\n." },
-                    new() { "", "Totale", "", "23", "0", "1", "22", "1", "2", "108133\n.", "126", "102346\n." },
+                    new() { "", "", "MORRO D'ORO", "1", "", "", "INF", "", "", "3.560", "3", "3.232" },
+                    new() { "", "", "MOSCIANO SANT'ANGELO", "1", "", "", "INF", "", "", "9.088", "9", "8.365" },
+                    new() { "", "", "PENNA SANT'ANDREA", "1", "", "", "INF", "", "", "1.635", "2", "1.778" },
+                    new() { "", "", "PINETO", "1", "", "", "INF", "", "#", "14.538", "11", "13.363" },
+                    new() { "", "", "ROCCA SANTA MARIA", "1", "", "", "INF", "", "", "477", "1", "537" },
+                    new() { "", "", "SANT'EGIDIO ALLA VIBRATA", "1", "", "", "INF", "", "", "9.804", "7", "8.244" },
+                    new() { "", "", "SANT'OMERO", "1", "", "", "INF", "", "", "5.112", "7", "4.767" },
+                    new() { "", "", "TORANO NUOVO", "1", "", "", "INF", "", "", "1.490", "2", "1.280" },
+                    new() { "", "", "TORRICELLA SICURA", "1", "", "", "INF", "", "", "2.460", "4", "2.658" },
+                    new() { "", "", "TOSSICIA", "1", "", "", "INF", "", "#", "1.258", "3", "1.388" },
+                    new() { "", "Totale", "", "23", "0", "1", "22", "1", "2", "108.133", "126", "102.346" },
                     new() { "", "", "", "", "", "", "", "", "", "", "", "" },
-                    new() { "BRUZZO", "", "", "98", "1", "3", "95", "2", "2", "424264\n.", "537", "405785\n." },
+                    new() { "BRUZZO", "", "", "98", "1", "3", "95", "2", "2", "424.264", "537", "405.785" },
                 },
             };
 
@@ -307,54 +307,54 @@ namespace MuPDF.NET.Test
             {
                 new()
                 {
-                    new() { "ClassA/BOvercollateralization", "13144%\n.", ">=", "12260%\n.", "", "PASS" },
+                    new() { "Class A/B Overcollateralization", "131.44%", ">=", "122.60%", "", "PASS" },
                     new() { null, null, null, null, null, "PASS" },
-                    new() { "ClassDOvercollateralization", "11224%\n.", ">=", "10640%\n.", "", "PASS" },
+                    new() { "Class D Overcollateralization", "112.24%", ">=", "106.40%", "", "PASS" },
                     new() { null, null, null, null, null, "PASS" },
-                    new() { "EventofDefault", "15608%\n.", ">=", "10250%\n.", "", "PASS" },
+                    new() { "Event of Default", "156.08%", ">=", "102.50%", "", "PASS" },
                     new() { null, null, null, null, null, "PASS" },
-                    new() { "ClassA/BInterestCoverage", "N/A", ">=", "12000%\n.", "", "N/A" },
+                    new() { "Class A/B Interest Coverage", "N/A", ">=", "120.00%", "", "N/A" },
                     new() { null, null, null, null, null, "N/A" },
-                    new() { "ClassDInterestCoverage", "N/A", ">=", "10500%\n.", "", "N/A" },
+                    new() { "Class D Interest Coverage", "N/A", ">=", "105.00%", "", "N/A" },
                 },
                 new()
                 {
-                    new() { "Moody'sMaximumRatingFactorTest", "2577\n,", "<=", "3250\n,", "", "PASS", "2581\n," },
+                    new() { "Moody's Maximum Rating Factor Test", "2,577", "<=", "3,250", "", "PASS", "2,581" },
                     new() { null, null, null, null, null, "PASS", null },
-                    new() { "MinimumFloatingSpread", "35006%\n.", ">=", "20000%\n.", "", "PASS", "34871%\n." },
+                    new() { "Minimum Floating Spread", "3.5006%", ">=", "2.0000%", "", "PASS", "3.4871%" },
                     new() { null, null, null, null, null, "PASS", null },
-                    new() { "MinimumWeightedAverageS&PRecovery\nRateTest", "4050%\n.", ">=", "4000%\n.", "", "PASS", "4040%\n." },
+                    new() { "Minimum Weighted Average S&P Recovery\nRate Test", "40.50%", ">=", "40.00%", "", "PASS", "40.40%" },
                     new() { null, null, null, null, null, "PASS", null },
-                    new() { "WeightedAverageLife", "483\n.", "<=", "900\n.", "", "PASS", "492\n." },
+                    new() { "Weighted Average Life", "4.83", "<=", "9.00", "", "PASS", "4.92" },
                 },
                 new()
                 {
-                    new() { "Issuer", "OCPCLO202432 LTD\n- , .", "", "", "Count", "", "", "Current" },
-                    new() { "Co-Issuer", "OCPCLO202432LLC\n-", "DelayedDrawLoan", "", "1", "", "", "6500000\n, ." },
-                    new() { "CollateralTrustee", "Citibank N .A\n.", "RevolvingLoan", "", "0", "", "", "000\n." },
-                    new() { "CollateralManager", "Onex Credit Partners, LLC", "TermLoan", "", "293", "", "", "37486898542\n, , ." },
-                    new() { "RatingAgencies\nCollateralAdministrator", "S&P\nSiepeLLC", "MiscellaneousInformation", null, null, null, null, "" },
-                    new() { "RelationshipManager", "SabrinaSchmidt", "AggregatePrincipalBalance", null, "", "", "", "38603398542\n, , ." },
-                    new() { "", "sschmidt@siepe.com", "PrincipalCash", "", "", "", "", "1281594162\n, , ." },
-                    new() { "", "2818704754\n- -", "PFAI", "", "", "", "", "72757624\n, ." },
-                    new() { "ClosingDate", "04/23/2024", "Totals", "", "", "", "", "39957750328\n, , ." },
-                    new() { "FirstPaymentDate", "10/23/2024", "", "", "", "", "", "" },
-                    new() { "ReinvestmentPeriod\nEffectiveDate", "04/23/2024 04/23/2029\n-\n04/25/2024", "AccountBalances", null, "", "", "", "" },
-                    new() { "NextPaymentDate\nPriorPaymentDate", "10/23/2024\n-", "PrincipalCash\nInterestCash", "", "", "", "", "1281594162\n, , .\n1300009090\n, , ." },
-                    new() { "CollectionPeriod", "04/23/2024 10/08/2024\n-", "", "", "", "", "", "" },
+                    new() { "Issuer", "OCP CLO 2024-32, LTD.", "", "", "Count", "", "", "Current" },
+                    new() { "Co-Issuer", "OCP CLO 2024-32 LLC", "Delayed Draw Loan", "", "1", "", "", "65,000.00" },
+                    new() { "Collateral Trustee", "Citibank N.A.", "Revolving Loan", "", "0", "", "", "0.00" },
+                    new() { "Collateral Manager", "Onex Credit Partners, LLC", "Term Loan", "", "293", "", "", "374,868,985.42" },
+                    new() { "Rating Agencies\nCollateral Administrator", "S&P\nSiepe LLC", "Miscellaneous Information", null, null, null, null, "" },
+                    new() { "Relationship Manager", "Sabrina Schmidt", "Aggregate Principal Balance", null, "", "", "", "386,033,985.42" },
+                    new() { "", "sschmidt@siepe.com", "Principal Cash", "", "", "", "", "12,815,941.62" },
+                    new() { "", "281-870-4754", "PFAI", "", "", "", "", "727,576.24" },
+                    new() { "Closing Date", "04/23/2024", "Totals", "", "", "", "", "399,577,503.28" },
+                    new() { "First Payment Date", "10/23/2024", "", "", "", "", "", "" },
+                    new() { "Reinvestment Period\nEffective Date", "04/23/2024 - 04/23/2029\n04/25/2024", "Account Balances", null, "", "", "", "" },
+                    new() { "Next Payment Date\nPrior Payment Date", "10/23/2024\n-", "Principal Cash\nInterest Cash", "", "", "", "", "12,815,941.62\n13,000,090.90" },
+                    new() { "Collection Period", "04/23/2024 - 10/08/2024", "", "", "", "", "", "" },
                 },
                 new()
                 {
-                    new() { "Notes", "OriginalBalance", "CurrentBalance", "Spread", "Coupon", "Interest" },
-                    new() { "Class A -1 Notes", "256000000\n, ,", "256000000\n, ,", "152000%\n.", "682458%\n.", "888105344\n, , ." },
-                    new() { "Class A -2 Notes", "16000000\n, ,", "16000000\n, ,", "172000%\n.", "702458%\n.", "57133251\n, ." },
-                    new() { "Class B -1 Notes", "24000000\n, ,", "24000000\n, ,", "200000%\n.", "730458%\n.", "89115876\n, ." },
-                    new() { "Class B -2 Notes", "8000000\n, ,", "8000000\n, ,", "584100%\n.", "584100%\n.", "23364000\n, ." },
-                    new() { "ClassCNotes", "24000000\n, ,", "24000000\n, ,", "250000%\n.", "780458%\n.", "95215876\n, ." },
-                    new() { "Class D -1 Notes", "24000000\n, ,", "24000000\n, ,", "375000%\n.", "905458%\n.", "110465876\n, , ." },
-                    new() { "Class D -2 Notes", "4000000\n, ,", "4000000\n, ,", "905000%\n.", "905000%\n.", "18100000\n, ." },
-                    new() { "ClassENotes", "12000000\n, ,", "12000000\n, ,", "676000%\n.", "1206458%\n.", "73593938\n, ." },
-                    new() { "", "36800000000\n, , .", "36800000000\n, , .", "", "", "1355094161\n, , ." },
+                    new() { "Notes", "Original Balance", "Current Balance", "Spread", "Coupon", "Interest" },
+                    new() { "Class A-1 Notes", "256,000,000", "256,000,000", "1.52000%", "6.82458%", "8,881,053.44" },
+                    new() { "Class A-2 Notes", "16,000,000", "16,000,000", "1.72000%", "7.02458%", "571,332.51" },
+                    new() { "Class B-1 Notes", "24,000,000", "24,000,000", "2.00000%", "7.30458%", "891,158.76" },
+                    new() { "Class B-2 Notes", "8,000,000", "8,000,000", "5.84100%", "5.84100%", "233,640.00" },
+                    new() { "Class C Notes", "24,000,000", "24,000,000", "2.50000%", "7.80458%", "952,158.76" },
+                    new() { "Class D-1 Notes", "24,000,000", "24,000,000", "3.75000%", "9.05458%", "1,104,658.76" },
+                    new() { "Class D-2 Notes", "4,000,000", "4,000,000", "9.05000%", "9.05000%", "181,000.00" },
+                    new() { "Class E Notes", "12,000,000", "12,000,000", "6.76000%", "12.06458%", "735,939.38" },
+                    new() { "", "368,000,000.00", "368,000,000.00", "", "", "13,550,941.61" },
                 },
             };
 
@@ -364,10 +364,10 @@ namespace MuPDF.NET.Test
                 new()
                 {
                     new() { "Boiling Points °C", "min", "max", "avg" },
-                    new() { "Noble gases", "269\n-", "62\n-", "170 5\n- ." },
-                    new() { "Nonmetals", "253\n-", "4827", "414 1\n." },
-                    new() { "Metalloids", "335", "3900", "741 5\n." },
-                    new() { "Metals", "357", ">5000", "2755 9\n." },
+                    new() { "Noble gases", "-269", "-62", "-170.5" },
+                    new() { "Nonmetals", "-253", "4827", "414.1" },
+                    new() { "Metalloids", "335", "3900", "741.5" },
+                    new() { "Metals", "357", ">5000", "2755.9" },
                 },
             };
 
@@ -377,25 +377,25 @@ namespace MuPDF.NET.Test
                 new()
                 {
                     new() { "年份", "主体信用\n评级", "涵义", "评级机构", "评级展望" },
-                    new() { "2023", "AA+", "偿还债务的能力很强 受不利经济\n，\n环境的影响不大 违约风险很低\n，", "中诚信国际信\n用评级有限责\n任公司 联合资\n、\n信评估有限公\n司", "稳定" },
-                    new() { "2022", "AA+", "偿还债务的能力很强 受不利经济\n，\n环境的影响不大 违约风险很低\n，", "中诚信国际信\n用评级有限责\n任公司 联合资\n、\n信评估有限公\n司", "稳定" },
-                    new() { "2021", "AA+", "偿还债务的能力很强 受不利经济\n，\n环境的影响不大 违约风险很低\n，", "联合资信评估\n有限公司", "稳定" },
-                    new() { "2020", "AA+", "偿还债务的能力很强 受不利经济\n，\n环境的影响不大 违约风险很低\n，", "联合资信评估\n有限公司", "稳定" },
+                    new() { "2023", "AA+", "偿还债务的能力很强，受不利经济\n环境的影响不大，违约风险很低", "中诚信国际信\n用评级有限责\n任公司、联合资\n信评估有限公\n司", "稳定" },
+                    new() { "2022", "AA+", "偿还债务的能力很强，受不利经济\n环境的影响不大，违约风险很低", "中诚信国际信\n用评级有限责\n任公司、联合资\n信评估有限公\n司", "稳定" },
+                    new() { "2021", "AA+", "偿还债务的能力很强，受不利经济\n环境的影响不大，违约风险很低", "联合资信评估\n有限公司", "稳定" },
+                    new() { "2020", "AA+", "偿还债务的能力很强，受不利经济\n环境的影响不大，违约风险很低", "联合资信评估\n有限公司", "稳定" },
                 },
                 new()
                 {
                     new() { "序号", "金融机构名称", "授信总额", "已使用情况", "剩余额度" },
-                    new() { "1", "工商银行", "33043530\n, .", "23485000\n, .", "9558530\n, ." },
-                    new() { "2", "徽商银行南京中山北路支行", "33043530\n, .", "25673530\n, .", "7370000\n, ." },
-                    new() { "3", "兴业银行盐城分行", "30260000\n, .", "11060000\n, .", "19200000\n, ." },
-                    new() { "4", "民生银行盐城分行", "26200000\n, .", "8850000\n, .", "17350000\n, ." },
-                    new() { "5", "中信银行盐城分行", "20508800\n, .", "20508800\n, .", "000\n." },
-                    new() { "6", "南京银行盐城分行", "17517000\n, .", "17517000\n, .", "000\n." },
-                    new() { "7", "杭州银行", "10900000\n, .", "3269000\n, .", "7631000\n, ." },
-                    new() { "8", "江苏银行", "21859700\n, .", "21859700\n, .", "000\n." },
-                    new() { "9", "渤海银行", "9800000\n, .", "000\n.", "9800000\n, ." },
-                    new() { "10", "恒丰银行南京江北支行", "9390000\n, .", "4350000\n, .", "5040000\n, ." },
-                    new() { "11", "上海银行盐城分行", "4626500\n, .", "4626500\n, .", "000\n." },
+                    new() { "1", "工商银行", "330,435.30", "234,850.00", "95,585.30" },
+                    new() { "2", "徽商银行南京中山北路支行", "330,435.30", "256,735.30", "73,700.00" },
+                    new() { "3", "兴业银行盐城分行", "302,600.00", "110,600.00", "192,000.00" },
+                    new() { "4", "民生银行盐城分行", "262,000.00", "88,500.00", "173,500.00" },
+                    new() { "5", "中信银行盐城分行", "205,088.00", "205,088.00", "0.00" },
+                    new() { "6", "南京银行盐城分行", "175,170.00", "175,170.00", "0.00" },
+                    new() { "7", "杭州银行", "109,000.00", "32,690.00", "76,310.00" },
+                    new() { "8", "江苏银行", "218,597.00", "218,597.00", "0.00" },
+                    new() { "9", "渤海银行", "98,000.00", "0.00", "98,000.00" },
+                    new() { "10", "恒丰银行南京江北支行", "93,900.00", "43,500.00", "50,400.00" },
+                    new() { "11", "上海银行盐城分行", "46,265.00", "46,265.00", "0.00" },
                 },
             };
 
@@ -774,17 +774,11 @@ namespace MuPDF.NET.Test
             };
             var tab2 = page.FindTables(addLines: moreLines)[0];
             if (UseLayout())
-            {
                 CheckTables(SmallTableLayoutExtract(), ExtractAll(tabs1));
+            else
+                Assert.Empty(tabs1.Tables);
             Assert.Equal(4, tab2.ColCount);
             Assert.Equal(5, tab2.RowCount);
-            }
-            else
-            {
-                Assert.Empty(tabs1.Tables);
-                Assert.Equal(4, tab2.ColCount);
-                Assert.Equal(5, tab2.RowCount);
-            }
         }
 
         [Fact]
@@ -951,23 +945,7 @@ namespace MuPDF.NET.Test
             var tabs = page.FindTables(
                 paths: Array.Empty<Dictionary<string, object>>(),
                 addBoxes: boxes);
-            if (UseLayout())
-            {
-                CheckTables(SmallTableLayoutExtract(), new List<List<List<string?>>> { tabs.Tables[0].Extract() });
-            }
-            else
-            {
-            AssertExtractRowsEqual(
-                new List<List<string?>>
-                {
-                    new List<string?> { "Boiling Points °C", "min", "max", "avg" },
-                    new List<string?> { "Noble gases", "-269", "-62", "-170.5" },
-                    new List<string?> { "Nonmetals", "-253", "4827", "414.1" },
-                    new List<string?> { "Metalloids", "335", "3900", "741.5" },
-                    new List<string?> { "Metals", "357", ">5000", "2755.9" },
-                },
-                    tabs.Tables[0].Extract());
-            }
+            AssertExtractRowsEqual(SmallTableLayoutExtract()[0], tabs.Tables[0].Extract());
         }
 
         [Fact]
@@ -1022,40 +1000,13 @@ namespace MuPDF.NET.Test
 
                 }
 
+                var expected = Expected4017Layout();
                 if (UseLayout())
-                {
-                    CheckTables(Expected4017Layout(), ExtractAll(tables));
-                }
+                    CheckTables(expected, ExtractAll(tables));
                 else
                 {
-                var expected_a = new List<List<string?>>
-                {
-                    new() { "Class A/B Overcollateralization", "131.44%", ">=", "122.60%", "", "PASS" },
-                    new() { null, null, null, null, null, "PASS" },
-                    new() { "Class D Overcollateralization", "112.24%", ">=", "106.40%", "", "PASS" },
-                    new() { null, null, null, null, null, "PASS" },
-                    new() { "Event of Default", "156.08%", ">=", "102.50%", "", "PASS" },
-                    new() { null, null, null, null, null, "PASS" },
-                    new() { "Class A/B Interest Coverage", "N/A", ">=", "120.00%", "", "N/A" },
-                    new() { null, null, null, null, null, "N/A" },
-                    new() { "Class D Interest Coverage", "N/A", ">=", "105.00%", "", "N/A" },
-                };
-                AssertExtractRowsEqual(expected_a, tables[tables.Tables.Count - 2].Extract());
-                var expected_b = new List<List<string?>>
-                {
-                        new() { "Moody's Maximum Rating Factor Test", "2,577", "<=", "3,250", "", "PASS", "2,581" },
-                    new() { null, null, null, null, null, "PASS", null },
-                        new() { "Minimum Floating Spread", "3.5006%", ">=", "2.0000%", "", "PASS", "3.4871%" },
-                    new() { null, null, null, null, null, "PASS", null },
-                    new()
-                    {
-                        "Minimum Weighted Average S&P Recovery\nRate Test",
-                        "40.50%", ">=", "40.00%", "", "PASS", "40.40%",
-                    },
-                    new() { null, null, null, null, null, "PASS", null },
-                    new() { "Weighted Average Life", "4.83", "<=", "9.00", "", "PASS", "4.92" },
-                };
-                AssertExtractRowsEqual(expected_b, tables[tables.Tables.Count - 1].Extract());
+                    AssertExtractRowsEqual(expected[0], tables[tables.Tables.Count - 2].Extract());
+                    AssertExtractRowsEqual(expected[1], tables[tables.Tables.Count - 1].Extract());
                 }
             }
         }
@@ -1070,27 +1021,13 @@ namespace MuPDF.NET.Test
 
             var page = doc[0];
             var tabs = page.FindTables()[0];
-            string text;
-            if (UseLayout())
-            {
-                text =
-                    "|Column1|Column2|Column3|\n" +
-                    "|---|---|---|\n" +
-                    "|Zelle (0,0)|**Bold (0,1)**|Zelle (0,2)|\n" +
-                    "|~~Strikeout (1,0), Zeile 1~~<br>~~Hier kommt Zeile 2.~~|Zelle (1,1)|~~Strikeout (1,2)~~|\n" +
-                    "|**`Bold-monospaced`**<br>**`(2,0)`**|_Italic (2,1)_|**_Bold-italic_**<br>**_(2,2)_**|\n" +
-                    "|Zelle (3,0)|~~**Bold-strikeout**~~<br>~~**(3,1)**~~|Zelle (3,2)|\n\n";
-            }
-            else
-            {
-                text =
+            string text =
                 "|Column 1|Column 2|Column 3|\n" +
                 "|---|---|---|\n" +
                 "|Zelle (0,0)|**Bold (0,1)**|Zelle (0,2)|\n" +
                 "|~~Strikeout (1,0), Zeile 1~~<br>~~Hier kommt Zeile 2.~~|Zelle (1,1)|~~Strikeout (1,2)~~|\n" +
                 "|**`Bold-monospaced`**<br>**`(2,0)`**|_Italic (2,1)_|**_Bold-italic_**<br>**_(2,2)_**|\n" +
                 "|Zelle (3,0)|~~**Bold-strikeout**~~<br>~~**(3,1)**~~|Zelle (3,2)|\n\n";
-            }
             Console.WriteLine($"text:\n{text}");
             Console.WriteLine($"tabs.to_markdown():\n{tabs.ToMarkdown()}");
             Assert.Equal(text, tabs.ToMarkdown().Replace("\r\n", "\n"));
@@ -2273,6 +2210,38 @@ namespace MuPDF.NET.Test
             var tables = page.FindTables(useLayout: true, union: true).Tables;
             Assert.Single(tables);
             Assert.Equal((1, 2), (tables[0].RowCount, tables[0].ColCount));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void test_5198(bool quadCorrectionsOff)
+        {
+            bool previous = Tools.UnsetQuadCorrections();
+            Tools.UnsetQuadCorrections(quadCorrectionsOff);
+            try
+            {
+                using var doc = new Document();
+                var page = doc.NewPage();
+                page.DrawLine(new Point(50, 50), new Point(250, 50));
+                page.DrawLine(new Point(50, 90), new Point(250, 90));
+                page.DrawLine(new Point(50, 130), new Point(250, 130));
+                page.DrawLine(new Point(50, 50), new Point(50, 130));
+                page.DrawLine(new Point(150, 50), new Point(150, 130));
+                page.DrawLine(new Point(250, 50), new Point(250, 130));
+                page.InsertText(new Point(58, 78), "0.74");
+                page.InsertText(new Point(158, 78), "12.5 mg");
+                page.InsertText(new Point(58, 118), "P for interaction");
+                page.InsertText(new Point(158, 118), "Cooking fuel type");
+                var tables = page.FindTables().Tables;
+                Assert.NotEmpty(tables);
+                var extracted = tables[0].Extract();
+                Assert.Contains(extracted.SelectMany(r => r), cell => cell != null && cell.Contains("0.74"));
+            }
+            finally
+            {
+                Tools.UnsetQuadCorrections(previous);
+            }
         }
 
     }

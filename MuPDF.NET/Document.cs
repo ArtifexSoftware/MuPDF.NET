@@ -563,6 +563,81 @@ namespace MuPDF.NET
             }
         }
 
+        /// <summary>
+        /// Return a <see cref="FormFields"/> synopsis of the document's AcroForm fields.
+        /// </summary>
+        /// <param name="repair">If true, repair flat radio groups, flat fields, and combined field-widgets.</param>
+        /// <param name="verbose">If true, print specification issues and repair progress.</param>
+        public FormFields GetFormFields(bool repair = false, bool verbose = false)
+        {
+            return new FormFields(this, repair, verbose);
+        }
+
+        internal FormFields get_form_fields(bool repair = false, bool verbose = false)
+            => GetFormFields(repair, verbose);
+
+        /// <summary>
+        /// Recalculate the PDF form fields having /AA/C JavaScripts.
+        ///
+        /// We first remove all existing appearance dictionaries to
+        /// enforce their regeneration via JavaScript code.
+        /// </summary>
+        public void RecalculateForm()
+        {
+            var pdfdoc = NativePdfDocument;
+            if (pdfdoc == null || pdfdoc.m_internal == null)
+                return;
+
+            void DropAppearances(mupdf.PdfObj obj, HashSet<int> visited)
+            {
+                // Recursively remove /AP objects.
+                int xref = obj.pdf_to_num();
+                if (visited.Contains(xref))  // avoid any cycles
+                    return;
+                visited.Add(xref);
+
+                Helpers.PdfDictDel(obj, "AP");  // is a no-op if not found
+
+                using var kids = Helpers.PdfDictGets(obj, "Kids");
+                int n = mupdf.mupdf.pdf_array_len(kids);
+                for (int i = 0; i < n; i++)
+                {
+                    using var kid = kids.pdf_array_get(i);
+                    DropAppearances(kid, visited);
+                }
+            }
+
+            // relevant fields are in the following global array
+            using var trailer = mupdf.mupdf.pdf_trailer(pdfdoc);
+            using var co = Helpers.PdfDictGetl(trailer, "Root", "AcroForm", "CO");
+            var visited = new HashSet<int>();
+
+            if (co != null && co.m_internal != null && mupdf.mupdf.pdf_is_array(co) != 0)
+            {
+                int n = mupdf.mupdf.pdf_array_len(co);
+                for (int i = 0; i < n; i++)
+                {
+                    using var item = co.pdf_array_get(i);
+                    DropAppearances(item, visited);
+                }
+            }
+
+            // enable JavaScript and regenerate all cross-calculated fields
+            try
+            {
+                mupdf.mupdf.pdf_enable_js(pdfdoc);
+                if (mupdf.mupdf.pdf_js_supported(pdfdoc) == 0)
+                    throw new InvalidOperationException("JavaScript engine failure");
+                mupdf.mupdf.pdf_calculate_form(pdfdoc);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("cannot recalculate the PDF", ex);
+            }
+        }
+
+        internal void recalculate_form() => RecalculateForm();
+
         private static mupdf.PdfObj PdfDictGetl(mupdf.PdfObj dict, int key0, int key1, int key2)
         {
             if (dict.m_internal == null)
@@ -1472,8 +1547,8 @@ namespace MuPDF.NET
                 string title = Helpers.GetPdfStr(o[1]?.ToString() ?? "");
                 int pno = Math.Min(PageCount - 1, Math.Max(0, Convert.ToInt32(o[2], System.Globalization.CultureInfo.InvariantCulture) - 1));
                 int pageXref = PageXref(pno);
-                float pageHeight = PageCropBox(pno).Height;
-                Point top = new Point(72, pageHeight - 36);
+                var crop = PageCropBox(pno);
+                Point top = new Point(72, crop.Y1 - 36);
                 var dest = new Dictionary<string, object> { ["to"] = top, ["kind"] = Constants.LinkGoto };
                 if (Convert.ToInt32(o[2], System.Globalization.CultureInfo.InvariantCulture) < 0)
                     dest["kind"] = Constants.LinkNone;
@@ -1481,10 +1556,10 @@ namespace MuPDF.NET
                 if (o.Count > 3)
                 {
                     object o3 = o[3];
-                    if (o3 is int || o3 is float || o3 is float || o3 is decimal)
+                    if (o3 is int || o3 is float || o3 is double || o3 is decimal)
                     {
                         float t = (float)Convert.ToDouble(o3, System.Globalization.CultureInfo.InvariantCulture);
-                        dest["to"] = new Point(72, pageHeight - t);
+                        dest["to"] = new Point(72, crop.Y1 - t);
                     }
                     else if (o3 is Dictionary<string, object> d)
                     {
@@ -1492,11 +1567,11 @@ namespace MuPDF.NET
                         dest = new Dictionary<string, object>(d);
                         if (!dest.ContainsKey("to"))
                             dest["to"] = top;
-                        else if (dest["to"] is Point)
+                        else
                         {
                             var page = this[pno];
-                            var point = new Point((Point)dest["to"]);
-                            point.Y = page.CropBox.Height - point.Y;
+                            var point = Point.Create(dest["to"]);
+                            point.Y = page.CropBox.Y1 - point.Y;
                             point.Transform(page.RotationMatrix);
                             dest["to"] = point;
                         }
@@ -1657,13 +1732,16 @@ namespace MuPDF.NET
 
             if (destDict != null)
             {
+                destDict = new Dictionary<string, object>(destDict);
                 if (destDict.ContainsKey("kind") && Convert.ToInt32(destDict["kind"], System.Globalization.CultureInfo.InvariantCulture) == Constants.LinkGoto)
                 {
                     int dpno = Convert.ToInt32(destDict["page"], System.Globalization.CultureInfo.InvariantCulture);
                     pageXref = PageXref(dpno);
-                    float pageHeight = PageCropBox(dpno).Height;
-                    Point p = destDict.ContainsKey("to") && destDict["to"] is Point ? new Point((Point)destDict["to"]) : new Point(72, 36);
-                    p.Y = pageHeight - p.Y;
+                    var cropbox = PageCropBox(dpno);
+                    Point p = destDict.ContainsKey("to") && destDict["to"] != null
+                        ? Point.Create(destDict["to"])
+                        : new Point(72, 36);
+                    p.Y = cropbox.Y1 - p.Y;
                     destDict["to"] = p;
                 }
                 string action = BuildDestAction(pageXref, destDict);
@@ -1913,12 +1991,30 @@ namespace MuPDF.NET
         /// <param name="toPage">Last source page number (0-based, inclusive).</param>
         public void DeletePages(int fromPage, int toPage)
         {
+            int pc = PageCount;
+            if (pc <= 0)
+                throw new ValueErrorException(Constants.MSG_BAD_PAGENO);
+            // PyMuPDF 2.2 (#5240): wrap negatives like Python `%` before swapping.
+            if (fromPage < 0)
+            {
+                fromPage %= pc;
+                if (fromPage < 0)
+                    fromPage += pc;
+            }
+            if (toPage < 0)
+            {
+                toPage %= pc;
+                if (toPage < 0)
+                    toPage += pc;
+            }
             if (fromPage > toPage)
             {
                 int t = fromPage;
                 fromPage = toPage;
                 toPage = t;
             }
+            if (!(fromPage <= toPage && toPage < pc))
+                throw new ValueErrorException(Constants.MSG_BAD_PAGENO);
             DeletePagesCore(Enumerable.Range(fromPage, toPage - fromPage + 1));
         }
 

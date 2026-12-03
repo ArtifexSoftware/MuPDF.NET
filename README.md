@@ -88,7 +88,7 @@ Call `MuPDFOffice.Unlock` once, then open those files with `Document` and the sa
 
 ## Layout analysis (optional)
 
-`GetLayout`, `FindTables`, and layout-aware `ToMarkdown` can use [pymupdf](https://pypi.org/project/pymupdf/) **2.1** as an optional layout worker (`import pymupdf.layout`). Without it, MuPDF.NET uses classic text extraction.
+`GetLayout`, `FindTables`, and layout-aware `ToMarkdown` can use [pymupdf](https://pypi.org/project/pymupdf/) **2.2** as an optional layout worker (`import pymupdf.layout`). Without it, MuPDF.NET uses classic text extraction.
 
 Requires **Python 3.11+** on `PATH`. From any project that references MuPDF.NET:
 
@@ -100,8 +100,8 @@ That creates a per-user virtual environment and pip-installs **both** of these f
 
 | Package | Role |
 |---------|------|
-| `pymupdf==2.1` | The worker. Layout is `pymupdf.layout` **inside this package**. |
-| `pymupdf-layout==2.1` | Empty stub so older `pymupdf-layout` pins still install. It is not a second layout engine. |
+| `pymupdf==2.2` | The worker. Layout is `pymupdf.layout` **inside this package**. |
+| `pymupdf-layout==2.2` | Empty stub so older `pymupdf-layout` pins still install. It is not a second layout engine. |
 
 MuPDF.NET finds that venv automatically.
 
@@ -124,7 +124,7 @@ On Ubuntu 22.04, install Python 3.11 first (`python3` is 3.10 there):
 sudo apt install python3.11 python3.11-venv python3.11-full
 ```
 
-To use another Python 3.11+ interpreter that already has pymupdf 2.1, set **`MUPDF_NET_PYTHON`**.
+To use another Python 3.11+ interpreter that already has pymupdf 2.2, set **`MUPDF_NET_PYTHON`**.
 
 ```csharp
 bool layoutReady = Utils.LayoutPythonAvailable;  // worker can be imported
@@ -364,6 +364,7 @@ Typical workflow: open → get a page → operate → save → close.
 | `Point` / `Quad` | Points and quads |
 | `Annot` | Highlights, stamps, shapes, links |
 | `Widget` | Form fields |
+| `FormFields` | AcroForm synopsis (`Document.GetFormFields`) |
 | `Font` | Font loading and metrics |
 | `TextWriter` | Write formatted text onto a page |
 | `Outline` | Table of contents |
@@ -393,6 +394,7 @@ Typical workflow: open → get a page → operate → save → close.
 | `doc.ToText(...)` | Convert to plain text (layout worker) |
 | `doc.ToChunks(...)` | Retrieval-ready chunks (layout worker) |
 | `doc.GetKeyValues(...)` | Form field names and values |
+| `doc.GetFormFields(...)` | AcroForm synopsis (`FormFields`: values, CSV/JSON, repair) |
 | `doc.Close()` | Release resources |
 
 ### `MuPDF4LLM`
@@ -424,6 +426,7 @@ Typical workflow: open → get a page → operate → save → close.
 | `page.GetTextPageOCR(language, dpi, full)` | OCR with Tesseract |
 | `page.GetText(option)` | `"text"`, `"blocks"`, `"html"`, `"json"`, `"xml"` |
 | `page.SearchFor(needle)` | List of `Rect` matches |
+| `page.SearchForFuzzy(needle, maxEdits)` | Approximate text matches (`FuzzySearchHit`) |
 | `page.GetPixmap(...)` | Render to a `Pixmap` |
 | `page.GetImages()` | Images on the page |
 | `page.InsertImage(rect, filename)` | Insert an image |
@@ -477,6 +480,6 @@ MuPDF.NET is available under two licences:
 - **[Artifex Community License](./LICENSE.md)** — free for non-commercial use (personal, educational, open-source projects)
 - **Commercial licence** — required for any commercial use; [contact Artifex](https://artifex.com/contact/mupdf-net)
 
-The optional layout worker installs and runs [PyMuPDF](https://pymupdf.io) (`pymupdf` 2.1). That product is licensed separately; see [Layout analysis](#layout-analysis-optional).
+The optional layout worker installs and runs [PyMuPDF](https://pymupdf.io) (`pymupdf` 2.2). That product is licensed separately; see [Layout analysis](#layout-analysis-optional).
 
 > **Commercial use** includes any use that directly or indirectly generates revenue — internal business tooling, SaaS, and enterprise workflows. See [LICENSE.md](./LICENSE.md).

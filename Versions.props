@@ -8,15 +8,15 @@
     <ArtifexMuPDFVersion>1.28.6</ArtifexMuPDFVersion>
 	
     <!-- MuPDF.NET NuGet package. -->
-    <ArtifexMuPDFNetVersion>4.1.2</ArtifexMuPDFNetVersion>
+    <ArtifexMuPDFNetVersion>4.2.0</ArtifexMuPDFNetVersion>
 	
     <!-- Deprecated: MuPDF.NET.PDF4LLM NuGet (empty type-forward stub; will be removed). Sources live in MuPDF.NET/PDF4LLM. -->
     <ArtifexMuPDFNetPDF4LLMVersion>2.1.0</ArtifexMuPDFNetPDF4LLMVersion>
 	
     <!-- MuPDF.NET.Office (+ NativeAssets) NuGet packages; same version always. -->
-    <ArtifexMuPDFNetOfficeVersion>2.1.0</ArtifexMuPDFNetOfficeVersion>
+    <ArtifexMuPDFNetOfficeVersion>2.2.0</ArtifexMuPDFNetOfficeVersion>
 	
-    <!-- pymupdf 2.1 wheel includes layout; pymupdf-layout 2.1 is the empty pip-upgrade stub. -->
-    <ArtifexPyMuPDFLayoutVersion>2.1</ArtifexPyMuPDFLayoutVersion>
+    <!-- pymupdf 2.2 wheel includes layout; pymupdf-layout 2.2 is the empty pip-upgrade stub. -->
+    <ArtifexPyMuPDFLayoutVersion>2.2</ArtifexPyMuPDFLayoutVersion>
   </PropertyGroup>
 </Project>

@@ -63,7 +63,10 @@ namespace MuPDF.NET.PDF4LLM.Helpers
                             foreach (MuPDF.NET.Char ch in span.Chars)
                             {
                                 Rect charBbox = new Rect(ch.Bbox);
-                                if (AlmostInBbox(charBbox, cellRect, portion: 0.5f))
+                                bool inCell = charBbox.IsEmpty
+                                    ? cellRect.Contains(new Point(ch.Origin.x, ch.Origin.y))
+                                    : AlmostInBbox(charBbox, cellRect, portion: 0.5f);
+                                if (inCell)
                                     sb.Append(ch.C);
                                 else if (WHITE_CHARS.Contains(ch.C))
                                     sb.Append(' ');
