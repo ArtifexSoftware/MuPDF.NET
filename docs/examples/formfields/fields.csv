@@ -1,0 +1,8 @@
+field,type,format,editable,choices,current_value,new_value
+fullName,text,string,yes,,Ada Byron,
+email,text,string,yes,,ada@artifex.com,
+subscribe,checkbox,boolean,yes,,Yes,
+terms,checkbox,boolean,yes,,Off,
+plan,radio,string,yes,Yes|Pro|Yes,Pro,
+country,choice,string,yes,Germany|France|Japan,Japan,
+language,choice,string,yes,C#|Python|Java,Python,

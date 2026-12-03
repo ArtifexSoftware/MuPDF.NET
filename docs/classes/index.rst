@@ -21,6 +21,8 @@ Classes
    Document.rst
    DocumentWriter.rst
    Font.rst
+   FormFields.rst
+   FuzzySearchHit.rst
    IdentityMatrix.rst
    ImageFilter.rst
    ImageFilterPipeline.rst

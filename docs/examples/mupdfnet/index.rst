@@ -50,6 +50,8 @@ Examples for `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.E
    /examples/getkeyvalues/index
    /examples/markdowntopdf/index
    /examples/loadai/index
+   /examples/searchfuzzy/index
+   /examples/formfields/index
 
 
 .. include:: ../../footer.rst

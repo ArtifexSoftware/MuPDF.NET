@@ -54,6 +54,8 @@ MuPDF.NET
 - :doc:`39-GetKeyValues </examples/getkeyvalues/index>`
 - :doc:`40-MarkdownToPdf </examples/markdowntopdf/index>`
 - :doc:`41-LoadAi </examples/loadai/index>`
+- :doc:`42-SearchForFuzzy </examples/searchfuzzy/index>`
+- :doc:`43-FormFields </examples/formfields/index>`
 
 
 MuPDF.NET.Office
