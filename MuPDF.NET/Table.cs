@@ -417,7 +417,7 @@ namespace MuPDF.NET
                 for (int j = 0; j < cellBoxes[i].Count; j++)
                     if (cellBoxes[i][j] != null)
                         cells[i][j] = TableHelpers.ExtractCells(
-                            TextPage, cellBoxes[i][j].Value, markdown: true, rawPageInfo: rawPage);
+                            TextPage, cellBoxes[i][j].Value, markdown: true, rawPageInfo: rawPage, clean: clean);
 
             if (fillEmpty)
             {
@@ -439,18 +439,18 @@ namespace MuPDF.NET
                 string? name = Header.Names[i];
                 if (string.IsNullOrEmpty(name))
                     name = $"Col{i + 1}";
-                name = name.Replace("\n", "<br>");
                 if (clean)
-                    name = WebUtility.HtmlEncode(name.Replace("-", "&#45;"));
+                    name = WebUtility.HtmlEncode(name);
+                name = name.Replace("\n", "<br>");
                 sb.Append(name);
                 sb.Append('|');
             }
-            sb.AppendLine();
+            sb.Append('\n');
 
             sb.Append('|');
             for (int i = 0; i < cols; i++)
                 sb.Append("---|");
-            sb.AppendLine();
+            sb.Append('\n');
 
             int startRow = Header.External ? 0 : 1;
             for (int r = startRow; r < rows; r++)
@@ -459,14 +459,12 @@ namespace MuPDF.NET
                 for (int c = 0; c < cols; c++)
                 {
                     string cell = cells[r][c] ?? "";
-                    if (clean)
-                        cell = WebUtility.HtmlEncode(cell.Replace("-", "&#45;"));
                     sb.Append(cell);
                     sb.Append('|');
                 }
-                sb.AppendLine();
+                sb.Append('\n');
             }
-            sb.AppendLine();
+            sb.Append('\n');
             return sb.ToString();
         }
 
@@ -1033,13 +1031,19 @@ namespace MuPDF.NET
             Edges = new List<Dictionary<string, object>>();
         }
 
-        // Legacy entrypoint alias for table detection.
+        /// <summary>
+        /// Detect tables on <paramref name="page"/>. Forwards to <see cref="Page.FindTables"/>
+        /// (default <c>useLayout: true</c>). For line-based detection only, call
+        /// <see cref="Page.FindTables"/> with <c>useLayout: false</c>.
+        /// </summary>
         public static TableFinder FindTables(Page page, TableSettings settings = null)
             => page?.FindTables(settings) ?? new TableFinder(page);
 
         /// <summary>
         /// Create a <see cref="TableFinder"/> and immediately detect all tables
-        /// on the given page.
+        /// on the given page. Uses <see cref="Page.FindTables"/> defaults, including
+        /// <c>useLayout: true</c>. Strategy on <paramref name="settings"/> does not
+        /// turn layout analysis off.
         /// </summary>
         public TableFinder(Page page, TableSettings settings = null)
         {
@@ -1950,8 +1954,8 @@ namespace MuPDF.NET
             {
                 x = xTolerance;
                 y = yTolerance;
-                ay = F(prevChar, "top");
-                cy = F(currChar, "top");
+                ay = LineTop(prevChar);
+                cy = LineTop(currChar);
                 if (horizontalLtr)
                 {
                     ax = F(prevChar, "x0");
@@ -1969,8 +1973,8 @@ namespace MuPDF.NET
             {
                 x = yTolerance;
                 y = xTolerance;
-                ay = F(prevChar, "x0");
-                cy = F(currChar, "x0");
+                ay = LineX0(prevChar);
+                cy = LineX0(currChar);
                 if (verticalTtb)
                 {
                     ax = F(prevChar, "top");
@@ -1999,8 +2003,8 @@ namespace MuPDF.NET
             {
                 bool upright = uprightCluster[0].TryGetValue("upright", out var uo) && (bool)uo;
                 var subclusters = upright
-                    ? ClusterObjects(uprightCluster, c => F(c, "doctop"), yTolerance)
-                    : ClusterObjects(uprightCluster, c => F(c, "x0"), yTolerance);
+                    ? ClusterObjects(uprightCluster, LineTop, yTolerance)
+                    : ClusterObjects(uprightCluster, LineX0, yTolerance);
 
                 foreach (var sc in subclusters)
                 {
@@ -2109,7 +2113,7 @@ namespace MuPDF.NET
                 else if (m[1] > 0)
                     rotation = 90;
             }
-            return new Dictionary<string, object>
+            var word = new Dictionary<string, object>
             {
                 ["text"] = sb.ToString(),
                 ["x0"] = x0, ["x1"] = x1,
@@ -2119,6 +2123,16 @@ namespace MuPDF.NET
                 ["direction"] = 1,
                 ["rotation"] = rotation,
             };
+            var lineTops = chars.Where(c => c.ContainsKey("line_top")).Select(c => F(c, "line_top")).ToList();
+            if (lineTops.Count > 0)
+                word["line_top"] = lineTops.Min();
+            var lineX0s = chars.Where(c => c.ContainsKey("line_x0")).Select(c => F(c, "line_x0")).ToList();
+            if (lineX0s.Count > 0)
+            {
+                word["line_x0"] = lineX0s.Min();
+                word["line_x1"] = chars.Where(c => c.ContainsKey("line_x1")).Select(c => F(c, "line_x1")).DefaultIfEmpty(0).Max();
+            }
+            return word;
         }
 
         private static readonly string[] WordExtractorKwargKeys =
@@ -2180,16 +2194,16 @@ namespace MuPDF.NET
 
             if (rotation == 90)
             {
-                words = words.OrderBy(w => F(w, "x1")).ThenByDescending(w => F(w, "top")).ToList();
+                words = words.OrderBy(w => LineX1(w)).ThenByDescending(w => F(w, "top")).ToList();
                 return string.Join(" ", words.Select(w => (string)w["text"]));
             }
             if (rotation == 270)
             {
-                words = words.OrderByDescending(w => F(w, "x1")).ThenBy(w => F(w, "top")).ToList();
+                words = words.OrderByDescending(w => LineX1(w)).ThenBy(w => F(w, "top")).ToList();
                 return string.Join(" ", words.Select(w => (string)w["text"]));
             }
 
-            var lineGroups = ClusterObjects(words, w => F(w, "doctop"), yTolerance);
+            var lineGroups = ClusterObjects(words, LineTop, yTolerance);
             string lines = string.Join("\n",
                 lineGroups.Select(line => string.Join(" ", line.Select(w => (string)w["text"]))));
             if (rotation == 180) // needs extra treatment
@@ -2222,7 +2236,8 @@ namespace MuPDF.NET
             TextPage textpage,
             (float x0, float y0, float x1, float y1) cell,
             bool markdown = false,
-            PageInfo rawPageInfo = null)
+            PageInfo rawPageInfo = null,
+            bool clean = false)
         {
             if (textpage == null)
                 return "";
@@ -2284,17 +2299,23 @@ namespace MuPDF.NET
                                 if (ch.Bbox == null)
                                     continue;
                                 var charRect = new Rect(ch.Bbox);
-                                var intersection = charRect & cellRect;
-                                if (intersection != null && !intersection.IsEmpty
-                                    && intersection.Width * intersection.Height
-                                        > 0.5 * charRect.Width * charRect.Height)
+                                bool inCell;
+                                if (charRect.IsEmpty)
                                 {
+                                    var origin = ch.Origin;
+                                    inCell = cellRect.Contains(new Point(origin.x, origin.y));
+                                }
+                                else
+                                {
+                                    var intersection = charRect & cellRect;
+                                    inCell = intersection != null && !intersection.IsEmpty
+                                        && intersection.Width * intersection.Height
+                                            > 0.5 * charRect.Width * charRect.Height;
+                                }
+                                if (inCell)
                                     spanText.Append(ch.C);
-                                }
                                 else if (TableConstants.WhiteSpaces.Contains(ch.C))
-                                {
                                     spanText.Append(' ');
-                                }
                             }
                         }
                         else if (!string.IsNullOrEmpty(span.Text))
@@ -2339,6 +2360,9 @@ namespace MuPDF.NET
 
                         if (span.Chars != null && span.Chars.Count > 2)
                             spanStr = spanStr.TrimEnd();
+
+                        if (clean)
+                            spanStr = WebUtility.HtmlEncode(spanStr);
 
                         int suffixLen = suffix.Length;
                         if (suffixLen > 0 && text.Length >= suffixLen
@@ -2407,6 +2431,14 @@ namespace MuPDF.NET
 
                         if (span["chars"] is not List<Dictionary<string, object>> spanChars)
                             continue;
+                        float asc = span.TryGetValue("ascender", out var ascObj) ? Convert.ToSingle(ascObj) : 0.8f;
+                        float dsc = span.TryGetValue("descender", out var dscObj) ? Convert.ToSingle(dscObj) : -0.2f;
+                        if (asc < 1e-3f)
+                        {
+                            asc = 0.9f;
+                            dsc = -0.1f;
+                        }
+                        float lineAscent = fontsize * (asc - dsc > 0 ? asc / (asc - dsc) : 0.8f);
                         foreach (var ch in spanChars.OrderBy(c => ((float[])c["bbox"])[0]))
                         {
                             var cb = (float[])ch["bbox"];
@@ -2418,11 +2450,12 @@ namespace MuPDF.NET
                             matrix.F = origin.Y;
                             string text = (string)ch["c"];
 
-                            chars.Add(new Dictionary<string, object>
+                            var charDict = new Dictionary<string, object>
                             {
                                 ["adv"] = upright ? bbox.Width : bbox.Height,
                                 ["bottom"] = bbox.Y1,
                                 ["doctop"] = bbox.Y0 + doctopBase,
+                                ["line_top"] = orig[1] - lineAscent + doctopBase,
                                 ["fontname"] = fontname,
                                 ["height"] = bbox.Height,
                                 ["matrix"] = new float[]
@@ -2442,7 +2475,22 @@ namespace MuPDF.NET
                                 ["x1"] = bbox.X1,
                                 ["y0"] = bboxCtm.Y0,
                                 ["y1"] = bboxCtm.Y1,
-                            });
+                            };
+                            if (!upright && dirX == 0)
+                            {
+                                float ox = orig[0];
+                                if (dirY > 0)
+                                {
+                                    charDict["line_x0"] = ox - (fontsize - lineAscent);
+                                    charDict["line_x1"] = ox + lineAscent;
+                                }
+                                else
+                                {
+                                    charDict["line_x0"] = ox - lineAscent;
+                                    charDict["line_x1"] = ox + (fontsize - lineAscent);
+                                }
+                            }
+                            chars.Add(charDict);
                         }
                     }
                 }
@@ -2630,6 +2678,17 @@ namespace MuPDF.NET
                 return null;
             }
 
+            static bool PathColorsEqual(object a, object b)
+            {
+                if (ReferenceEquals(a, b))
+                    return true;
+                if (a == null || b == null)
+                    return false;
+                if (a is float[] fa && b is float[] fb)
+                    return fa.Length == fb.Length && fa.SequenceEqual(fb);
+                return Equals(a, b);
+            }
+
             (List<Rect> graphicsBboxes, List<Dictionary<string, object>> pathList) CleanGraphics(
                 List<Dictionary<string, object>> allPaths)
             {
@@ -2638,7 +2697,12 @@ namespace MuPDF.NET
                 foreach (var pathDict in allPaths)
                 {
                     string pathType = pathDict.TryGetValue("type", out var ptObj) ? ptObj as string : null;
-                    if (linesStrict && pathType == "f"
+                    bool isInvisibleFs = pathType == "fs"
+                        && PathColorsEqual(pathDict.TryGetValue("fill", out var fillObj) ? fillObj : null,
+                            pathDict.TryGetValue("color", out var colorObj) ? colorObj : null)
+                        && Convert.ToSingle(pathDict.TryGetValue("fill_opacity", out var fo) ? fo : 0) == 1
+                        && Convert.ToSingle(pathDict.TryGetValue("stroke_opacity", out var so) ? so : 0) == 1;
+                    if (linesStrict && (pathType == "f" || isInvisibleFs)
                         && TryPathDictRect(pathDict, out var pathRect)
                         && pathRect.Width > snapX && pathRect.Height > snapY)
                     {
@@ -3168,6 +3232,15 @@ namespace MuPDF.NET
         {
             return Convert.ToSingle(d[key]);
         }
+
+        static float LineTop(Dictionary<string, object> obj)
+            => obj != null && obj.ContainsKey("line_top") ? F(obj, "line_top") : F(obj, "doctop");
+
+        static float LineX0(Dictionary<string, object> obj)
+            => obj != null && obj.ContainsKey("line_x0") ? F(obj, "line_x0") : F(obj, "x0");
+
+        static float LineX1(Dictionary<string, object> obj)
+            => obj != null && obj.ContainsKey("line_x1") ? F(obj, "line_x1") : F(obj, "x1");
     }
 
     /// <summary>

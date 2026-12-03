@@ -2553,6 +2553,18 @@ namespace MuPDF.NET
         }
 
         /// <summary>
+        /// Find approximate text occurrences with their edit distance and quads
+        /// (PyMuPDF <c>Page.search_for_fuzzy</c>).
+        /// </summary>
+        /// <param name="needle">Text to search for after Unicode case-folding and whitespace folding.</param>
+        /// <param name="maxEdits">Maximum insertions, deletions and substitutions. Must be non-negative and smaller than the normalized needle length.</param>
+        /// <param name="clip">Restrict text extraction to this rectangle. Ignored when <paramref name="textpage"/> is supplied.</param>
+        /// <param name="textpage">Reuse a <see cref="TextPage"/> belonging to this page.</param>
+        /// <returns>One <see cref="FuzzySearchHit"/> per selected occurrence, in extraction order.</returns>
+        public List<FuzzySearchHit> SearchForFuzzy(string needle, int maxEdits, Rect clip = null, TextPage textpage = null)
+            => TextSearchFuzzy.Search(this, needle, maxEdits, clip, textpage);
+
+        /// <summary>
         /// Retrieve the text contained in a rectangle.
         /// </summary>
         /// <param name="rect">Target rectangle in unrotated page coordinates.</param>
@@ -3583,7 +3595,7 @@ namespace MuPDF.NET
                 mupdf.PdfPage page = NativePdfPage;
                 mupdf.PdfDocument pdf = RequireParent().NativePdfDocument;
 
-                object[] value = Helpers.JmInsertFontLegacy(pdf, RequireParent(), bfname, fontfile, fontbuffer,
+                object[] value = Helpers.JM_insert_font(pdf, RequireParent(), bfname, fontfile, fontbuffer,
                     set_simple, idx, wmode, serif, encoding, ordering);
                 mupdf.PdfObj resources = mupdf.mupdf.pdf_dict_get_inheritable(page.obj(), mupdf.mupdf.pdf_new_name("Resources"));
                 if (mupdf.mupdf.pdf_is_dict(resources) == 0)
@@ -3931,8 +3943,9 @@ namespace MuPDF.NET
                 mupdf.mupdf.pdf_dict_del(obj, key);
                 return;
             }
-            var val = mupdf.mupdf.pdf_new_text_string(language);
-            mupdf.mupdf.pdf_dict_put(obj, key, val);
+            var lang = mupdf.mupdf.fz_text_language_from_string(language);
+            string tag = mupdf.mupdf.fz_string_from_text_language2(lang);
+            mupdf.mupdf.pdf_dict_put_text_string(obj, key, tag);
         }
 
         /// <summary>
@@ -4979,7 +4992,9 @@ namespace MuPDF.NET
                         || annotType == AnnotationType.PolyLine
                         || annotType == AnnotationType.Polygon
                         || annotType == AnnotationType.Text
-                        || annotType == AnnotationType.Ink)
+                        || annotType == AnnotationType.Ink
+                        || annotType == AnnotationType.Square
+                        || annotType == AnnotationType.Circle)
                     {
                         annot.UpdateAppearance(rotate: annotType == AnnotationType.Stamp || annotType == AnnotationType.Text ? 0 : -1);
                     }
@@ -5831,10 +5846,13 @@ namespace MuPDF.NET
         /// <summary>
         /// Find tables on the page and return an object with related information. Typically, the default values of the many parameters will be sufficient. Adjustments should ever only be needed in corner case situations.
         /// </summary>
-        /// <param name="settings">Table finder settings object.</param>
+        /// <param name="settings">Table finder settings object. Strategy values such as <c>"lines"</c> or <c>"lines_strict"</c> select the line grid; they do not turn layout analysis off.</param>
         /// <param name="paths">list of vector graphics in the format as returned be Page.get_drawings. Using this parameter will prevent the method to extract vector graphics itself. This is useful if the vector graphics are already available. This can save execution time significantly.</param>
         /// <param name="addLines">Add vector lines when detecting tables.</param>
         /// <param name="addBoxes">Add vector boxes when detecting tables.</param>
+        /// <param name="useLayout">When true (default), layout analysis gates or completes line-based detection. Pass false for line-based detection only. Strategy does not change this.</param>
+        /// <param name="union">When true, fuse layout table grids with line-based candidates. Off by default. Requires layout analysis.</param>
+        /// <param name="refine">When true, refine each table's cell grid and attach span placements. Off by default.</param>
         /// <returns>a `TableFinder` object that has the following significant attributes:</returns>
         public TableFinder FindTables(
             TableSettings settings = null,
@@ -6118,6 +6136,9 @@ namespace MuPDF.NET
 
         internal List<Rect> search_for_rects(string needle, Quad clip = null, int max_hits = 16, int flags = 0, TextPage textpage = null)
             => search_for(needle, clip, max_hits, flags, textpage);
+
+        internal List<FuzzySearchHit> search_for_fuzzy(string needle, int max_edits, Rect clip = null, TextPage textpage = null)
+            => SearchForFuzzy(needle, max_edits, clip, textpage);
 
         // Insertion helpers.
         internal (float spare_height, float scale) insert_htmlbox(Rect rect, string text, string css = null, float scale_low = 0,

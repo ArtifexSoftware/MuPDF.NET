@@ -10,7 +10,7 @@ GitHub: `39-GetKeyValues <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/
 
 ``widgets.pdf`` is the same one-page form as :doc:`08-FormWidgets </examples/widgets/index>` (text, checkbox, radio, combo, list). ``Utils.GetKeyValues`` returns one dictionary entry per field name. The listing is a table with columns ``name``, ``field_value``, ``pages`` (0-based page indices), and ``terminal``. Radio buttons collapse to a single ``plan`` value (``Pro``). ``includeXrefs`` is ``false`` so widget xref numbers are omitted (they change if the PDF is rebuilt). The listing is UTF-8 without a BOM.
 
-To **list each widget instance** (name, type, value) on a page, see :doc:`08-FormWidgets </examples/widgets/index>`.
+To **list each widget instance** (name, type, value) on a page, see :doc:`08-FormWidgets </examples/widgets/index>`. To **list the AcroForm document-wide** (names, types, CSV), see :doc:`43-FormFields </examples/formfields/index>`.
 
 .. code-block:: cs
 

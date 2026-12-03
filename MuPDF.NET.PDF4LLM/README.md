@@ -2,7 +2,7 @@
 
 **Deprecated.** This package **will be removed**. 2.1 is an empty type-forward stub (same pattern as PyPI [pymupdf4llm 2.1](https://pypi.org/project/pymupdf4llm/)).
 
-**Do not add this package.** Use [MuPDF.NET](https://www.nuget.org/packages/MuPDF.NET) **4.1** (`Document.ToMarkdown` / `ToJson` / `ToText` / `ToChunks`, `MuPDF4LLM.SetLayout`, `Utils.LoadAiAsync`) and [MuPDF.NET.Office](https://www.nuget.org/packages/MuPDF.NET.Office) **2.1** for Office/HWP. Until removal, existing `PackageReference Include="MuPDF.NET.PDF4LLM"` lines still type-forward from `MuPDF.NET.dll`.
+**Do not add this package.** Use [MuPDF.NET](https://www.nuget.org/packages/MuPDF.NET) **4.2** (`Document.ToMarkdown` / `ToJson` / `ToText` / `ToChunks`, `MuPDF4LLM.SetLayout`, `Utils.LoadAiAsync`) and [MuPDF.NET.Office](https://www.nuget.org/packages/MuPDF.NET.Office) **2.2** for Office/HWP. Until removal, existing `PackageReference Include="MuPDF.NET.PDF4LLM"` lines still type-forward from `MuPDF.NET.dll`.
 
 **API naming:** Public members use C# conventions — PascalCase methods and properties, camelCase parameters (for example `writeImages`, `includeXrefs`, `useLayout`). Python-style names from [pymupdf4llm](https://pypi.org/project/pymupdf4llm/) appear only in internal port alignment and in the optional Python layout worker; customer-facing docs and IntelliSense use the C# names below.
 
@@ -103,7 +103,7 @@ pdf.Save("readme.pdf");
 ```csharp
 using MuPDF.NET;
 
-MuPDF4LLM.SetLayout(true);    // default when the pymupdf 2.1 worker is installed
+MuPDF4LLM.SetLayout(true);    // default when the pymupdf 2.2 worker is installed
 MuPDF4LLM.SetLayout(false);   // classic RAG markdown (IdentifyHeaders, TocHeaders)
 ```
 
@@ -184,9 +184,9 @@ Additional public helpers: `LayoutParseHelpers.ReadPageLayoutRaw`, `LayoutParseH
 ## Requirements
 
 - **.NET:** netstandard2.0, net461, net472, net48, net5.0–net8.0
-- **MuPDF.NET:** **4.1.2** (MuPDF bind **1.28.6**)
+- **MuPDF.NET:** **4.2.0** (MuPDF bind **1.28.6**)
 - **Layout (optional):** see [MuPDF.NET README — Layout analysis](../README.md#layout-analysis-optional)
-- **Office / HWP:** [MuPDF.NET.Office](https://www.nuget.org/packages/MuPDF.NET.Office) **2.1.0**
+- **Office / HWP:** [MuPDF.NET.Office](https://www.nuget.org/packages/MuPDF.NET.Office) **2.2.0**
 - **AI/RAG helpers:** net8.0 + `Microsoft.Extensions.AI` (included in the net8.0 package build)
 
 ## License

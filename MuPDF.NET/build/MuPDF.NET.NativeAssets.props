@@ -7,6 +7,8 @@
     Prefer RuntimeInformation.OSArchitecture, HOSTTYPE, and NETCoreSdkPortableRuntimeIdentifier.
   -->
   <PropertyGroup>
+    <!-- Kept in sync with ArtifexMuPDFVersion by generate-runtimejson.ps1. -->
+    <MuPDFNativeAssetsPackageVersion Condition="'$(MuPDFNativeAssetsPackageVersion)' == ''">1.28.6</MuPDFNativeAssetsPackageVersion>
     <!-- Explicit RuntimeIdentifier (e.g. publish -r) wins. -->
     <MuPDFNativeAssetsRuntimeId Condition="'$(MuPDFNativeAssetsRuntimeId)' == '' and '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</MuPDFNativeAssetsRuntimeId>
 

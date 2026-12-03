@@ -415,6 +415,53 @@ namespace MuPDF.NET.Test
                 Assert.Equal(epage, Convert.ToInt32(dest["page"], CultureInfo.InvariantCulture) + 1);
         }
 
+        [Fact]
+        public void test_5239()
+        {
+            using var doc = new Document();
+            doc.NewPage();
+            doc.SetToc(new List<object> { new object[] { 1, "Chapter 1", 1 } });
+            var p = new Point(100, 200);
+            var destDict = new Dictionary<string, object>
+            {
+                ["kind"] = Constants.LinkGoto,
+                ["page"] = 0,
+                ["to"] = p,
+            };
+            doc.SetTocItem(0, destDict: destDict);
+            var toc = doc.GetToc(simple: false);
+            var to = ToPoint(toc[0].link["to"]);
+            Assert.Equal(p.X, to.X, 3);
+            Assert.Equal(p.Y, to.Y, 3);
+        }
+
+        [Fact]
+        public void test_set_toc_y_with_shifted_cropbox()
+        {
+            // TOC y is in page space. Destinations are in PDF user space (MediaBox).
+            using var doc = new Document();
+            var page = doc.NewPage(width: 612, height: 792);
+            page.SetCropBox(new Rect(108, 90, 504, 702));
+            float y = 304.6222839355469f;
+            doc.SetToc(new List<object> { new object[] { 1, "title", 1, y } });
+            var toc = doc.GetToc(simple: false);
+            float actualY = ToPoint(toc[0].link["to"]).Y;
+            Assert.True(Math.Abs(actualY - y) < 0.05, $"y {y} vs {actualY}");
+        }
+
+        [Fact]
+        public void test_4484()
+        {
+            using var doc = new Document(Doc("test_4484.pdf"));
+            var toc = new List<object> { new object[] { 1, "Engine Fire In Flight", 0, 304.6222839355469f } };
+            doc.SetToc(toc);
+            var readToc = doc.GetToc(simple: false);
+            float desiredY = 304.6222839355469f;
+            float actualY = ToPoint(readToc[0].link["to"]).Y;
+            float dy = Math.Abs(actualY - desiredY);
+            Assert.True(dy < 0.01, $"dy too large: desired={desiredY} actual={actualY} dy={dy}");
+        }
+
         // ─── helpers (str(toc-item) / dict equality) ─────────────
 
         static string FormatSimpleTocEntry(int level, string title, int page) =>

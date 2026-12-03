@@ -1140,5 +1140,115 @@ namespace MuPDF.NET.Test
             for (int i = 0; i < expected.Count; i++)
                 Assert.Equal(expected[i], results[i]);
         }
+
+        [Fact]
+        public void test_5201()
+        {
+            Console.WriteLine();
+            string path1 = Out("test_5201_out1.pdf");
+            string path2 = Out("test_5201_out2.pdf");
+            using var document = new Document();
+            var page = document.NewPage();
+
+            PageInfo ShowText(string prefix)
+            {
+                var text = (PageInfo)page.GetText("rawdict");
+                for (int iB = 0; iB < text.Blocks.Count; iB++)
+                {
+                    Console.WriteLine($"block {iB}");
+                    var block = text.Blocks[iB];
+                    if (block.Lines == null)
+                        continue;
+                    for (int iL = 0; iL < block.Lines.Count; iL++)
+                    {
+                        Console.WriteLine($"    line {iL}");
+                        var line = block.Lines[iL];
+                        if (line.Spans == null)
+                            continue;
+                        for (int iS = 0; iS < line.Spans.Count; iS++)
+                        {
+                            Console.WriteLine($"        span {iS}");
+                            var span = line.Spans[iS];
+                            if (span.Chars == null)
+                                continue;
+                            for (int iC = 0; iC < span.Chars.Count; iC++)
+                            {
+                                var ch = span.Chars[iC];
+                                Console.WriteLine($"        char {iC}");
+                                Console.WriteLine($"            {prefix}origin=({ch.Origin.x}, {ch.Origin.y}) bbox=({ch.Bbox.x0}, {ch.Bbox.y0}, {ch.Bbox.x1}, {ch.Bbox.y1}) c={ch.C}");
+                            }
+                        }
+                    }
+                }
+                return text;
+            }
+
+            static List<MuPDF.NET.Char> Chars(PageInfo text)
+            {
+                var chars = new List<MuPDF.NET.Char>();
+                foreach (var block in text.Blocks)
+                {
+                    if (block.Lines == null)
+                        continue;
+                    foreach (var line in block.Lines)
+                    {
+                        if (line.Spans == null)
+                            continue;
+                        foreach (var span in line.Spans)
+                        {
+                            if (span.Chars == null)
+                                continue;
+                            chars.AddRange(span.Chars);
+                        }
+                    }
+                }
+                return chars;
+            }
+
+            static void ShowChars(IReadOnlyList<MuPDF.NET.Char> chars, string prefix)
+            {
+                foreach (var ch in chars)
+                    Console.WriteLine($"{prefix}origin=({ch.Origin.x}, {ch.Origin.y}) bbox=({ch.Bbox.x0}, {ch.Bbox.y0}, {ch.Bbox.x1}, {ch.Bbox.y1}) c={ch.C}");
+            }
+
+            page.InsertText(new Point(20, 40), "This is the example text");
+            page.InsertText(new Point(20, 60), "This is the example text");
+            page.InsertText(new Point(20, 80), "This is the example text");
+            var text1 = ShowText("1: ");
+            document.Save(path1);
+            Console.WriteLine($"Have saved to path1={path1}");
+
+            page.AddRedactAnnot(new Rect(50, 70, 120, 80));
+            page.ApplyRedactions();
+            var text2 = ShowText("2: ");
+            document.Save(path2);
+            Console.WriteLine($"Have saved to path2={path2}");
+
+            var chars1 = Chars(text1).TakeLast(3).ToList();
+            var chars2 = Chars(text2).TakeLast(3).ToList();
+            ShowChars(chars1, "1: ");
+            ShowChars(chars2, "2: ");
+            int numErrors = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                var char1 = chars1[i];
+                var char2 = chars2[i];
+                float[] x1 = { char1.Origin.x, char1.Origin.y, char1.Bbox.x0, char1.Bbox.y0, char1.Bbox.x1, char1.Bbox.y1 };
+                float[] x2 = { char2.Origin.x, char2.Origin.y, char2.Bbox.x0, char2.Bbox.y0, char2.Bbox.x1, char2.Bbox.y1 };
+                for (int k = 0; k < x1.Length; k++)
+                {
+                    float dd = x2[k] - x1[k];
+                    Console.WriteLine($"dd={dd}");
+                    if (Math.Abs(dd) >= 0.1f)
+                        numErrors++;
+                }
+            }
+
+            Console.WriteLine($"num_errors={numErrors}");
+            if (_Version.mupdf_version_tuple_at_least(1, 28, 5))
+                Assert.True(numErrors > 0);
+            else
+                Assert.Equal(0, numErrors);
+        }
     }
 }

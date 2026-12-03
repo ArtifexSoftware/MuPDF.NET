@@ -53,3 +53,16 @@ $runtimeLines.Add('}')
 
 [System.IO.File]::WriteAllLines($OutputPath, $runtimeLines, [System.Text.UTF8Encoding]::new($false))
 Write-Host "Generated $OutputPath (version $Version)"
+
+$nativePropsPath = Join-Path $root '..\MuPDF.NET\build\MuPDF.NET.NativeAssets.props'
+if (Test-Path $nativePropsPath) {
+    $nativeProps = [System.IO.File]::ReadAllText($nativePropsPath)
+    $updated = [regex]::Replace(
+        $nativeProps,
+        '(<MuPDFNativeAssetsPackageVersion Condition="''\$\(MuPDFNativeAssetsPackageVersion\)'' == ''''">)[^<]+(</MuPDFNativeAssetsPackageVersion>)',
+        ('${1}' + $Version + '${2}'))
+    if ($updated -ne $nativeProps) {
+        [System.IO.File]::WriteAllText($nativePropsPath, $updated, [System.Text.UTF8Encoding]::new($false))
+        Write-Host "Set MuPDFNativeAssetsPackageVersion=$Version in $nativePropsPath"
+    }
+}

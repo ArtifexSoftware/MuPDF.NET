@@ -10,7 +10,7 @@ GitHub: `08-FormWidgets <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/t
 
 ``widgets.pdf`` is a one-page form with text, checkbox, radio, combo, and list fields. ``Widgets()`` walks page 0. Rows are ``FieldName``, ``FieldTypeString``, ``FieldValue``, sorted by name.
 
-To **extract field names and values as a dictionary**, see :doc:`39-GetKeyValues </examples/getkeyvalues/index>`.
+To **list the AcroForm document-wide** (names, types, CSV), see :doc:`43-FormFields </examples/formfields/index>`. To **extract field names and values as a dictionary**, see :doc:`39-GetKeyValues </examples/getkeyvalues/index>`.
 
 .. code-block:: cs
 

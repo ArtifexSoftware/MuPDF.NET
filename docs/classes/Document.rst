@@ -23,6 +23,7 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.CanSaveIncrementally`           Check if incremental save is possible
 :meth:`Document.GetChapterPageCount`            Number of pages in chapter
 :meth:`Document.Close`                          Close the document
+:meth:`Document.GetFormFields`                  PDF only: form-field synopsis as a FormFields object
 :meth:`Document.ConvertToPdf`                   Write a PDF version to memory (also Convert2Pdf)
 :meth:`Document.CopyPage`                       PDF only: copy a page reference
 :meth:`Document.DeleteTocItem`                  PDF only: remove a single TOC item
@@ -2133,6 +2134,21 @@ This class represents a document. It can be constructed from a file or from memo
     Contains (chapter, pno) of the document's last page. Relevant only for document types with chapter support (EPUB currently). Other documents will return `(0, PageCount - 1)` and `(0, -1)` if it has no pages.
 
     :type: int
+
+  .. method:: GetFormFields(bool repair: false, bool verbose: false)
+
+    PDF only: Return all form fields as a :ref:`FormFields` object.
+
+    :arg bool repair: If true, repair flat radio groups, flat fields, and combined field-widgets. Default is ``false``.
+    :arg bool verbose: If true, print specification issues and repair progress. Default is ``false``.
+    :rtype: :ref:`FormFields`
+    :returns: a ``FormFields`` synopsis of the document's AcroForm fields and widgets.
+
+    Example::
+
+        var fields = doc.GetFormFields();
+        foreach (string name in fields.FieldNames())
+            Console.WriteLine(name);
 
   .. Attribute:: FormFonts
 

@@ -148,6 +148,22 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
 
        The PDF :data:`xref` of the widget.
 
+    .. attribute:: PageNumber
+
+       0-based page number for widgets collected by :meth:`Document.GetFormFields`. ``null`` when the widget lives on a ``/Template``.
+
+    .. attribute:: TemplateXref
+
+       Template object xref when the widget lives on a ``/Template``. ``null`` for page widgets.
+
+    .. attribute:: ParentXref
+
+       Parent field xref, or 0 if none.
+
+    .. attribute:: BtnOnState
+
+       Button on-state name for checkbox and radio widgets.
+
     .. attribute:: Script
        
        JavaScript text (unicode) for an action associated with the widget, or ``null``. This is the only script action supported for **button type** widgets.

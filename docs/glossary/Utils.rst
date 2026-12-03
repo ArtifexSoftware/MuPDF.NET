@@ -615,6 +615,8 @@ Yet others are handy, general-purpose utilities.
 
          Use parameters ``vertical_strategy`` and ``horizontal_strategy`` **instead** for a more fine-grained treatment of the dimensions.
 
+         Strategy does **not** turn layout analysis off. Line-based detection only is ``use_layout: false``.
+
       :arg string vertical_strategy: vertical grid detection strategy. Same values as ``strategy``. Default ``"lines"``.
       :arg string horizontal_strategy: horizontal grid detection strategy. Same values as ``strategy``. Default ``"lines"``.
       :arg List<Edge> vertical_lines: explicit vertical edges when the strategy is ``"explicit"``.
@@ -635,9 +637,9 @@ Yet others are handy, general-purpose utilities.
 
       :arg float text_tolerance: Characters will be combined into words only if their distance is no larger than this value (points). Default is 3. Instead of this value, separate values can be specified for the dimensions using ``text_x_tolerance`` and ``text_y_tolerance``.
 
-      :arg bool use_layout: when ``true``, use the layout pipeline for table detection. Default ``true``.
-      :arg bool union: when ``true``, fuse layout tables with line-based tables.
-      :arg bool refine: when ``true``, attach span placements to detected tables.
+      :arg bool use_layout: when ``true`` (default), layout analysis gates or completes line-based detection. Pass ``false`` for line-based detection only. ``strategy`` does not change this.
+      :arg bool union: when ``true``, fuse layout tables with line-based tables. Off by default. Requires layout analysis.
+      :arg bool refine: when ``true``, attach span placements to detected tables. Off by default.
 
       :rtype: List
       :return: a list of ``Table``

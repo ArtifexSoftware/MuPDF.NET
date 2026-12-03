@@ -124,6 +124,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 :meth:`Page.ReadContents`          PDF only: get complete, concatenated /Contents source
 :meth:`Page.Run`                   Run a page through a device
 :meth:`Page.SearchFor`             Search for a string, returning quads
+:meth:`Page.SearchForFuzzy`        Search for approximate text, returning text, distance, and quads
 :meth:`Page.SearchForRects`        Search for a string, returning rectangles
 :meth:`Page.SetCropBox`            PDF only: modify the `/Cropbox` (visible page)
 :meth:`Page.SetArtBox`             PDF only: modify `/ArtBox`
@@ -592,13 +593,15 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       Find tables on the page and return a :class:`TableFinder`. Typically, the default :class:`TableSettings` is sufficient. Adjustments should ever only be needed in corner case situations.
 
-      :arg TableSettings settings: table-finder settings. ``null`` uses defaults (``VerticalStrategy`` / ``HorizontalStrategy`` ``"lines"``). See :class:`TableSettings`.
+      Line-based detection only is ``useLayout: false``. Setting :class:`TableSettings` to ``"lines"`` or ``"lines_strict"`` does **not** turn layout analysis off (default ``useLayout`` is ``true``).
+
+      :arg TableSettings settings: table-finder settings. ``null`` uses defaults (``VerticalStrategy`` / ``HorizontalStrategy`` ``"lines"``). See :class:`TableSettings`. Strategy selects the line grid; it does not disable layout analysis.
       :arg IList paths: optional vector graphics (``IList<Dictionary<string, object>>``) in the format returned by :meth:`Page.GetDrawings`. When this is provided, the method does not extract vector graphics itself.
       :arg IList addLines: extra vector lines (``IList<(Point p1, Point p2)>``) considered during detection.
       :arg IList<Rect> addBoxes: extra vector boxes considered during detection.
-      :arg bool useLayout: when ``true``, use the layout pipeline for table detection. Default ``true``.
-      :arg bool union: when ``true``, fuse layout tables with line-based tables.
-      :arg bool refine: when ``true``, attach span placements to detected tables.
+      :arg bool useLayout: when ``true`` (default), layout analysis gates or completes line-based detection. Pass ``false`` for line-based detection only.
+      :arg bool union: when ``true``, fuse layout tables with line-based tables. Off by default. Requires layout analysis.
+      :arg bool refine: when ``true``, attach span placements to detected tables. Off by default.
 
       :rtype: :class:`TableFinder`
       :return: a :class:`TableFinder`. Use :attr:`TableFinder.Tables` or the indexer to get each :class:`Table`.
@@ -629,6 +632,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
          Use parameters ``vertical_strategy`` and ``horizontal_strategy`` **instead** for a more fine-grained treatment of the dimensions.
 
+         Strategy does **not** turn layout analysis off. Line-based detection only is ``use_layout: false``.
+
       :arg string vertical_strategy: vertical grid detection strategy. Same values as ``strategy``. Default ``"lines"``.
       :arg string horizontal_strategy: horizontal grid detection strategy. Same values as ``strategy``. Default ``"lines"``.
       :arg List<Edge> vertical_lines: explicit vertical edges when the strategy is ``"explicit"``.
@@ -649,9 +654,9 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :arg float text_tolerance: Characters will be combined into words only if their distance is no larger than this value (points). Default is 3. Instead of this value, separate values can be specified for the dimensions using ``text_x_tolerance`` and ``text_y_tolerance``.
 
-      :arg bool use_layout: when ``true``, use the layout pipeline for table detection. Default ``true``.
-      :arg bool union: when ``true``, fuse layout tables with line-based tables.
-      :arg bool refine: when ``true``, attach span placements to detected tables.
+      :arg bool use_layout: when ``true`` (default), layout analysis gates or completes line-based detection. Pass ``false`` for line-based detection only. ``strategy`` does not change this.
+      :arg bool union: when ``true``, fuse layout tables with line-based tables. Off by default. Requires layout analysis.
+      :arg bool refine: when ``true``, attach span placements to detected tables. Off by default.
 
       :rtype: List
       :return: a list of :class:`Table`
@@ -1784,6 +1789,34 @@ In a nutshell, this is what you can do with MuPDF.NET:
       Same search as :meth:`Page.SearchFor`, returning :ref:`Rect` hits.
 
       :rtype: List<Rect>
+
+
+   .. method:: SearchForFuzzy(string needle, int maxEdits, Rect clip: null, TextPage textpage: null)
+
+      Search for approximate occurrences of *needle* using Levenshtein edit distance. No extra package is required. :meth:`Page.SearchFor` remains the faster choice for exact text.
+
+      :arg string needle: Text to search for. Unicode case folding is applied and runs of whitespace become one space. Leading and trailing query whitespace is ignored. A hyphen followed by a line break between letters is removed within a text block. Empty or whitespace-only queries return an empty list.
+      :arg int maxEdits: Required maximum number of insertions, deletions and substitutions. Must be non-negative and smaller than the normalized query length. Transposing adjacent characters costs two edits.
+      :arg Rect clip: Restrict text extraction to this rectangle. Ignored when *textpage* is supplied.
+      :arg TextPage textpage: Reuse a :ref:`TextPage` belonging to this page.
+
+      :rtype: List of ``FuzzySearchHit``
+
+      :returns: One ``FuzzySearchHit`` per selected occurrence, in extraction order. Each item has ``Text`` (matched original text), ``Distance`` (edit count after normalization), and ``Quads`` (a list of :ref:`Quad` objects in unrotated page coordinates).
+
+      Example of falling back to approximate search::
+
+        var hits = page.SearchFor(quote);
+        if (hits.Count > 0)
+            page.AddHighlightAnnot(hits);
+        else
+        {
+            foreach (var match in page.SearchForFuzzy(quote, maxEdits: 2))
+            {
+                Console.WriteLine($"{match.Text} {match.Distance}");
+                page.AddHighlightAnnot(match.Quads);
+            }
+        }
 
 
    .. method:: SetMediaBox(r)

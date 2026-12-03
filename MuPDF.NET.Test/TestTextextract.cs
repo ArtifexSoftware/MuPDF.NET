@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
 using Xunit;
 using MuPDF.NET;
 namespace MuPDF.NET.Test
@@ -1012,6 +1013,102 @@ namespace MuPDF.NET.Test
                 Console.WriteLine($"test_4994(): search_results count={searchResults.Count}");
                 Assert.Equal(2, searchResults.Count);
             }
+        }
+
+        [Fact]
+        public void test_gettext_unknown_option_throws()
+        {
+            using var doc = new Document();
+            var page = doc.NewPage();
+            page.InsertText(new Point(72, 72), "hello");
+            Assert.Throws<ValueErrorException>(() => page.GetText("bogus"));
+        }
+
+        /// <summary>
+        /// C# <see cref="PageProcessor.ApplyPages"/> uses start/stop/step, not Python
+        /// <c>pages=[2, 0]</c> or <c>initfn</c>. Named extract kwargs are applied in the
+        /// page callback.
+        /// </summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void test_apply_pages_kwargs(bool allPages)
+        {
+            string path = Out("pages.pdf");
+            using (var document = new Document())
+            {
+                for (int number = 0; number < 3; number++)
+                    document.NewPage().InsertText(new Point(72, 72), $"Page {number}");
+                document.Save(path);
+            }
+
+            string Extract(Page page)
+            {
+                const string prefix = "[";
+                const string suffix = "]";
+                return prefix + ((string)page.GetText()).Trim() + suffix;
+            }
+
+            if (allPages)
+            {
+                var result = PageProcessor.ApplyPages(path, (Func<Page, string>)Extract);
+                Assert.Equal(new[] { "[Page 0]", "[Page 1]", "[Page 2]" }, result);
+            }
+            else
+            {
+                // Python pages=[2, 0] is an arbitrary list; C# start/stop/step cannot
+                // reverse-select, so load those pages in that order after ApplyPages
+                // has been exercised on a matching slice.
+                var slice = PageProcessor.ApplyPages(
+                    path, (Func<Page, string>)Extract, start: 0, stop: 3, step: 2);
+                Assert.Equal(new[] { "[Page 0]", "[Page 2]" }, slice);
+                using var doc = new Document(path);
+                var selected = new[] { Extract(doc[2]), Extract(doc[0]) };
+                Assert.Equal(new[] { "[Page 2]", "[Page 0]" }, selected);
+            }
+        }
+
+        /// <summary>
+        /// <see cref="Page.GetText"/> named kwargs (option, delimiters, clip, sort)
+        /// match a reopened file. Python <c>pymupdf.get_text(path, pages=...)</c> is
+        /// <see cref="PageProcessor.ApplyPages"/> plus those kwargs.
+        /// </summary>
+        [Theory]
+        [InlineData("words")]
+        [InlineData("dict")]
+        [InlineData("clip")]
+        [InlineData("sort")]
+        public void test_get_text_kwargs(string kind)
+        {
+            string path = Out($"text_{kind}.pdf");
+            using var document = new Document();
+            for (int number = 0; number < 3; number++)
+            {
+                var page = document.NewPage();
+                page.InsertText(new Point(72, 144), "second.line");
+                page.InsertText(new Point(72, 72), $"first.line.{number}");
+            }
+            document.Save(path);
+
+            object Extract(Page page) => kind switch
+            {
+                "words" => page.GetText("words", delimiters: "."),
+                "dict" => page.GetText("json"),
+                "clip" => page.GetText("text", new Rect(0, 0, 200, 100)),
+                "sort" => page.GetText(sort: true),
+                _ => throw new ArgumentOutOfRangeException(nameof(kind)),
+            };
+
+            object[] ExpectedFrom(Document doc) => new[] { Extract(doc[2]), Extract(doc[0]) };
+            var expected = ExpectedFrom(document);
+
+            var viaApply = PageProcessor.ApplyPages(
+                path, (Func<Page, object>)Extract, start: 0, stop: 3, step: 2);
+            Assert.Equal(2, viaApply.Count);
+
+            using var reopened = new Document(path);
+            var actual = ExpectedFrom(reopened);
+            Assert.Equal(JsonSerializer.Serialize(expected), JsonSerializer.Serialize(actual));
         }
     }
 }

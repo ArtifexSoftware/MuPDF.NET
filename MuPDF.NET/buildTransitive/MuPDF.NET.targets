@@ -49,19 +49,23 @@
           Condition="'$(DisableMuPDFNativeAssetSelection)' != 'true' and '$(MuPDFNativeAssetsRuntimeId)' != ''">
     <PropertyGroup>
       <_MuPDFNativeRuntimeDir>$(OutputPath)runtimes/$(MuPDFNativeAssetsRuntimeId)/native/</_MuPDFNativeRuntimeDir>
+      <_MuPDFNativeVersionedDir Condition="'$(MuPDFNativeAssetsPackageFolder)' != '' and '$(MuPDFNativeAssetsPackageVersion)' != ''">$(MuPDFNativeAssetsPackageFolder)$(MuPDFNativeAssetsPackageVersion)\runtimes\$(MuPDFNativeAssetsRuntimeId)\native\</_MuPDFNativeVersionedDir>
     </PropertyGroup>
 
-    <ItemGroup Condition="Exists('$(_MuPDFNativeRuntimeDir)')">
-      <_MuPDFNativeAssetFile Include="$(_MuPDFNativeRuntimeDir)*" />
+    <!-- Prefer the NativeAssets version this MuPDF.NET build was packed against.
+         A glob of every version under the package id would copy 1.28.7 over 1.28.6
+         when both are in the NuGet cache. -->
+    <ItemGroup Condition="'$(_MuPDFNativeVersionedDir)' != '' and Exists('$(_MuPDFNativeVersionedDir)')">
+      <_MuPDFNativeAssetFile Include="$(_MuPDFNativeVersionedDir)*" />
     </ItemGroup>
-
-    <ItemGroup Condition="!Exists('$(_MuPDFNativeRuntimeDir)') and '$(MuPDFNativeAssetsPackageFolder)' != ''">
-      <_MuPDFNativeAssetFile Include="$(MuPDFNativeAssetsPackageFolder)*\runtimes\$(MuPDFNativeAssetsRuntimeId)\native\*" />
+    <ItemGroup Condition="'@(_MuPDFNativeAssetFile)' == '' and Exists('$(_MuPDFNativeRuntimeDir)')">
+      <_MuPDFNativeAssetFile Include="$(_MuPDFNativeRuntimeDir)*" />
     </ItemGroup>
 
     <Copy SourceFiles="@(_MuPDFNativeAssetFile)"
           DestinationFolder="$(OutputPath)"
-          SkipUnchangedFiles="true"
+          SkipUnchangedFiles="false"
+          OverwriteReadOnlyFiles="true"
           Condition="'@(_MuPDFNativeAssetFile)' != ''" />
   </Target>
 

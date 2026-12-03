@@ -9,6 +9,8 @@ TableSettings
 
 Configuration for :meth:`Page.FindTables`. Strategy values are ``"lines"``, ``"lines_strict"``, ``"text"`` and ``"explicit"``.
 
+Strategy selects the line grid. It does **not** turn layout analysis off. For line-based detection only, call :meth:`Page.FindTables` with ``useLayout: false``.
+
 
 ================================================ =======================================================
 **Method / Attribute**                           **Short Description**

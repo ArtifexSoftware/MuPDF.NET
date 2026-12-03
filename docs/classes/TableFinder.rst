@@ -29,17 +29,17 @@ Result of :meth:`Page.FindTables`: the tables detected on a page, plus the setti
   .. method:: TableFinder(Page page)
               TableFinder(Page page, TableSettings settings: null)
 
-     Create a :class:`TableFinder` and detect tables on *page*. ``null`` *settings* uses defaults via :meth:`TableSettings.Resolve`.
+     Create a :class:`TableFinder` and detect tables on *page*. ``null`` *settings* uses defaults via :meth:`TableSettings.Resolve`. Uses :meth:`Page.FindTables` defaults, including ``useLayout: true``.
 
      :arg Page page: the page to analyse.
-     :arg TableSettings settings: table-finder settings. ``null`` uses defaults.
+     :arg TableSettings settings: table-finder settings. ``null`` uses defaults. Strategy does not disable layout analysis.
 
   .. method:: FindTables(Page page, TableSettings settings: null)
 
-     Static entry that calls :meth:`Page.FindTables`.
+     Static entry that calls :meth:`Page.FindTables` (including default ``useLayout: true``). For line-based detection only, call :meth:`Page.FindTables` with ``useLayout: false``.
 
      :arg Page page: the page to analyse.
-     :arg TableSettings settings: table-finder settings. ``null`` uses defaults.
+     :arg TableSettings settings: table-finder settings. ``null`` uses defaults. Strategy does not disable layout analysis.
 
      :rtype: :class:`TableFinder`
 

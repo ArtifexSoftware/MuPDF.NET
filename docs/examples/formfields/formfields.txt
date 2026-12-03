@@ -1,0 +1,32 @@
+fields.Doc.PageCount = 1
+fields.Fields.Count = 7
+fields.CountFlatRbgs = 0
+fields.CountFlatFields = 0
+fields.CountFieldWidgets = 0
+country choice France
+email text ada@example.com
+fullName text Ada Lovelace
+language choice C#
+plan radio Pro
+subscribe checkbox Yes
+terms checkbox Off
+terminalCount=7
+country choice France
+email text ada@example.com
+fullName text Ada Lovelace
+language choice C#
+plan radio Pro
+subscribe checkbox Yes
+terms checkbox Off
+repairFieldWidget=False
+repairFlatRbg=False
+repairFlatField=False
+fields.CountFieldWidgets = 0
+fullName=Ada Byron
+dictCount=7
+language=Python
+country=Japan
+email=ada@artifex.com
+jsonChars=939
+csvChars=357
+

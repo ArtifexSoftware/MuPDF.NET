@@ -135,5 +135,34 @@ namespace MuPDF.NET.Test
 
             doc2.Save(Out("test_labels_styleA.pdf"));
         }
+
+        [Fact]
+        public void test_labels_style_letters_beyond_z()
+        {
+            using var doc = new Document();
+            for (int i = 0; i < 60; i++)
+                doc.NewPage();
+            doc.SetPageLabels(new List<Dictionary<string, object>>
+            {
+                new Dictionary<string, object>
+                {
+                    ["startpage"] = 0,
+                    ["prefix"] = "",
+                    ["style"] = "A",
+                    ["firstpagenum"] = 1,
+                },
+                new Dictionary<string, object>
+                {
+                    ["startpage"] = 56,
+                    ["prefix"] = "",
+                    ["style"] = "a",
+                    ["firstpagenum"] = 26,
+                },
+            });
+            var pageLabels = doc.Select(p => p.GetLabel()).ToList();
+            Assert.Equal(new[] { "Y", "Z", "AA", "BB", "CC" }, pageLabels.Skip(24).Take(5));
+            Assert.Equal(new[] { "YY", "ZZ", "AAA", "BBB", "CCC", "DDD" }, pageLabels.Skip(50).Take(6));
+            Assert.Equal(new[] { "z", "aa", "bb", "cc" }, pageLabels.Skip(56).Take(4));
+        }
     }
 }

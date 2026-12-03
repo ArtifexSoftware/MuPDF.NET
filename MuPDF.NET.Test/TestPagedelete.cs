@@ -292,5 +292,32 @@ namespace MuPDF.NET.Test
                 Assert.Equal(1, document.__len__());
             }
         }
+
+        [Fact]
+        public void test_5240()
+        {
+            Document MakeDocument()
+            {
+                var document = new Document();
+                for (int i = 0; i < 5; i++)
+                    document.NewPage();
+                return document;
+            }
+            using (var document = MakeDocument())
+            {
+                document.DeletePages(fromPage: -2, toPage: -1);
+                Assert.Equal(3, document.PageCount);
+            }
+            using (var document = MakeDocument())
+            {
+                document.DeletePages(-2, -1);
+                Assert.Equal(3, document.PageCount);
+            }
+            using (var document = MakeDocument())
+            {
+                document.DeletePages(-1, 2);
+                Assert.Equal(2, document.PageCount);
+            }
+        }
     }
 }
