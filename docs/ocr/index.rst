@@ -138,10 +138,10 @@ Default OCR is partial. Native PDF text is read as-is; only regions without extr
      - What is read
    * - Layout default; :meth:`Page.GetTextPageOcr` ``full: false``
      - Native lines kept. Images and unreadable areas OCR'd. One result.
-   * - ``full: true``, or layout ``forceOcr: true``
+   * - :meth:`Page.GetTextPageOcr` ``full: true``
      - Whole page rasterized and OCR'd. Native text is **not** read, so clean lines can pick up the same errors as a scan.
 
-Use the second row for an image-only page, or when the text layer is corrupt, misencoded, or misaligned. :doc:`36-Ocr </examples/ocr/index>` uses ``full: false`` on ``ocr-hybrid.pdf`` (native lines plus the slip) and ``full: true`` on ``ocr-scan.pdf``.
+``forceOcr`` is not this switch. It only decides **whether** layout extract runs OCR on a page the analysis would skip. The pass is still partial: legible native lines stay, and images are OCR'd. ``full`` exists only on :meth:`Page.GetTextPageOcr`. Use ``full: true`` for an image-only page, or when the text layer itself should be discarded. :doc:`36-Ocr </examples/ocr/index>` uses ``full: false`` on ``ocr-hybrid.pdf`` (native lines plus the slip) and ``full: true`` on ``ocr-scan.pdf``. ``forceOcr: true`` on that scan only forces the layout pass to run.
 
 
 Auto-OCR in layout extract
@@ -178,7 +178,7 @@ If no engine is available, the result is the same as ``useOcr: false``: native t
 Forcing OCR
 ------------------------------
 
-``forceOcr: true`` OCRs every requested page and ignores the analysis. Use it when the native text layer is corrupt, misencoded, or misaligned, or when a scan fails auto-detect. :doc:`36-Ocr </examples/ocr/index>` sets it on ``ocr-scan.pdf`` for that reason.
+``forceOcr: true`` runs the partial OCR pass on every requested page that is not text-only, and ignores the analysis. Legible native lines are kept. It does not rasterize the page; that is ``full: true`` on :meth:`Page.GetTextPageOcr`. Use ``forceOcr`` when a scan fails auto-detect. :doc:`36-Ocr </examples/ocr/index>` sets it on ``ocr-scan.pdf`` for that reason.
 
 .. code-block:: cs
 
