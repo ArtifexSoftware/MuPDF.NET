@@ -229,7 +229,7 @@ Built-in adaptors
 
 The built-in types live in ``MuPDF.NET.PDF4LLM.Ocr``. Wrap ``ExecOcr`` in a lambda that matches ``OcrPageFunction``: ``void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)``.
 
-**``keepOcrText`` keeps a previous OCR layer**, the invisible spans an earlier OCR pass already wrote. It does not mean “keep native PDF text”. Native versus image is ``full: false`` on :meth:`Page.GetTextPageOcr`, or layout ``useOcr`` without ``forceOcr``.
+``keepOcrText`` keeps a previous OCR layer: the invisible spans an earlier OCR pass already wrote. It does not mean “keep native PDF text”. Native versus image is ``full: false`` on :meth:`Page.GetTextPageOcr`, or layout ``useOcr`` without ``forceOcr``.
 
 .. list-table::
    :header-rows: 1
