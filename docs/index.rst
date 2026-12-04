@@ -39,6 +39,7 @@ Developer documentation to help you get started
 
     getting-started/index.rst
     the-basics/index.rst
+    ocr/index.rst
     compressing-files.rst
     office/index.rst
     examples/index.rst

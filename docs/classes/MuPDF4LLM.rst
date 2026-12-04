@@ -15,7 +15,7 @@ Layout analysis switch for Markdown, JSON, text extract, and chunks. Same namesp
 
 .. note::
 
-   Layout analysis is optional. It uses a Python worker (Python 3.11+ on ``PATH``, then ``dotnet msbuild -t:MuPDFNetSetupLayoutPython``). When that worker is installed, the pipeline is on by default. Without it, keep :meth:`SetLayout` (``false``) and use classic extract.
+   Layout analysis is optional. It uses a Python worker (Python 3.11+ on ``PATH``, then ``dotnet msbuild -t:MuPDFNetSetupLayoutPython``). When that worker is installed, the pipeline is on by default. Without it, keep :meth:`SetLayout` (``false``) and use classic extract. Layout auto-OCR is documented in :doc:`/ocr/index`.
 
 
 ================================================ =======================================================

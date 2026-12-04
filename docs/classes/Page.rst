@@ -1335,7 +1335,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg int flags: indicator bits controlling the content available for subsequent test extractions and searches -- see the parameter of :meth:`Page.GetText`.
       :arg string language: the expected language(s). Use "+"-separated values if multiple languages are expected, "eng+spa" for English and Spanish.
       :arg int dpi: the desired resolution in dots per inch. Influences recognition quality (and execution time).
-      :arg bool full: whether to OCR the full page, or just the displayed images.
+      :arg bool full: ``false`` (default) OCRs only images / unreadable areas and **keeps** extractable native text. ``true`` rasterizes the whole page and OCRs that image — native lines are **not** read; they are re-OCR'd with Tesseract.
       :arg string tessdata: The name of Tesseract's language support folder `tessdata`. If omitted, this information must be present as environment variable `TESSDATA_PREFIX`.
       :arg ImageFilterPipeline imageFilters: An optional image filter pipeline to be applied to the raster image before OCR processing. See :class:`ImageFilterPipeline`.
 
@@ -1345,9 +1345,11 @@ In a nutshell, this is what you can do with MuPDF.NET:
       
          a :ref:`TextPage`. Execution may be significantly longer than :meth:`Page.GetTextPage`.
 
-         For a full page OCR, **all text** will have the font "GlyphlessFont" from Tesseract. In case of partial OCR, normal text will keep its properties, and only text coming from images will have the GlyphlessFont.
+         For a full page OCR (``full: true``), **all text** comes from Tesseract (font "GlyphlessFont"), including text that was already selectable. For partial OCR (``full: false``), native PDF text is **read** and keeps its properties; only text coming from images has the GlyphlessFont.
 
          .. note:: **OCRed text is only available** to text extractions and searches if their `textpage` parameter specifies the output of this method.
+
+      See :doc:`/ocr/index` for Tesseract setup, layout auto-OCR, and pixmap OCR.
 
 
    .. method:: GetDrawings(bool extended: false)

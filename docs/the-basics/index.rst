@@ -120,6 +120,9 @@ Of course it is not just |PDF| which can have text extracted - all the :ref:`sup
     **API reference**
 
     - :meth:`Page.GetText`
+    - :meth:`Page.GetTextPageOcr`
+
+    See :doc:`/ocr/index` for RapidOCR, Tesseract setup, layout auto-OCR, and pixmap OCR.
 
 
 
@@ -1496,6 +1499,8 @@ The following example shows how to apply a gamma correction and scaling filter t
 .. note::
 
     See :ref:`ImageFilterPipeline <ImageFilterPipeline>` for available image filter pipeline methods.
+
+    See :doc:`/ocr/index` for Tesseract OCR of pages and images.
 
 
 .. include:: ../footer.rst

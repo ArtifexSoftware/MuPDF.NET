@@ -193,7 +193,7 @@ Yet others are handy, general-purpose utilities.
 
       If this attribute is ``null``, Tesseract-OCR is either not installed, or the environment variable is not set to point to Tesseract's language support folder. When it is ``null`` but Tesseract is installed, the ``tessdata`` folder may still be locatable; otherwise OCR methods have no language data.
 
-      The folder name can be used as parameter ``tessdata`` in methods :meth:`Page.GetTextPageOcr`, :meth:`Pixmap.SavePdfOCR` and :meth:`Pixmap.PdfOCR2Bytes`.
+      The folder name can be used as parameter ``tessdata`` in methods :meth:`Page.GetTextPageOcr`, :meth:`Pixmap.SavePdfOCR` and :meth:`Pixmap.PdfOCR2Bytes`. See :doc:`/ocr/index`.
 
       .. note:: This variable is now checked before OCR functions are tried. This prevents verbose messages from MuPDF.
 
@@ -849,7 +849,7 @@ Yet others are handy, general-purpose utilities.
 
    .. attribute:: RapidOcrAvailable
 
-      `true` when RapidOCR initialized successfully on this runtime.
+      `true` when RapidOCR initialized successfully on this runtime. On .NET 8, RapidOCR comes with the MuPDF.NET package. See :doc:`/ocr/index`.
 
       :type: bool
 
@@ -900,7 +900,7 @@ Yet others are handy, general-purpose utilities.
       :arg bool useOcr: *(layout mode)* run OCR on pages where it is likely to help.
       :arg string ocrLanguage: *(layout mode)* Tesseract language code(s).
       :arg bool forceOcr: *(layout mode)* OCR every page.
-      :arg OcrPageFunction ocrFunction: *(layout mode)* custom OCR callback. `null` uses the built-in OCR engine.
+      :arg OcrPageFunction ocrFunction: *(layout mode)* custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine. ``keepOcrText`` keeps a previous OCR layer (`true`) or replaces it (`false`). See :doc:`/ocr/index`.
       :arg string tableOutput: `"markdown"` (default) or `"html"` table rendering.
       :arg float? edgeThreshold: *(layout mode)* optional edge threshold passed to the layout analysis.
 

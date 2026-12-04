@@ -109,7 +109,7 @@ You should now have a PDF file in the project folder ready to view - all created
 Try more
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-See further examples in :doc:`../the-basics/index` and :doc:`../examples/index` (`MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_). If you get stuck, have new ideas, find something that you can't do or have a feature request please visit the `MuPDF Blog`_ and let us know.
+See further examples in :doc:`../the-basics/index`, :doc:`../ocr/index`, and :doc:`../examples/index` (`MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_). If you get stuck, have new ideas, find something that you can't do or have a feature request please visit the `MuPDF Blog`_ and let us know.
 
 
 
