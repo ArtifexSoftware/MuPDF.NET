@@ -323,7 +323,7 @@ Have a look at the examples to see some pixmap usage "at work".
       :arg string language: the languages occurring in the image. This must be specified in Tesseract format. Default is "eng" for English. Use "+"-separated Tesseract language codes for multiple languages, like "eng+spa" for English and Spanish.
       :arg string tessdata: folder name of Tesseract's language support. If omitted, this information must be present as environment variable `TESSDATA_PREFIX`.
 
-      .. note:: **Will fail** if Tesseract is not installed or if the environment variable "TESSDATA_PREFIX" is not set to the `tessdata` folder name and not provided as parameter.
+      .. note:: **Will fail** if Tesseract is not installed or if the environment variable "TESSDATA_PREFIX" is not set to the `tessdata` folder name and not provided as parameter. See :doc:`/ocr/index`.
 
    .. method:: PdfOCR2Bytes(bool compress: true, string language: "eng", string tessdata: null)
 

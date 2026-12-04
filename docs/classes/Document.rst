@@ -947,7 +947,7 @@ This class represents a document. It can be constructed from a file or from memo
 
   .. note::
 
-     The methods :meth:`ToMarkdown`, :meth:`ToJson`, :meth:`ToText` and :meth:`ToChunks` prepare document content for LLM and RAG workflows. Several of them depend on the **layout pipeline**, which must be switched on first with :meth:`MuPDF4LLM.SetLayout` (`true`). Parameters marked *(layout mode)* only take effect when the layout pipeline is active.
+     The methods :meth:`ToMarkdown`, :meth:`ToJson`, :meth:`ToText` and :meth:`ToChunks` prepare document content for LLM and RAG workflows. Several of them depend on the **layout pipeline**, which must be switched on first with :meth:`MuPDF4LLM.SetLayout` (`true`). Parameters marked *(layout mode)* only take effect when the layout pipeline is active. For RapidOCR, Tesseract, ``useOcr`` / ``forceOcr``, and :meth:`Page.GetTextPageOcr`, see :doc:`/ocr/index`.
 
   .. method:: ToMarkdown(bool header: true, bool footer: true, List<int> pages: null, bool writeImages: false, bool embedImages: false, string imagePath: "", string imageFormat: "png", string filename: "", bool forceText: true, bool pageChunks: false, bool pageSeparators: false, int dpi: 150, int ocrDpi: 150, float pageWidth: 612, float? pageHeight: null, bool ignoreCode: false, bool showProgress: false, bool useOcr: true, string ocrLanguage: "eng", bool forceOcr: false, OcrPageFunction ocrFunction: null, string tableOutput: "markdown", float? edgeThreshold: null)
 
@@ -973,7 +973,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg bool useOcr: *(layout mode)* run OCR on pages where it is likely to help.
     :arg string ocrLanguage: *(layout mode)* Tesseract language code(s), for example `"eng"` or `"eng+deu"`.
     :arg bool forceOcr: *(layout mode)* OCR every page, whatever the heuristics decide.
-    :arg OcrPageFunction ocrFunction: *(layout mode)* custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine.
+    :arg OcrPageFunction ocrFunction: *(layout mode)* custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine. ``keepOcrText`` is whether to keep text from a previous OCR of the page (`true` skips OCR if OCR spans already exist; `false` replaces them). :meth:`ToMarkdown` always calls the adaptor with `keepOcrText: false`. See :doc:`/ocr/index`.
     :arg string tableOutput: `"markdown"` (default) or `"html"` table rendering. Any other value raises `ArgumentException`.
     :arg float? edgeThreshold: *(layout mode)* optional edge threshold passed to the layout analysis.
 
@@ -1004,7 +1004,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg bool useOcr: run OCR on pages where it is likely to help.
     :arg string ocrLanguage: Tesseract language code(s), for example `"eng"` or `"eng+deu"`.
     :arg bool forceOcr: OCR every page, whatever the heuristics decide.
-    :arg OcrPageFunction ocrFunction: custom OCR callback. `null` uses the built-in OCR engine.
+    :arg OcrPageFunction ocrFunction: custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine. See :doc:`/ocr/index` for ``keepOcrText``.
     :arg string tableOutput: `"markdown"` (default) or `"html"` table rendering.
     :arg float? edgeThreshold: optional edge threshold passed to the layout analysis.
 
@@ -1032,7 +1032,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int tableMaxWidth: maximum width of a text table, in characters.
     :arg int tableMinColWidth: minimum width of a table column, in characters.
     :arg bool forceOcr: OCR every page, whatever the heuristics decide.
-    :arg OcrPageFunction ocrFunction: custom OCR callback. `null` uses the built-in OCR engine.
+    :arg OcrPageFunction ocrFunction: custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine. See :doc:`/ocr/index` for ``keepOcrText``.
     :arg float? edgeThreshold: optional edge threshold passed to the layout analysis.
 
     :rtype: `string`
@@ -1062,7 +1062,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg bool forceText: also extract text that sits on top of image regions.
     :arg bool useOcr: run OCR on pages where it is likely to help.
     :arg bool forceOcr: OCR every page, whatever the heuristics decide.
-    :arg OcrPageFunction ocrFunction: custom OCR callback. `null` uses the built-in OCR engine.
+    :arg OcrPageFunction ocrFunction: custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine. See :doc:`/ocr/index` for ``keepOcrText``.
 
     Invalid values for *tableMode*, *headerFooterMode*, *sentenceSplitter*, *tableOutput*, *maxTokens* or *minTokens* raise `ArgumentException`.
 
