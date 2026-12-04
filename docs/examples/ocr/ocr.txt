@@ -15,6 +15,92 @@ Issue 12
 .24 Nov 2026  Berth notice Berth 4 is open. Tide 07:40. Wind SW 12 kn. Unload timber before nooh. Inspect the crane rail. Spare list at the north gate: 12 bolts 12 nuts 2 shackles Next shift starts at 13:00. Keep this copy with the noon report: File with the minutes. Ncrth Pier ‑ Berth 4 ‑ staniding orders 
 
 
+=== ocr-scan.pdf ===
+scanUseFalseForceFalseCharCount=0
+=== scanUseFalseForceFalse useOcr False forceOcr False ===
+
+scanUseTrueForceFalseCharCount=0
+=== scanUseTrueForceFalse useOcr True forceOcr False ===
+
+scanUseTrueForceTrueCharCount=336
+=== scanUseTrueForceTrue useOcr True forceOcr True ===
+# NORTH PIER 
+
+Issue 12 
+
+.24 Nov 2026  Berth notice Berth 4 is open. Tide 07:40. Wind SW 12 kn. Unload timber before nooh. Inspect the crane rail. Spare list at the north gate: 12 bolts 12 nuts 2 shackles Next shift starts at 13:00. Keep this copy with the noon report: File with the minutes. Ncrth Pier ‑ Berth 4 ‑ staniding orders 
+
+
+scanUseFalseForceTrueCharCount=336
+=== scanUseFalseForceTrue useOcr False forceOcr True ===
+# NORTH PIER 
+
+Issue 12 
+
+.24 Nov 2026  Berth notice Berth 4 is open. Tide 07:40. Wind SW 12 kn. Unload timber before nooh. Inspect the crane rail. Spare list at the north gate: 12 bolts 12 nuts 2 shackles Next shift starts at 13:00. Keep this copy with the noon report: File with the minutes. Ncrth Pier ‑ Berth 4 ‑ staniding orders 
+
+
+=== ocr-mixed.pdf ===
+mixedUseFalseForceFalseCharCount=149
+=== mixedUseFalseForceFalse useOcr False forceOcr False ===
+**NORTH PIER** 
+
+**Issue 12** 
+
+Berth 4 is open. Tide 07:40. 
+
+
+
+Keep this copy with the noon report. 
+
+North Pier  -  Berth 4  -  standing orders 
+
+
+mixedUseTrueForceFalseCharCount=211
+=== mixedUseTrueForceFalse useOcr True forceOcr False ===
+**NORTH PIER** 
+
+**Issue 12** 
+
+Berth 4 is open. Tide 07:40. 
+
+Image only Unload timber before noon. Inspect the crane rail. 
+
+Keep this copy with the noon report. 
+
+North Pier  -  Berth 4  -  standing orders 
+
+
+mixedUseTrueForceTrueCharCount=211
+=== mixedUseTrueForceTrue useOcr True forceOcr True ===
+**NORTH PIER** 
+
+**Issue 12** 
+
+Berth 4 is open. Tide 07:40. 
+
+Image only Unload timber before noon. Inspect the crane rail. 
+
+Keep this copy with the noon report. 
+
+North Pier  -  Berth 4  -  standing orders 
+
+
+mixedUseFalseForceTrueCharCount=211
+=== mixedUseFalseForceTrue useOcr False forceOcr True ===
+**NORTH PIER** 
+
+**Issue 12** 
+
+Berth 4 is open. Tide 07:40. 
+
+Image only Unload timber before noon. Inspect the crane rail. 
+
+Keep this copy with the noon report. 
+
+North Pier  -  Berth 4  -  standing orders 
+
+
 nativeCharCount=172
 === GetText ===
 NORTH PIER
