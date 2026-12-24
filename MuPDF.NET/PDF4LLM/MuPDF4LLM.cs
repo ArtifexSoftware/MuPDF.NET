@@ -57,6 +57,14 @@ namespace MuPDF.NET.PDF4LLM
                 throw new ArgumentException("'tableOutput' must be 'markdown' or 'html'.");
         }
 
+        static bool KeepInvisibleText(string invisibleText)
+        {
+            if (string.IsNullOrWhiteSpace(invisibleText))
+                return false;
+            return string.Equals(invisibleText, "KEEP", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(invisibleText, "KEEP_UNLESS_VISIBLE_TEXT_EXISTS", StringComparison.OrdinalIgnoreCase);
+        }
+
         /// <summary>Returns a LlamaIndex-compatible PDF markdown reader.</summary>
         /// <param name="metaFilter">Optional callback to transform per-page metadata before documents are returned.</param>
         public static PDFMarkdownReader LlamaMarkdownReader(
@@ -90,6 +98,7 @@ namespace MuPDF.NET.PDF4LLM
         /// <param name="ocrFunction">Custom per-page OCR callback; <see langword="null"/> uses the built-in engine (layout mode).</param>
         /// <param name="tableOutput"><c>markdown</c> (default) or <c>html</c> table rendering.</param>
         /// <param name="edgeThreshold">Optional layout edge threshold passed to layout (layout mode).</param>
+        /// <param name="invisibleText"><c>KEEP</c>, <c>IGNORE</c>, or <c>KEEP_UNLESS_VISIBLE_TEXT_EXISTS</c> (PyMuPDF 2.3).</param>
         public static string ToMarkdown(
             Document doc,
             bool header = true,
@@ -114,7 +123,8 @@ namespace MuPDF.NET.PDF4LLM
             bool forceOcr = false,
             OcrPageFunction ocrFunction = null,
             string tableOutput = "markdown",
-            float? edgeThreshold = null)
+            float? edgeThreshold = null,
+            string invisibleText = null)
         {
             if (writeImages && embedImages)
                 throw new ArgumentException("Cannot both write_images and embed_images");
@@ -152,7 +162,7 @@ namespace MuPDF.NET.PDF4LLM
                     extractWords: false,
                     showProgress: showProgress,
                     useGlyphs: false,
-                    ignoreAlpha: false);
+                    ignoreAlpha: KeepInvisibleText(invisibleText));
             }
 
             var parsedDoc = DocumentLayout.ParseDocument(
@@ -234,7 +244,8 @@ namespace MuPDF.NET.PDF4LLM
             bool forceOcr = false,
             OcrPageFunction ocrFunction = null,
             string tableOutput = "markdown",
-            float? edgeThreshold = null)
+            float? edgeThreshold = null,
+            string invisibleText = null)
         {
             if (string.IsNullOrWhiteSpace(path))
                 throw new ArgumentException("Path must not be null or whitespace.", nameof(path));
@@ -263,7 +274,8 @@ namespace MuPDF.NET.PDF4LLM
                     forceOcr,
                     ocrFunction,
                     tableOutput,
-                    edgeThreshold);
+                    edgeThreshold,
+                    invisibleText);
         }
 
         /// <summary>Convert a document to layout JSON.</summary>

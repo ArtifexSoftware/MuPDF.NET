@@ -252,16 +252,7 @@ namespace MuPDF.NET
         {
             using var page = annot.pdf_annot_page();
             var annotObj = annot.pdf_annot_obj();
-            var names = GetAnnotIdList(page);
-            int i = 0;
-            string stemId;
-            while (true)
-            {
-                stemId = $"{ANNOT_ID_STEM}-{stem}{i}";
-                if (!names.Contains(stemId))
-                    break;
-                i++;
-            }
+            string stemId = $"{ANNOT_ID_STEM}-{stem}-{MakeUniqueId()}";
             annotObj.pdf_dict_puts("NM", mupdf.mupdf.pdf_new_string(stemId, (uint)stemId.Length));
             Helpers.PdfClearResynthRequired(page);
         }

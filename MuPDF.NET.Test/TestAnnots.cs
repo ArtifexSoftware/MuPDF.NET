@@ -850,41 +850,88 @@ namespace MuPDF.NET.Test
         [Fact]
         public void test_4755()
         {
-            using (var document = new Document(Doc("test_4755.pdf")))
+            bool oldFallback = Annot.RectFallback;
+            Annot.RectFallback = false;
+            try
             {
-                for (int page_i = 0; page_i < document.PageCount; page_i++)
+                var errors = new List<bool>();
+                var bounds = new List<Rect>();
+                using (var document = new Document(Doc("test_4755.pdf")))
                 {
-                    var page = document[page_i];
-                    page.add_caret_annot(new Point(50, 50));
-                    var colours = new (float, float, float)[]
+                    for (int page_i = 0; page_i < document.PageCount; page_i++)
                     {
-                        (0, 0, 1),
-                        (0, 1, 0),
-                        (1, 0, 0),
-                    };
-                    int annot_i = 0;
-                    foreach (var annot in page.Annots().ToList())
-                    {
-                        var label = annot_i;
-                        var before_rect = new Rect(annot.Rect);
-                        void DrawRectangle(Rect rr, (float r, float g, float b) c, float w)
+                        var page = document[page_i];
+                        page.AddCaretAnnot(new Point(50, 50));
+                        var colours = new (float, float, float)[]
                         {
-                            var drect = page.AddFreeTextAnnot(rr, label.ToString(), textColor: new float[] { c.r, c.g, c.b });
-                            drect.SetBorder(w, null, null);
-                            drect.Update();
-                            drect.Dispose();
+                            (0, 0, 1),
+                            (0, 1, 0),
+                            (1, 0, 0),
+                        };
+                        int annot_i = 0;
+                        foreach (var annot in page.Annots().ToList())
+                        {
+                            bounds.Add(annot.Bounds);
+                            Exception e = null;
+                            Rect before_rect = null;
+                            try
+                            {
+                                before_rect = new Rect(annot.Rect);
+                            }
+                            catch (Exception ee)
+                            {
+                                e = ee;
+                            }
+                            if (annot_i == 0)
+                            {
+                                Assert.NotNull(e);
+                                Assert.Contains("StrikeOut annotations have no Rect property", e.Message);
+                                Annot.RectFallback = true;
+                                before_rect = new Rect(annot.Rect);
+                                Annot.RectFallback = false;
+                                annot_i++;
+                                annot.Dispose();
+                                continue;
+                            }
+                            Assert.Null(e);
+                            void DrawRectangle(Rect rr, (float r, float g, float b) c, float w)
+                            {
+                                var drect = page.AddFreeTextAnnot(rr, annot_i.ToString(), textColor: new float[] { c.r, c.g, c.b });
+                                drect.SetBorder(w, null, null);
+                                drect.Update();
+                                drect.Dispose();
+                            }
+                            var colour = colours[annot_i];
+                            DrawRectangle(annot.Rect, colour, 0.3f);
+                            annot.SetRect(annot.Rect);
+                            errors.Add(annot.Rect != before_rect);
+                            DrawRectangle(annot.Rect, (0, 1, 0), 0.3f);
+                            annot_i++;
+                            annot.Dispose();
                         }
-                        var colour = colours[annot_i];
-                        DrawRectangle(annot.Rect, colour, 0.3f);
-                        annot.SetRect(annot.Rect);
-                        DrawRectangle(annot.Rect, (0, 1, 0), 0.3f);
-                        _ = annot.Rect - before_rect;
-                        annot_i++;
-                        annot.Dispose();
+                        page.Dispose();
                     }
-                    page.Dispose();
+                    document.Save(Out("test_4755.pdf"));
                 }
-                document.Save(Out("test_4755.pdf"));
+
+                var boundsExpected = new[]
+                {
+                    new Rect(177.4219970703125f, 119.0980224609375f, 187.93299865722656f, 127.93499755859375f),
+                    new Rect(185.28199768066406f, 123.5159912109375f, 190.58399963378906f, 132.35302734375f),
+                    new Rect(49.0f, 50.5f, 69.0f, 64.5f),
+                };
+                Assert.Equal(boundsExpected.Length, bounds.Count);
+                for (int i = 0; i < boundsExpected.Length; i++)
+                {
+                    var d = bounds[i] - boundsExpected[i];
+                    float max = Math.Max(Math.Max(Math.Abs(d.X0), Math.Abs(d.Y0)), Math.Max(Math.Abs(d.X1), Math.Abs(d.Y1)));
+                    Assert.True(max < 0.1f, $"bounds[{i}]={bounds[i]} expected={boundsExpected[i]}");
+                }
+                Assert.Equal(new[] { false, false }, errors.ToArray());
+            }
+            finally
+            {
+                Annot.RectFallback = oldFallback;
             }
         }
 

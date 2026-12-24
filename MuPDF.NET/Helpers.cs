@@ -1842,16 +1842,7 @@ namespace MuPDF.NET
         internal static void JM_add_annot_id(mupdf.PdfAnnot annot, string stem, mupdf.PdfPage page)
         {
             var annot_obj = PdfAnnotObj(annot);
-            var names = JM_get_annot_id_list(page);
-            int i = 0;
-            string stem_id;
-            while (true)
-            {
-                stem_id = $"{Utils.ANNOT_ID_STEM}-{stem}{i}";
-                if (!names.Contains(stem_id))
-                    break;
-                i++;
-            }
+            string stem_id = $"{Utils.ANNOT_ID_STEM}-{stem}-{Utils.MakeUniqueId()}";
             var name = mupdf.mupdf.pdf_new_string(stem_id, (uint)stem_id.Length);
             PdfDictPuts(annot_obj, "NM", name);
             PdfClearResynthRequired(page);
@@ -2627,8 +2618,16 @@ namespace MuPDF.NET
                     }
                     else if (mupdf.mupdf.pdf_is_string(dest) != 0)
                     {
-                        var location = mupdf.mupdf.fz_resolve_link(pdf.super(), mupdf.mupdf.pdf_to_text_string(dest), null, null);
-                        pno = mupdf.mupdf.fz_page_number_from_location(pdf.super(), location);
+                        try
+                        {
+                            var location = mupdf.mupdf.fz_resolve_link(pdf.super(), mupdf.mupdf.pdf_to_text_string(dest), null, null);
+                            pno = mupdf.mupdf.fz_page_number_from_location(pdf.super(), location);
+                        }
+                        catch
+                        {
+                            // Named dests can be invalid UTF-16. Skip; we only
+                            // remove links that clearly target a deleted page.
+                        }
                     }
                     if (pno < 0) // page number lookup did not work
                         continue;
@@ -3863,17 +3862,8 @@ namespace MuPDF.NET
                 annotNm = oldId;
             else
             {
-                annotNm = null;
-                for (int i = 0; i < 1_000_000; i++)
-                {
-                    var candidate = $"{Utils.ANNOT_ID_STEM}-L{i}";
-                    if (!usedNm.Contains(candidate))
-                    {
-                        annotNm = candidate;
-                        break;
-                    }
-                }
-                if (annotNm == null) return false;
+                annotNm = $"{Utils.ANNOT_ID_STEM}-L-{Utils.MakeUniqueId()}";
+                usedNm.Add(annotNm);
             }
 
             string annot;

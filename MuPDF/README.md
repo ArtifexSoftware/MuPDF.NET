@@ -33,13 +33,13 @@ Each folder should contain **all** files from the MuPDF build for that architect
 
 ```text
 mupdfcsharp.so
-libmupdf.so.28.0
-libmupdfcpp.so.28.0
-libmupdf.so          (symlink to libmupdf.so.28.0)
-libmupdfcpp.so       (symlink to libmupdfcpp.so.28.0)
+libmupdf.so.28.7
+libmupdfcpp.so.28.7
+libmupdf.so          (symlink to libmupdf.so.28.7)
+libmupdfcpp.so       (symlink to libmupdfcpp.so.28.7)
 ```
 
-The `.28.0` suffix follows the MuPDF release (1.28.x). `pack-nativeassets.ps1` copies every file into the NuGet package. `MuPDF.NET` copies the host RID's files flat into the app output at build time.
+The `.28.7` suffix follows the MuPDF patch (1.28.7). `pack-nativeassets.ps1` copies every file into the NuGet package. `MuPDF.NET` copies the host RID's files flat into the app output at build time.
 
 ## Meta package
 

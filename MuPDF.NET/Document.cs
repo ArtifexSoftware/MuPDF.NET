@@ -579,8 +579,9 @@ namespace MuPDF.NET
         /// <summary>
         /// Recalculate the PDF form fields having /AA/C JavaScripts.
         ///
-        /// We first remove all existing appearance dictionaries to
-        /// enforce their regeneration via JavaScript code.
+        /// Locate widgets of fields in the AcroForm /CO array, remove their
+        /// existing appearances, execute the calculations, and regenerate
+        /// widget appearances from the calculated values.
         /// </summary>
         public void RecalculateForm()
         {
@@ -588,47 +589,113 @@ namespace MuPDF.NET
             if (pdfdoc == null || pdfdoc.m_internal == null)
                 return;
 
-            void DropAppearances(mupdf.PdfObj obj, HashSet<int> visited)
-            {
-                // Recursively remove /AP objects.
-                int xref = obj.pdf_to_num();
-                if (visited.Contains(xref))  // avoid any cycles
-                    return;
-                visited.Add(xref);
+            var visited = new HashSet<int>();
+            var pages = new Dictionary<int, HashSet<int>>();
+            var pageMissing = new HashSet<int>();
 
-                Helpers.PdfDictDel(obj, "AP");  // is a no-op if not found
+            void CollectCoWidgets(mupdf.PdfObj obj)
+            {
+                int xref = obj.pdf_to_num();
+                if (!visited.Add(xref))
+                    return;
+
+                using var subtype = Helpers.PdfDictGets(obj, "Subtype");
+                if (mupdf.mupdf.pdf_to_name(subtype) == "Widget")
+                {
+                    using var p = Helpers.PdfDictGets(obj, "P");
+                    int pageXref = p.m_internal != null ? mupdf.mupdf.pdf_to_num(p) : 0;
+                    if (pageXref != 0)
+                    {
+                        if (!pages.TryGetValue(pageXref, out var set))
+                        {
+                            set = new HashSet<int>();
+                            pages[pageXref] = set;
+                        }
+                        set.Add(obj.pdf_to_num());
+                    }
+                    else
+                        pageMissing.Add(obj.pdf_to_num());
+                }
 
                 using var kids = Helpers.PdfDictGets(obj, "Kids");
                 int n = mupdf.mupdf.pdf_array_len(kids);
                 for (int i = 0; i < n; i++)
                 {
                     using var kid = kids.pdf_array_get(i);
-                    DropAppearances(kid, visited);
+                    CollectCoWidgets(kid);
                 }
             }
 
-            // relevant fields are in the following global array
             using var trailer = mupdf.mupdf.pdf_trailer(pdfdoc);
             using var co = Helpers.PdfDictGetl(trailer, "Root", "AcroForm", "CO");
-            var visited = new HashSet<int>();
+            if (co == null || co.m_internal == null || mupdf.mupdf.pdf_is_array(co) == 0)
+                return;
+            int coLen = mupdf.mupdf.pdf_array_len(co);
+            if (coLen == 0)
+                return;
 
-            if (co != null && co.m_internal != null && mupdf.mupdf.pdf_is_array(co) != 0)
+            for (int i = 0; i < coLen; i++)
             {
-                int n = mupdf.mupdf.pdf_array_len(co);
-                for (int i = 0; i < n; i++)
+                using var item = co.pdf_array_get(i);
+                CollectCoWidgets(item);
+            }
+
+            if (pageMissing.Count > 0)
+            {
+                for (int i = 0; i < PageCount && pageMissing.Count > 0; i++)
                 {
-                    using var item = co.pdf_array_get(i);
-                    DropAppearances(item, visited);
+                    using var pageObj = mupdf.mupdf.pdf_lookup_page_obj(pdfdoc, i);
+                    int pageXref = pageObj.pdf_to_num();
+                    using var annots = Helpers.PdfDictGets(pageObj, "Annots");
+                    int an = mupdf.mupdf.pdf_array_len(annots);
+                    for (int j = 0; j < an && pageMissing.Count > 0; j++)
+                    {
+                        using var widgetObj = annots.pdf_array_get(j);
+                        int widgetXref = widgetObj.pdf_to_num();
+                        if (!pageMissing.Remove(widgetXref))
+                            continue;
+                        if (!pages.TryGetValue(pageXref, out var set))
+                        {
+                            set = new HashSet<int>();
+                            pages[pageXref] = set;
+                        }
+                        set.Add(widgetXref);
+                        widgetObj.pdf_dict_put(
+                            mupdf.mupdf.pdf_new_name("P"),
+                            mupdf.mupdf.pdf_new_indirect(pdfdoc, pageXref, 0));
+                    }
+                }
+                if (pageMissing.Count > 0)
+                    throw new InvalidOperationException($"Cannot find pages for widgets: {string.Join(", ", pageMissing)}");
+            }
+
+            foreach (var kv in pages)
+            {
+                foreach (int widgetXref in kv.Value)
+                {
+                    using var obj = mupdf.mupdf.pdf_load_object(pdfdoc, widgetXref);
+                    Helpers.PdfDictDel(obj, "AP");
                 }
             }
 
-            // enable JavaScript and regenerate all cross-calculated fields
             try
             {
                 mupdf.mupdf.pdf_enable_js(pdfdoc);
                 if (mupdf.mupdf.pdf_js_supported(pdfdoc) == 0)
                     throw new InvalidOperationException("JavaScript engine failure");
                 mupdf.mupdf.pdf_calculate_form(pdfdoc);
+
+                foreach (var kv in pages)
+                {
+                    using var pageObj = mupdf.mupdf.pdf_load_object(pdfdoc, kv.Key);
+                    int pno = mupdf.mupdf.pdf_lookup_page_number(pdfdoc, pageObj);
+                    using var page = LoadPage(pno);
+                    foreach (int widgetXref in kv.Value)
+                    {
+                        using var widget = page.LoadWidget(widgetXref);
+                        widget?.Update();
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -4849,7 +4916,7 @@ namespace MuPDF.NET
                 ext = "png";
                 bytes_ = res.fz_buffer_extract();
             }
-            else if (ext == "jpeg" && img.n() == 4)
+            else if (ext == "jpeg" && img.n() == 4 && img.mask().fz_image_size() == 0)
             {
                 var res = mupdf.mupdf.fz_new_buffer_from_image_as_jpeg(
                     img,
@@ -5507,6 +5574,7 @@ namespace MuPDF.NET
             }
             if (widgets)
                 _do_widgets(docsrc, _gmap, fromPage: fp, toPage: tp, startAt: sa, joinDuplicates: joinDuplicates);
+            ResetPageRefsInternal();
             if (final == 1)
             {
                 Graftmaps[isrt] = null;
@@ -5935,7 +6003,7 @@ namespace MuPDF.NET
             }
             else
             {
-                acro = mupdf.mupdf.pdf_deep_copy_obj(get_acroform(src));
+                acro = mupdf.mupdf.pdf_deep_copy_obj(mupdf.mupdf.pdf_resolve_indirect(get_acroform(src)));
                 acro.pdf_dict_del(mupdf.mupdf.pdf_new_name("Fields"));
                 acro.pdf_dict_put_array(mupdf.mupdf.pdf_new_name("Fields"), 5);
                 acro.pdf_dict_del(mupdf.mupdf.pdf_new_name("CO"));
@@ -5970,7 +6038,7 @@ namespace MuPDF.NET
 
             foreach (int i in src_range)
             {
-                Page src_page = src[i];
+                using Page src_page = src[i];
                 foreach (var (xref, wtype, _) in src_page.AnnotXrefs())
                 {
                     if (wtype != AnnotationType.Widget)
@@ -6006,8 +6074,7 @@ namespace MuPDF.NET
 
             for (int i = 0; i < src_range.Count; i++)
             {
-                Page tar_page = this[startAt + i];
-                Page src_page = src[src_range[i]];
+                using Page src_page = src[src_range[i]];
 
                 var w_xrefs = new List<int>();
                 foreach (var (xref, wtype, _) in src_page.AnnotXrefs())
@@ -6018,10 +6085,10 @@ namespace MuPDF.NET
                 if (w_xrefs.Count == 0)
                     continue;
 
-                var tar_page_pdf = tar_page.NativePdfPage;
-                var tar_annots = Helpers.PdfDictGet(tar_page_pdf.obj(), mupdf.mupdf.pdf_new_name("Annots"));
+                using var tarPageObj = mupdf.mupdf.pdf_lookup_page_obj(tarpdf, startAt + i);
+                var tar_annots = Helpers.PdfDictGet(tarPageObj, mupdf.mupdf.pdf_new_name("Annots"));
                 if (mupdf.mupdf.pdf_is_array(tar_annots) == 0)
-                    tar_annots = tar_page_pdf.obj().pdf_dict_put_array(mupdf.mupdf.pdf_new_name("Annots"), 5);
+                    tar_annots = tarPageObj.pdf_dict_put_array(mupdf.mupdf.pdf_new_name("Annots"), 5);
 
                 foreach (int xref in w_xrefs)
                 {
