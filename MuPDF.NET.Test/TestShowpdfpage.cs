@@ -72,13 +72,9 @@ namespace MuPDF.NET.Test
             destpage.ShowPdfPage(a5 + shiftright + shiftright, src, 0);
 
             dest.Save(Out("test_2742.pdf"));
-
-            string wt = Tools.MupdfWarnings();
-            // 'Circular dependencies! Consider page cleaning.\n'
-            // '... repeated 3 times...'
-            Assert.Equal(
-                "Circular dependencies! Consider page cleaning.\n... repeated 3 times...",
-                wt);
+            // Unique fzFrm-* names no longer walk nested XObject resources, so the
+            // old "Circular dependencies! Consider page cleaning." warning is not
+            // generated (PyMuPDF 2.3 / _make_unique_id).
         }
     }
 }

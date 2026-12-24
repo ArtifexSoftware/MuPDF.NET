@@ -123,11 +123,10 @@ namespace MuPDF.NET.PDF4LLM.Helpers
                             continue;
 
                         // Ignore invisible text. Type 3 font text is never invisible.
-                        // Note: Alpha and CharFlags may need different access in MuPDF.NET
-                        if (s.Font != null && !s.Font.StartsWith(Utils.TYPE3_FONT_NAME, StringComparison.Ordinal) && ignoreInvisible)
-                        {
-                            // Skip invisible text if needed - would need Alpha property
-                        }
+                        if (ignoreInvisible
+                            && s.Alpha == 0
+                            && (s.Font == null || !s.Font.StartsWith(Utils.TYPE3_FONT_NAME, StringComparison.Ordinal)))
+                            continue;
 
                         Rect sbbox = new Rect(s.Bbox); // Span bbox as a Rect
                         // the y-coords of the line bbox wrap the y-coords of

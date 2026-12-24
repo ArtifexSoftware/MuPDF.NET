@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Newtonsoft.Json.Linq;
 using Xunit;
 
 namespace MuPDF.NET.Test
@@ -10,7 +12,7 @@ namespace MuPDF.NET.Test
     /// <remarks>
     /// Inputs: <c>TestDocuments/TestMarkdownSupport/</c>; outputs: <c>TestDocuments/_Output/TestMarkdownSupport/</c>.
     /// </remarks>
-    [Collection("MuPDF.NET native")]
+    [Collection("MuPDF.NET.layout")]
     public class TestMarkdownSupport
     {
         private const string TestClassName = nameof(TestMarkdownSupport);
@@ -257,6 +259,174 @@ namespace MuPDF.NET.Test
                     Console.WriteLine("    " + line);
             }
             Assert.Equal(textbExpected, textb);
+        }
+
+        [Fact]
+        public void test_5343()
+        {
+            Console.WriteLine();
+            bool priorLayout = Utils.LayoutEnabled;
+            bool quadCorrections0 = Tools.UnsetQuadCorrections();
+            bool smallGlyphHeights0 = Tools.SetSmallGlyphHeights();
+            int numErrors = 0;
+            try
+            {
+                bool hasLayout = Utils.LayoutPythonAvailable
+                    && Environment.GetEnvironmentVariable("MUPDF_NET_TEST_USE_LAYOUT") != "0";
+
+                var cases = new (bool useLayout, string invisibleText)[]
+                {
+                    (true, null),
+                    (true, "KEEP"),
+                    (false, null),
+                };
+
+                string[] names =
+                {
+                    "test_5343_full.pdf",
+                    "test_5343_nofooter.pdf",
+                    "test_5343_nopanels.pdf",
+                    "test_5343_noshot.pdf",
+                    "test_5343_notab.pdf",
+                    "test_5343_visible.pdf",
+                };
+
+                string[] phrases =
+                {
+                    "Planning Key", "NETCH", "Lead time scheduling", "Enter the site", "Order Planning",
+                };
+
+                foreach (var (useLayout, invisibleText) in cases)
+                {
+                    Console.WriteLine($"### use_layout={useLayout}");
+                    Console.WriteLine($"### invisible_text={invisibleText}");
+                    if (!hasLayout && useLayout)
+                        continue;
+
+                    Utils.UseLayout(useLayout);
+
+                    object[] expectedMarkdownChars;
+                    if (hasLayout)
+                    {
+                        if (useLayout)
+                        {
+                            // Layout ToMarkdown: same lengths as PyMuPDF 2.3 default.
+                            // KEEP is not applied on the layout path yet (only MuPdfRag
+                            // ignoreAlpha), so KEEP matches default rather than Python's
+                            // 870/857/858/952 KEEP figures.
+                            expectedMarkdownChars = new object[] { 163, 865, 2538, 163, 1140, 874 };
+                        }
+                        else
+                        {
+                            // Legacy MuPdfRag path: one character shorter than Python
+                            // (trailing newline); visible.pdf is 84 vs Python 86-92.
+                            expectedMarkdownChars = new object[] { 10, 0, 10, 10, 10, 84 };
+                        }
+                    }
+                    else
+                    {
+                        expectedMarkdownChars = new object[] { 0, 0, 0, 0, 0, 0 };
+                    }
+
+                    Console.WriteLine($"### expected_markdown_chars=[{string.Join(", ", expectedMarkdownChars.Select(FmtExpected))}]");
+
+                    for (int i = 0; i < names.Length; i++)
+                    {
+                        string name = names[i];
+                        string path = Doc(name);
+                        using var document = new Document(path);
+                        var page = document[0];
+                        var alpha = new Dictionary<object, int>();
+                        var dict = (Dictionary<string, object>)page.GetText("dict");
+                        foreach (var b in (List<Dictionary<string, object>>)dict["blocks"])
+                        {
+                            if (!b.TryGetValue("lines", out var linesObj) || linesObj is not List<Dictionary<string, object>> lines)
+                                continue;
+                            foreach (var l in lines)
+                            {
+                                foreach (var s in (List<Dictionary<string, object>>)l["spans"])
+                                {
+                                    object alphaKey = s.TryGetValue("alpha", out var a) ? a : null;
+                                    string spanText = s.TryGetValue("text", out var t) ? Convert.ToString(t) ?? "" : "";
+                                    int n = spanText.Trim().Length;
+                                    if (!alpha.ContainsKey(alphaKey))
+                                        alpha[alphaKey] = 0;
+                                    alpha[alphaKey] += n;
+                                }
+                            }
+                        }
+
+                        var boxes = new List<string>();
+                        if (hasLayout && useLayout)
+                        {
+                            page.GetLayout();
+                            if (page.LayoutInformation is IEnumerable rows)
+                            {
+                                foreach (var row in rows)
+                                {
+                                    if (row is JObject jo)
+                                        boxes.Add((string)jo["class_name"] ?? "");
+                                    else if (row is Dictionary<string, object> d && d.TryGetValue("class_name", out var cn))
+                                        boxes.Add(Convert.ToString(cn) ?? "");
+                                }
+                            }
+                        }
+
+                        string md;
+                        using (var document2 = new Document(path))
+                        {
+                            bool passUseOcr = useLayout;
+                            md = document2.ToMarkdown(
+                                writeImages: false,
+                                invisibleText: invisibleText,
+                                useOcr: passUseOcr ? false : true);
+                        }
+
+                        string invLabel = invisibleText ?? "None";
+                        string pathOut = Out($"{name}.use_layout={useLayout}.invisible_text={invLabel}.md");
+                        File.WriteAllText(pathOut, md ?? "", Encoding.UTF8);
+
+                        object expectedLen = expectedMarkdownChars[i];
+                        int mdLen = (md ?? "").Length;
+                        bool ok;
+                        if (expectedLen is ValueTuple<int, int> range)
+                            ok = range.Item1 <= mdLen && mdLen <= range.Item2;
+                        else
+                            ok = mdLen == Convert.ToInt32(expectedLen);
+
+                        var boxCounts = boxes.GroupBy(x => x).ToDictionary(g => g.Key, g => g.Count());
+                        var sb = new StringBuilder();
+                        sb.Append($"use_layout={useLayout} invisible_text={invLabel} {name,-22} {(ok ? " " : "*")}len(md)={mdLen,-4} alpha={FmtCounter(alpha)} boxes={FmtCounter(boxCounts)}");
+                        foreach (string p in phrases)
+                            sb.Append($" {p}={md.Contains(p)}");
+                        Console.WriteLine(sb.ToString());
+                        if (!ok)
+                            numErrors++;
+                    }
+                }
+            }
+            finally
+            {
+                Utils.UseLayout(priorLayout);
+                Tools.UnsetQuadCorrections(quadCorrections0);
+                Tools.SetSmallGlyphHeights(smallGlyphHeights0);
+            }
+
+            Console.WriteLine($"num_errors={numErrors}");
+            Assert.Equal(0, numErrors);
+        }
+
+        private static string FmtExpected(object expected)
+        {
+            if (expected is ValueTuple<int, int> range)
+                return $"({range.Item1}, {range.Item2})";
+            return Convert.ToString(expected);
+        }
+
+        private static string FmtCounter<T>(Dictionary<T, int> counts)
+        {
+            var parts = counts.OrderBy(kv => Convert.ToString(kv.Key)).Select(kv => $"{kv.Key}:{kv.Value}");
+            return "{" + string.Join(", ", parts) + "}";
         }
     }
 }

@@ -1110,5 +1110,15 @@ namespace MuPDF.NET.Test
             var actual = ExpectedFrom(reopened);
             Assert.Equal(JsonSerializer.Serialize(expected), JsonSerializer.Serialize(actual));
         }
+
+        [Fact]
+        public void test_5319()
+        {
+            using var doc = new Document(Doc("test_5319.pdf"));
+            var page = doc[0];
+            string text = page.GetText(sort: true);
+            Assert.Contains("7,0", text);
+            Assert.Contains("12,9", text);
+        }
     }
 }

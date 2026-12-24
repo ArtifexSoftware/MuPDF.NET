@@ -593,6 +593,13 @@ namespace MuPDF.NET.Test
                     4);
                 return;
             }
+            if (key == "id")
+            {
+                string actualId = Convert.ToString(actual, CultureInfo.InvariantCulture) ?? "";
+                Assert.StartsWith("fitz-L-", actualId);
+                Assert.True(actualId.Length > "fitz-L-".Length, $"unique link id too short: '{actualId}'");
+                return;
+            }
             Assert.Equal(expected, actual);
         }
 
