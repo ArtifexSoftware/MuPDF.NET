@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-27-ImageToPdf
-==============================
+===============================
+Wrap an image as a one-page PDF
+===============================
 
 Create a one-page PDF sized to an image and place the image full-bleed with :meth:`Document.NewPage` and :meth:`Page.InsertImage`.
 
@@ -10,7 +10,7 @@ GitHub: `27-ImageToPdf <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tr
 
 ``image-to-pdf.png`` is a 480×320 RGB postcard. The method reads its pixel size with :class:`Pixmap`, opens an empty PDF, adds a page whose width and height in points match those pixels (72 dpi → 1 point per pixel), and inserts the PNG into ``page.Rect``. The PDF page is the image, with no margin.
 
-To **place an image on a page that already has a size**, see :doc:`09-InsertImage </examples/insert/index>`.
+To **place an image on a page that already has a size**, see :doc:`Place a new image on a page </examples/insert/index>`. To **convert an image (or XPS/EPUB/…) to PDF** without inserting it yourself, see :doc:`Convert an image (or other file) to PDF </examples/converttopdf/index>` — that path ignores transparency.
 
 .. code-block:: cs
 

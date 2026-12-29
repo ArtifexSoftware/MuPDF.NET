@@ -1,0 +1,8 @@
+rotation=30
+rectAfter=360.12,73.6,459.88,146.4
+lineEnds=5,4
+line=72,440,280,440
+vertexCount=3
+vertex0=330,380
+name=harbor-triangle
+

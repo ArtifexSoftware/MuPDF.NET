@@ -1,10 +1,10 @@
 .. include:: ../../header.rst
 
-==============================
-21-ExtractImages
-==============================
+================================
+Extract embedded images to files
+================================
 
-List images on a page and write each embedded stream to disk with :meth:`Document.ExtractImage`.
+List images on a page and write each embedded stream to disk with :meth:`Document.ExtractImage`. To **extract fonts** instead, see :doc:`Extract an embedded font by xref </examples/extractfont/index>`.
 
 GitHub: `21-ExtractImages <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/main/MuPDF.NET/21-ExtractImages>`_ in `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_.
 

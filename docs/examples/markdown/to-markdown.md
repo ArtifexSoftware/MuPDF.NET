@@ -32,7 +32,6 @@ Next shift starts at 13:00.
 |4|timber barge|07:40|open|
 |5|Pilot 2|12:10|due|
 
-
 File this page with the noon minutes. Berth 4 stays open for timber.
 
 North Pier - Berth 4 - standing orders

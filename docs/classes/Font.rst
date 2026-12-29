@@ -74,11 +74,9 @@ A Font object also contains useful general information, like the font bbox, the 
          fontName?   Create a Base-14 font, universal font.
          =========== ============================================================
 
-
       .. note::
 
          See :ref:`Inbuilt Fonts <inbuilt_fonts>` for the available fonts which can be used for `fontFile` without having to define an external font file on your system.
-
 
       .. note::
 
@@ -94,10 +92,6 @@ A Font object also contains useful general information, like the font bbox, the 
         If you **know** you have a mixture of CJK and Latin text, consider just using `Font("cjk")` because this supports everything and also significantly (by a factor of up to three) speeds up execution: MuPDF will always find any character in this single font and never needs to check fallbacks.
 
         But if you do use some other font, you will still automatically be able to also write CJK characters: MuPDF detects this situation and silently falls back to the universal font (which will then of course also be embedded in your PDF).
-
-
-
-
 
    .. index::
       pair: Font.HasGlyph, language
@@ -149,7 +143,6 @@ A Font object also contains useful general information, like the font bbox, the 
          221E ∞ (infinity)
          ...
 
-
       .. note:: This method only returns meaningful data for fonts having a CMAP (character map, charmap, the `/ToUnicode` PDF key). Otherwise, this array will have length 1 and contain zero only.
 
    .. index::
@@ -190,7 +183,6 @@ A Font object also contains useful general information, like the font bbox, the 
 
       :returns: a :ref:`Rect`.
 
-
    .. method:: Unicode2GlyphName(int ch)
 
       Show the name of the character's glyph.
@@ -198,7 +190,7 @@ A Font object also contains useful general information, like the font bbox, the 
       :arg int ch: the unicode number of the character. Use *Convert.Int32()*, not the character itself.
 
       :returns: a string representing the glyph's name. For an invalid code ".notfound" is returned.
-      
+
    .. index::
       pair: TextLength, fontSize
       pair: TextLength, language
@@ -250,7 +242,7 @@ A Font object also contains useful general information, like the font bbox, the 
    .. attribute:: Buffer
 
       Copy of the binary font file content.
-      
+
       :rtype: byte[]
 
    .. attribute:: Flags
@@ -294,7 +286,6 @@ A Font object also contains useful general information, like the font bbox, the 
       Indicates whether this font can be used with :ref:`TextWriter`.
 
       :rtype: bool
-
 .. rubric:: Footnotes
 
 .. [#f1] MuPDF does not support all font files with this feature and will raise exceptions like *"mupdf: FT_New_Memory_Face((null)): unknown file format"*, if it encounters issues. The :ref:`TextWriter` methods check :attr:`Font.IsWritable`.

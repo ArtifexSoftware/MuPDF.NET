@@ -1,0 +1,5 @@
+file=font-00-xref5.ttf xref=5 name=Droid Sans Fallback Regular ext=ttf type=Type0 bytes=3556308 sha=ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2
+file=font-01-xref11.otf xref=11 name=Noto Serif Regular ext=otf type=Type0 bytes=289412 sha=7a5f859ff1b3143ce6796e445740c7b99b699694d202c66177308468b1d2b837
+file=font-02-xref17.ttf xref=17 name=Tahoma Regular ext=ttf type=Type0 bytes=951868 sha=f936530a7ede296580f897c47e7a3fa48a9483166080ce05105673a1339cbf0c
+file=font-03-xref23.ttf xref=23 name=Nirmala UI Regular ext=ttf type=Type0 bytes=1535692 sha=70f53470e5467d6b0dc2af2f58cdf2622629be2a131652615d9ef8c00a410fec
+extracted=4 skippedBase14=0

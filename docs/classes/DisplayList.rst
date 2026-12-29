@@ -41,7 +41,7 @@ A display list is populated with objects from a page, usually by executing :meth
       :rtype: DisplayList
 
    .. method:: Run(DeviceWrapper device, Matrix matrix, object area)
-    
+
       Run the display list through a device. The device will populate the display list with its "commands" (i.e. text extraction or image creation). The display list can later be used to "read" a page many times without having to re-interpret it from the document file.
 
       You will most probably instead use one of the specialized run methods below -- :meth:`GetPixmap` or :meth:`GetTextPage`.
@@ -78,6 +78,8 @@ A display list is populated with objects from a page, usually by executing :meth
       :rtype: :ref:`Pixmap`
       :returns: pixmap of the display list.
 
+      Example: :ref:`Render a pixmap from the list <render-a-pixmap-from-the-list>`.
+
    .. method:: GetTextPage(int flags)
 
       Run the display list through a text device and return a text page.
@@ -87,11 +89,14 @@ A display list is populated with objects from a page, usually by executing :meth
       :rtype: :ref:`TextPage`
       :returns: text page of the display list.
 
+      Example: :ref:`Extract text with GetTextPage <extract-text-with-gettextpage>`.
+
    .. attribute:: Rect
 
       Contains the display list's mediabox. This will equal the page's rectangle if it was created via :meth:`Page.GetDisplayList`.
 
       :type: :ref:`Rect`
 
+      Example: :ref:`Get a display list and read Rect <get-a-display-list-and-read-rect>`.
 
 .. include:: ../footer.rst

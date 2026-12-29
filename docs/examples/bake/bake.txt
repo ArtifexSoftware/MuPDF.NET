@@ -1,0 +1,4 @@
+before hasAnnots=True annots=1
+after hasAnnots=False annots=0
+before isFormPdf=True widgets=9
+after isFormPdf=False widgets=0

@@ -1,0 +1,115 @@
+rapidOcrAvailable=True
+tessdataSet=True
+layoutAvailable=True
+pageCount=1
+layoutEnabled=True
+ocrOffCharCount=0
+=== useOcr false ===
+
+ocrOnCharCount=336
+=== useOcr true ===
+# NORTH PIER 
+
+Issue 12 
+
+.24 Nov 2026  Berth notice Berth 4 is open. Tide 07:40. Wind SW 12 kn. Unload timber before nooh. Inspect the crane rail. Spare list at the north gate: 12 bolts 12 nuts 2 shackles Next shift starts at 13:00. Keep this copy with the noon report: File with the minutes. Ncrth Pier ‑ Berth 4 ‑ staniding orders 
+
+
+=== ocr-scan.pdf ===
+scanUseFalseForceFalseCharCount=0
+=== scanUseFalseForceFalse useOcr False forceOcr False ===
+
+scanUseTrueForceFalseCharCount=0
+=== scanUseTrueForceFalse useOcr True forceOcr False ===
+
+scanUseTrueForceTrueCharCount=336
+=== scanUseTrueForceTrue useOcr True forceOcr True ===
+# NORTH PIER 
+
+Issue 12 
+
+.24 Nov 2026  Berth notice Berth 4 is open. Tide 07:40. Wind SW 12 kn. Unload timber before nooh. Inspect the crane rail. Spare list at the north gate: 12 bolts 12 nuts 2 shackles Next shift starts at 13:00. Keep this copy with the noon report: File with the minutes. Ncrth Pier ‑ Berth 4 ‑ staniding orders 
+
+
+scanUseFalseForceTrueCharCount=336
+=== scanUseFalseForceTrue useOcr False forceOcr True ===
+# NORTH PIER 
+
+Issue 12 
+
+.24 Nov 2026  Berth notice Berth 4 is open. Tide 07:40. Wind SW 12 kn. Unload timber before nooh. Inspect the crane rail. Spare list at the north gate: 12 bolts 12 nuts 2 shackles Next shift starts at 13:00. Keep this copy with the noon report: File with the minutes. Ncrth Pier ‑ Berth 4 ‑ staniding orders 
+
+
+pseudoOcr dpi=150 language=eng keepOcrText=False
+adaptorCharCount=53
+=== ocrFunction PseudoOcr ===
+PSEUDO OCR NORTH PIER Berth 4 is open. Tide 07:40. 
+
+
+pageOcrCharCount=478
+=== GetTextPageOcr full true ===
+NORTHPIER.
+9
+‘24Nov
+2026 Berthnotice
+© 2s,
+SS
+ase
+NE
+sige
+_ Berth
+4 is open: Tide 07:40. Wid SW 12kn.
+Srareis
+: Unload timber before ooh. inspect the crané rail, Panes
+Seay opr
+celled
+:
+Spare list at the north gate:
+Bees
+Goh
+Are
+rata reer a ee)
+Ait
+co
+“42 bolts
+12 nuts 2 shackles
+ehaeiegs
+ae
+ck
+thy
+’ Next shift starts at 13:00. Keep this Copy.
+.g
+0
+os Seles
+oe!
+_ with the noon report: File with the minutes...
+Ba
+Mere
+:
+Nerth Pier -.Berth 4 - staring orders”
+=
+SE
+sae
+aL
+ees
+
+ocrPdfPageCount=1
+=== PdfOCR2Bytes ===
+NORTH PIER
+Vesve 12
+24 Nov 2026
+Berth notice
+.
+Berth4 is open. Tide 07:40. Wind SW 12 kn.
+Unload timber before noob. Inspect the crané rail
+.
+Spare list at the north gate:
+142 bolts
+12nuts
+2 shackles
+Next shift starts at 13:00. Keep this copy
+‘with the noon report: File with the minutes.
+s
+Nort Pier~Berth 4 - stariding orders”
+
+

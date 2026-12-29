@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-24-EncryptDecrypt
+Encrypt / decrypt AES-256
 ==============================
 
 Save an AES-256 encrypted PDF with :meth:`Document.Save`, open it with :meth:`Document.Authenticate`, then save decrypted.
@@ -74,21 +74,6 @@ Result of ``EncryptDecrypt``:
 
 .. literalinclude:: encrypt-decrypt.txt
    :language: text
-
-Original (no password) and decrypted output. The pages match; ``encrypted.pdf`` needs ``user-secret`` before it can be opened.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 50 50
-
-   * - encrypt-decrypt.pdf
-     - decrypted.pdf
-   * - .. image:: ../../images/examples-encrypt-original.png
-          :alt: unencrypted source page labeled plain
-          :width: 360
-     - .. image:: ../../images/examples-encrypt-decrypted.png
-          :alt: decrypted page, same content as the source
-          :width: 360
 
 
 .. include:: ../../footer.rst

@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-31-ParallelPixmap
-==============================
+===================================
+Render many files/pages in parallel
+===================================
 
 Render the first page of several independent PDFs in parallel with ``Parallel.ForEach`` and :meth:`Page.GetPixmap`.
 
@@ -10,7 +10,7 @@ GitHub: `31-ParallelPixmap <https://github.com/ArtifexSoftware/MuPDF.NET.Example
 
 ``parallel-a.pdf``, ``parallel-b.pdf``, and ``parallel-c.pdf`` are one-page hosts with different sizes (480×280, 360×400, 320×320). Each worker **opens its own** :class:`Document`. Do not share one document across threads — MuPDF serializes page load on the same document. Cap ``MaxDegreeOfParallelism`` at ``Environment.ProcessorCount``. You may see ``warning: found duplicate fz_icc_link in the store``; that is harmless.
 
-To **render one page sequentially**, see :doc:`03-RenderPixmap </examples/render/index>`.
+To **render one page sequentially**, see :doc:`Render a page to a PNG pixmap </examples/render/index>`.
 
 .. code-block:: cs
 

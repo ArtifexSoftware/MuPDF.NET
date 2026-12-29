@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-12-Barcodes
-==============================
+====================================
+Write and read barcodes including QR
+====================================
 
 Write several barcode types, including QR, with :meth:`Page.WriteBarcode`, then read them back with :meth:`Page.ReadBarcodes`.
 

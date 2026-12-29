@@ -108,15 +108,48 @@ namespace MuPDF.NET
         public string TypeString => Type.Name;
 
         /// <summary>
-        /// Rectangle containing the annotation in page coordinates.
+        /// When true (default), <see cref="Rect"/> falls back to <see cref="Bounds"/>
+        /// if the annotation has no <c>/Rect</c> (for example StrikeOut).
+        /// </summary>
+        public static bool RectFallback { get; set; } = true;
+
+        /// <summary>
+        /// Visual bounding box of the annotation in page coordinates
+        /// (<c>pdf_bound_annot</c>).
+        /// </summary>
+        /// <remarks>Transformed by the page derotation matrix.</remarks>
+        public Rect Bounds
+        {
+            get
+            {
+                using var r = mupdf.mupdf.pdf_bound_annot(NativeAnnot);
+                return Helpers.TransformRect(new Rect(r), DerotatePageMatrix);
+            }
+        }
+
+        /// <summary>
+        /// Annotation <c>/Rect</c> in page coordinates (<c>pdf_annot_rect</c>).
+        /// Consistent with <see cref="SetRect"/>. Visual box is <see cref="Bounds"/>.
         /// </summary>
         /// <remarks>Transformed by the page derotation matrix.</remarks>
         public Rect Rect
         {
             get
             {
-                using var r = mupdf.mupdf.pdf_bound_annot(NativeAnnot);
-                return Helpers.TransformRect(new Rect(r), DerotatePageMatrix);
+                try
+                {
+                    using var r = mupdf.mupdf.pdf_annot_rect(NativeAnnot);
+                    return Helpers.TransformRect(new Rect(r), DerotatePageMatrix);
+                }
+                catch (Exception e)
+                {
+                    if (RectFallback)
+                    {
+                        Trace.WriteLine($"Annot.Rect: using annot bounds because no rect available: {e.Message}");
+                        return Bounds;
+                    }
+                    throw;
+                }
             }
         }
 

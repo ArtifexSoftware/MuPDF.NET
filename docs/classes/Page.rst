@@ -182,7 +182,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       .. image:: ../images/img-caret-annot.*
          :scale: 70
 
-
    .. method:: AddTextAnnot(Point point, string text, string icon: "Note")
 
       PDF only: Add a comment icon ("sticky note") with accompanying text. Only the icon is visible, the accompanying text is hidden and can be visualized by many PDF viewers by hovering the mouse over the symbol.
@@ -194,6 +193,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :rtype: :ref:`Annot`
       :returns: the created annotation. Stroke color yellow = (1, 1, 0), no fill color support.
+
+      Example: :doc:`Add a note, rectangle, and redaction </examples/addredact/index>`.
 
    .. index::
       pair: color; AddFreeTextAnnot
@@ -222,7 +223,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
         A user-contributed script provides a circumvention for this restriction -- see section *Using Buttons and JavaScript*.
         The actual font to use is now determined on a by-character level, and all required fonts (or sub-fonts) are automatically included.
         Therefore, you should rarely ever need to care about this parameter and let it default (except you insist on a serifed font for your non-CJK text parts).
-        
+
       :arg float[] textColor: the text color. Default is black.
 
       :arg float[] fillColor: the fill color. Default is white.
@@ -242,6 +243,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: :ref:`Annot`
       :returns: the created annotation. Color properties **can only be changed** using special parameters of :meth:`Annot.Update`. There, you can also set a border color different from the text color.
 
+      Example: :ref:`Read FreeText, and render one annotation as an image <extract-freetext-and-render-one-annotation-to-a-pixmap>`.
 
    .. method:: AddFileAnnot(Point pos, byte[] buffer, string fileName, dynamic uFilename: null, string desc: null, string icon: "PushPin")
 
@@ -258,6 +260,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :rtype: :ref:`Annot`
       :returns: the created annotation.  Stroke color yellow = (1, 1, 0), no fill color support.
+
+      Example: :doc:`Attach a file as a page annotation </examples/attachfile/index>`.
 
    .. method:: AddInkAnnot(List<List<Point>> list)
 
@@ -279,6 +283,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: :ref:`Annot`
       :returns: the created annotation. It is drawn with line (stroke) color red = (1, 0, 0) and line width 1. No fill color support. The **annot rectangle** is automatically created to contain both points, each one surrounded by a circle of radius 3 * line width to make room for any line end symbols.
 
+      Example: :ref:`Arrows on a line <set-line-end-symbols-on-a-line-annotation>`.
+
    .. method:: AddRectAnnot(Rect rect)
 
    .. method:: AddCircleAnnot(Rect rect)
@@ -290,6 +296,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: :ref:`Annot`
       :returns: the created annotation. It is drawn with line (stroke) color red = (1, 0, 0), line width 1, fill color is supported.
 
+      Example: :doc:`Add a note, rectangle, and redaction </examples/addredact/index>`, :ref:`What type it is, and Rect versus Bounds <read-annotation-type-rect-and-visual-bounds>`, :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
+
    ---------
 
    Redactions
@@ -297,7 +305,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
    .. method:: AddRedactAnnot(Quad quad, string text: null, string fontName: null, float fontSize: 11, int align: 0, float[] fillColor: null, float[] textColor: null, bool crossOut: true)
                AddRedactAnnot(Rect rect, string text: null, string fontName: null, float fontSize: 11, int align: 0, float[] fillColor: null, float[] textColor: null, bool crossOut: true)
-      
+
       **PDF only**: Add a redaction annotation. A redaction annotation identifies content to be removed from the document. Adding such an annotation is the first of two steps. It makes visible what will be removed in the subsequent step, :meth:`Page.ApplyRedactions`.
 
       :arg Quad quad: specifies the area to be removed. The annotation rectangle is the enveloping rectangle of this quad.
@@ -310,7 +318,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
          .. note::
 
             * For an **existing** font of the page, use its reference name as *fontName* (this is *item[4]* of its entry in :meth:`Page.GetFonts`).
-
 
       :arg float fontSize: the :data:`fontSize` to use for the replacing text. If the text is too large to fit, several insertion attempts will be made, gradually reducing the :data:`fontSize` to no less than 4. If then the text will still not fit, no text insertion will take place at all.
       :arg int align: the horizontal alignment for the replacing text. See :meth:`InsertTextbox` for available values. The vertical alignment is (approximately) centered if a PDF built-in font is used (CJK or :ref:`Base-14 fonts <inbuilt_fonts>`).
@@ -326,6 +333,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. image:: ../images/img-redact.*
 
+               Example: :doc:`Add a note, rectangle, and redaction </examples/addredact/index>`.
 
    .. method:: ApplyRedactions(int images: PDF_REDACT_IMAGE_PIXELS|2, int graphics: PDF_REDACT_LINE_ART_IF_TOUCHED|2, int text: PDF_REDACT_TEXT_REMOVE|0)
 
@@ -360,8 +368,9 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
            - For a number of reasons, the new text may not exactly be positioned on the same line like the old one -- especially true if the replacement font was not one of CJK or :ref:`Base-14 fonts <inbuilt_fonts>`.
 
-
       ---------
+
+      Example: :doc:`Add a note, rectangle, and redaction </examples/addredact/index>`.
 
    .. method:: AddPolylineAnnot(List<Point> points)
 
@@ -406,7 +415,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
         Every item must be finite, convex and not empty (as applicable).
         **Set this parameter to** *null* if you want to use the following arguments.
         And vice versa: if not *null*, the remaining parameters must be *null*.
-        
+
       :arg Point start: start text marking at this point. Defaults to the top-left point of *clip*. Must be provided if `quads` is *null*. 
       :arg Point stop: stop text marking at this point. Defaults to the bottom-right point of *clip*. Must be used if `quads` is *null*. 
       :arg Rect clip: only consider text lines intersecting this area. Defaults to the page rectangle. Only use if `start` and `stop` are provided.
@@ -421,6 +430,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. image:: ../images/img-markers.*
          :scale: 100
+
+      Example: :doc:`Read type, Rect, Bounds; walk the list </examples/inspectannot/index>`, :ref:`Strike-through: Rect falls back to Bounds <strikeout-has-no-rect-rect-falls-back-to-bounds>`.
 
    .. method:: ClusterDrawings(Rect clip: null, List<PathInfo> drawings: null, float xTolerance=3, float yTolerance=3)
 
@@ -441,7 +452,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg bool sanitize: if true, synchronization between resources and their actual use in the contents object is snychronized. For example, if a font is not actually used for any text of the page, then it will be deleted from the `/Resources/Font` object.
 
       .. warning:: This is a complex function which may generate large amounts of new data and render old data unused. It is **not recommended** using it together with the **incremental save** option. Also note that the resulting singleton new */Contents* object is **uncompressed**. So you should save to a **new file** using options ``deflate: true, garbage: 3``.
-   
+
    .. method:: AddStampAnnot(Rect rect, object stamp: null)
 
       PDF only: Add a "rubber stamp" like annotation to e.g. indicate the document's intended use ("DRAFT", "CONFIDENTIAL", etc.).
@@ -457,9 +468,10 @@ In a nutshell, this is what you can do with MuPDF.NET:
          * The appearance can be changed using :meth:`Annot.SetOpacity` and by setting the "stroke" color (no "fill" color supported).
          * This can be used to create watermark images: on a temporary PDF page create a stamp annotation with a low opacity value, make a pixmap from it with *alpha=true* (and potentially also rotate it), discard the temporary PDF page and use the pixmap with :meth:`InsertImage` for your target PDF.
 
-
       .. image:: ../images/img-stampannot.*
          :scale: 80
+
+      Example: :ref:`Move a stamp and rotate it <move-an-annotation-with-setrect-and-rotate-it>`.
 
    .. method:: AddWidget(widget)
 
@@ -492,8 +504,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: :ref:`Widget`
       :returns: the widget following the deleted one. Please remember that physical removal requires saving to a new file with garbage > 0.
 
-
-
    .. method:: DeleteLink(Link linkdict)
 
       PDF only: Delete the specified link from the page. The parameter must be an **original item** of :meth:`GetLinks()`, see :ref:`link_dict_description`. The reason for this is the dictionary's *"xref"* key, which identifies the PDF object to be deleted.
@@ -506,6 +516,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :arg dict Link: the link to be inserted.
 
+      Example: :doc:`Build a table of contents and an internal link </examples/outline/index>`.
+
    .. method:: UpdateLink(Link linkdict)
 
       PDF only: Modify the specified link. The parameter must be a (modified) **original item** of :meth:`GetLinks()`, see :ref:`link_dict_description`. The reason for this is the dictionary's *"xref"* key, which identifies the PDF object to be changed.
@@ -513,7 +525,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg Link linkdict: the link to be modified.
 
       .. warning:: If updating / inserting a URI link (`"kind": LINK_URI`), please make sure to start the value for the `"uri"` key with a disambiguating string like `"http://"`, `"https://"`, `"file://"`, `"ftp://"`, `"mailto:"`, etc. Otherwise -- depending on your browser or other "consumer" software -- unexpected default assumptions may lead to unwanted behaviours.
-
 
    .. method:: GetLabel()
 
@@ -523,13 +534,17 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :returns: the label string like "vii" for Roman numbering or "" if not defined.
 
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
 
    .. method:: GetLinks()
 
       Retrieves **all** links of a page.
 
       :rtype: List
+
       :returns: A list of :class:`LinkInfo`. For a description of the dictionary entries, see :ref:`link_dict_description`. Always use this or the :meth:`Page.GetLinks` method if you intend to make changes to the links of a page.
+
+      Example: :doc:`Build a table of contents and an internal link </examples/outline/index>`.
 
    .. method:: GetLinks()
 
@@ -540,6 +555,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: generator
       :returns: an entry of :meth:`Page.GetLinks()` for each iteration.
 
+      Example: :doc:`Build a table of contents and an internal link </examples/outline/index>`.
 
    .. method:: Annots(params AnnotationType[] types)
 
@@ -549,6 +565,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :rtype: IEnumerable<Annot>
       :returns: an :ref:`Annot` for each iteration.
+
+      Example: :doc:`Read type, Rect, Bounds; walk the list </examples/inspectannot/index>`.
 
    .. method:: GetAnnots(List<PdfAnnotType> types: null)
 
@@ -589,6 +607,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: :ref:`DisplayList`
       :returns: the display list of the page.
 
+      Example: :ref:`Get a display list and read Rect <get-a-display-list-and-read-rect>`.
+
    .. method:: FindTables(TableSettings settings: null, IList paths: null, IList addLines: null, IList<Rect> addBoxes: null, bool useLayout: true, bool union: false, bool refine: false)
 
       Find tables on the page and return a :class:`TableFinder`. Typically, the default :class:`TableSettings` is sufficient. Adjustments should ever only be needed in corner case situations.
@@ -615,6 +635,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
          }
 
       The page also has :attr:`Page.TableSettings` for the default settings used when *settings* is ``null``.
+
+      Example: :ref:`FindTables with refine: header rows, section rows, and placements <findtables-with-refine-header-rows-section-rows-and-placements>`.
 
    .. method:: GetTables(Rect clip: null, string vertical_strategy: "lines", string horizontal_strategy: "lines", List<Edge> vertical_lines: null, List<Edge> horizontal_lines: null, float snap_tolerance: TableFlags.TABLE_DEFAULT_SNAP_TOLERANCE, float snap_x_tolerance: 0.0f, float snap_y_tolerance: 0.0f, float join_tolerance: TableFlags.TABLE_DEFAULT_JOIN_TOLERANCE, float join_x_tolerance: 0.0f, float join_y_tolerance: 0.0f, float edge_min_length: 3.0f, float min_words_vertical: TableFlags.TABLE_DEFAULT_MIN_WORDS_VERTICAL, float min_words_horizontal: TableFlags.TABLE_DEFAULT_MIN_WORDS_HORIZONTAL, float intersection_tolerance: 3.0f, float intersection_x_tolerance: 0.0f, float intersection_y_tolerance: 0.0f, float text_tolerance: 3.0f, float text_x_tolerance: 3.0f, float text_y_tolerance: 3.0f, string strategy: null, List<Line> add_lines: null, bool use_layout: true, bool union: false, bool refine: false)
 
@@ -662,7 +684,9 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :return: a list of :class:`Table`
 
       For the PascalCase settings object API, use :meth:`Page.FindTables` with :class:`TableSettings`.
-   
+
+      Example: :ref:`Detect tables on a page and export Markdown <detect-tables-on-a-page-and-export-markdown>`.
+
    .. method:: GetTextBlocks(Rect clip: null, int flags: null, TextPage textpage: null, bool sort: false)
 
       Deprecated wrapper for :meth:`TextPage.ExtractBlocks`.  Use :meth:`Page.GetText` with the "blocks" option instead.
@@ -720,6 +744,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: IEnumerable<Widget>
       :returns: a :ref:`Widget` for each iteration.
 
+      Example: :doc:`List AcroForm widgets on a page </examples/widgets/index>`.
+
    .. method:: WriteText(Rect rect: null, List<TextWriter> writers: null, bool overlay: true, float[] color: null, float opacity: -1, bool keepProportion: true, int rotate: 0, int oc: 0)
 
       PDF only: Write the text of one or more :ref:`TextWriter` objects to the page.
@@ -734,7 +760,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg int oc: the :data:`xref` of an :data:`OCG` or :data:`OCMD`. 
 
       .. note:: Parameters *overlay, keepProportion, rotate* and *oc* have the same meaning as in :meth:`Page.ShowPdfPage`.
-
 
    .. index::
       pair: borderWidth; InsertText
@@ -755,7 +780,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
    .. method:: InsertText(Point point, string text, float fontSize: 11, string fontName: "helv", float[] color: null, float rotate: 0, int renderMode: 0, float borderWidth: 0.05f, float? lineHeight: null, string fontFile: null, int setSimple: 0, int encoding: 0, float[] fill: null, float? miterLimit: 1, Point morphFix: null, Matrix morphMat: null, Morph morph: null, bool overlay: true, float strokeOpacity: 1, float fillOpacity: 1, int oc: 0)
 
       PDF only: Insert text starting at :data:`Point` *point*. See :meth:`Shape.InsertText`.
-
 
    .. index::
       pair: align; InsertTextbox
@@ -778,7 +802,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
    .. method:: InsertTextbox(Rect rect, string buffer, int align: 0, float borderWidth: 0.05f, float[] color: null, int encoding: 0, float expandTabs: 1, float fillOpacity: 1, float[] fill: null, string fontFile: null, string fontName: "helv", float fontSize: 11, float? lineHeight: null, float? miterLimit: 1, Point morphFix: null, Matrix morphMat: null, int oc: 0, bool overlay: true, int renderMode: 0, int rotate: 0, int setSimple: 0, float strokeOpacity: 1)
 
       PDF only: Insert text into the specified :data:`Rect` *rect*. See :meth:`Shape.InsertTextbox`.
-
 
    .. index::
       pair: rect; InsertHtmlBox
@@ -810,7 +833,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
         - Links are automatically generated when present.
 
       * If content does not fit in the rectangle, the developer has two choices:
-         
+
         - **either** only be informed about this (and accept a no-op, just like with the other textbox insertion methods), 
         - **or** (`scaleLow=0` - the default) scale down the content until it fits.
 
@@ -820,7 +843,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg float scaleLow: if necessary, scale down the content until it fits in the target rectangle. This sets the down scaling limit. Default is 0, no limit. A value of 1 means no down-scaling permitted. A value of e.g. 0.2 means maximum down-scaling by 80%.
       :arg Archive archive: an Archive object that points to locations where to find images or non-standard fonts. If `text` refers to images or non-standard fonts, this parameter is required. This parameter is ignored if `text` is a Story.
       :arg int rotate: one of the values 0, 90, 180, 270. Depending on this, text will be filled:
-      
+
           - 0: top-left to bottom-right.
           - 90: bottom-left to top-right.
           - 180: bottom-right to top-left.
@@ -839,7 +862,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
          Please refer to :ref:`The_Basics_Adding_Text`.
 
-      
+      Example: :doc:`Lay out HTML into a page rectangle </examples/story/index>`, :ref:`Use the archive with InsertHtmlBox <use-the-archive-with-inserthtmlbox>`.
 
    **Drawing Methods**
 
@@ -862,6 +885,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a line from *p1* to *p2* (:data:`Point` \s). See :meth:`Shape.DrawLine`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: breadth; DrawZigzag
@@ -882,6 +906,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a zigzag line from *p1* to *p2* (:data:`Point` \s). See :meth:`Shape.DrawZigzag`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: breadth; DrawSquiggle
@@ -902,7 +927,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a squiggly (wavy, undulated) line from *p1* to *p2* (:data:`Point` \s). See :meth:`Shape.DrawSquiggle`.
 
-
    .. index::
       pair: closePath; DrawCircle
       pair: color; DrawCircle
@@ -921,6 +945,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a circle around *center* (:data:`Point`) with a radius of *radius*. See :meth:`Shape.DrawCircle`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: rect; DrawOval
@@ -940,6 +965,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw an oval (ellipse) within the given :data:`Rect` or :data:`Quad`. See :meth:`Shape.DrawOval`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: center; DrawSector
@@ -961,6 +987,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a circular sector, optionally connecting the arc to the circle's center (like a piece of pie). See :meth:`Shape.DrawSector`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: points; DrawPolyline
@@ -982,6 +1009,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw several connected lines defined by a sequence of :data:`Point` \s. See :meth:`Shape.DrawPolyline`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: p1; DrawBezier
@@ -1005,6 +1033,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a cubic Bézier curve from *p1* to *p4* with the control points *p2* and *p3* (all are :data:`Point` \s). See :meth:`Shape.DrawBezier`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
+
    .. index::
       pair: p1; DrawCurve
       pair: p2; DrawCurve
@@ -1026,7 +1056,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: This is a special case of :meth:`Page.DrawBezier`. See :meth:`Shape.DrawCurve`.
 
-
    .. index::
       pair: rect; DrawRect
       pair: closePath; DrawRect
@@ -1047,6 +1076,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       PDF only: Draw a rectangle. See :meth:`Shape.DrawRect`.
 
+      Example: :doc:`Draw vector shapes on a page </examples/shapes/index>`.
 
    .. index::
       pair: closePath; DrawQuad
@@ -1150,7 +1180,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
         value draws in the background. See :ref:`CommonParams`.
 
       :type pixmap: :ref:`Pixmap`
-      
+
       :returns:
         The `xref` of the embedded image. This can be used as the `xref`
         argument for very significant performance boosts, if the image is
@@ -1162,7 +1192,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
            The method detects multiple insertions of the same image (like
            in the above example) and will store its data only on the first
            execution.  This is even true (although less performant), if using
-           the default `xref=0`.
+           the default `xref=0`. Each insertion uses a unique resource name.
          2.
            The method cannot detect if the same image had already been part of
            the file before opening it.
@@ -1193,7 +1223,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
            :meth:`Document.ConvertToPdf` for how to obtain intermediary PDFs
            usable for that method.
 
-   
+      Example: :doc:`Place a new image on a page </examples/insert/index>`.
+
    .. index::
       pair: filename; ReplaceImage
       pair: pixmap; ReplaceImage
@@ -1215,13 +1246,16 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       This method mainly exists for technical purposes. Typical uses include replacing large images by smaller versions, like a lower resolution, graylevel instead of colored, etc., or changing transparency.
 
+      Example: :doc:`Swap an existing image xref </examples/replace/index>`.
+
    .. index::
       pair: pageNum; Recolor
       pair: colorSpaceName; Recolor 
 
    .. method:: Recolor(int colorNum)
+
    .. method:: Recolor(string colorSpaceName)
-      
+
       Recolor specific page of PDF with specific color mode.
 
       :arg int colorNum: the number of colorspace, which means bytes of pixel. "GRAY" = `1`, "RGB" = `3`, "CMYK" = `4`.
@@ -1237,9 +1271,9 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg int xref: the :data:`xref` of the image.
 
       This is a **global replacement:** the image will disappear wherever the old one has been displayed throughout the file.
-   
+
       If you inspect / extract a page's images by methods like :meth:`Page.GetImages`, :meth:`Page.GetImageInfo` or :meth:`Page.GetText`, the replacing "dummy" image will be detected like so `(45, 47, 1, 1, 8, 'DeviceGray', '', 'Im1', 'FlateDecode')` and also seem to "cover" the same boundary box on the page.
-   
+
    .. index::
       pair: blocks; Page.GetText
       pair: dict; Page.GetText
@@ -1264,12 +1298,12 @@ In a nutshell, this is what you can do with MuPDF.NET:
       * "blocks" -- :meth:`TextPage.ExtractBlocks`
       * "words" -- :meth:`TextPage.ExtractWords`
       * "html" -- :meth:`TextPage.ExtractHtml`
-      * "xhtml" -- :meth:`TextPage.ExtractXHtml`
-      * "xml" -- :meth:`TextPage.ExtractXML`
+      * "xhtml" -- :meth:`TextPage.ExtractXhtml`
+      * "xml" -- :meth:`TextPage.ExtractXml`
       * "dict" -- :meth:`TextPage.ExtractDict`
-      * "json" -- :meth:`TextPage.ExtractJSON`
-      * "rawdict" -- :meth:`TextPage.ExtractRAWDict`
-      * "rawjson" -- :meth:`TextPage.ExtractRawJSON`
+      * "json" -- :meth:`TextPage.ExtractJson`
+      * "rawdict" -- :meth:`TextPage.ExtractRawPageInfo`
+      * "rawjson" -- :meth:`TextPage.ExtractRawJson`
 
       :arg str opt: A string indicating the requested format, one of the above. A mixture of upper and lower case is supported.
 
@@ -1281,10 +1315,10 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :arg TextPage textpage: use a previously created :ref:`TextPage`. This reduces execution time **very significantly:** by more than 50% and up to 95%, depending on the extraction option. If specified, the 'flags' and 'clip' arguments are ignored, because they are textpage-only properties. If omitted, a new, temporary textpage will be created. 
 
-      :arg bool sort: sort the output by vertical, then horizontal coordinates. In many cases, this should suffice to generate a "natural" reading order. Has no effect on (X)HTML and XML. Output option **"words"** sorts by `(y1, x0)` of the words' bboxes. Similar is true for "blocks", "dict", "json", "rawdict", "rawjson": they all are sorted by `(y1, x0)` of the resp. block bbox. If specified for "text", then internally "blocks" is used. 
+      :arg bool sort: sort the output by vertical, then horizontal coordinates. In many cases, this should suffice to generate a "natural" reading order. Has no effect on (X)HTML and XML. For options "blocks", "dict", "json", "rawdict", "rawjson", sorting happens by coordinates `(y1, x0)` of the respective block bbox. For options "words" and "text", the text lines are re-synthesized in visual character order (for example ``7,0`` instead of ``0,7``), which also restores layout to some extent. 
 
       :arg string delimiters: use these characters as *additional* word separators with the "words" output option (ignored otherwise). By default, all white spaces (including non-breaking space `0xA0`) indicate start and end of a word. Now you can specify more characters causing this. For instance, the default will return `"john.doe@outlook.com"` as **one** word. If you specify `delimiters="@."` then the **four** words `"john"`, `"doe"`, `"outlook"`, `"com"` will be returned. Other possible uses include ignoring punctuation characters `delimiters=string.punctuation`. The "word" strings will not contain any delimiting character.
-      
+
       :rtype: *string, list, dict*
       :returns: The page's content as a string, a list or a dictionary. Refer to the corresponding :ref:`TextPage` method for details.
 
@@ -1292,6 +1326,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
         1. You can use this method as a **document conversion tool** from :ref:`any supported document type<Supported_File_Types>` to one of TEXT, HTML, XHTML or XML documents.
         2. The inclusion of text via the *clip* parameter is decided on a by-character level: a character becomes part of the output, if its bbox is contained in *clip*. This **deviates** from the algorithm used in redaction annotations: a character will be **removed if its bbox intersects** any redaction annotation.
+
+      Example: :doc:`Extract page text and search for a string </examples/text/index>`.
 
    .. index::
       pair: rect; GetTextbox
@@ -1309,7 +1345,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
         List<Quad> rl = page.SearchFor("currency:");
         page.GetTextbox(rl[0].Rect);
 
-
    .. index::
       pair: flags; GetTextPage
       pair: clip; GetTextPage
@@ -1323,8 +1358,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg Rect clip: restrict extracted text to this area.
 
       :returns: :ref:`TextPage`
-
-
 
    .. method:: GetTextPageOcr(int flags: 3, string language: "eng", int dpi: 72, bool full: false, string tessdata: null, ImageFilterPipeline imageFilters = null)
 
@@ -1342,7 +1375,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       .. note:: This method does **not** support a clip parameter -- OCR will always happen for the complete page rectangle.
 
       :returns:
-      
+
          a :ref:`TextPage`. Execution may be significantly longer than :meth:`Page.GetTextPage`.
 
          For a full page OCR (``full: true``), **all text** comes from Tesseract (font "GlyphlessFont"), including text that was already selectable. For partial OCR (``full: false``), native PDF text is **read** and keeps its properties; only text coming from images has the GlyphlessFont.
@@ -1351,6 +1384,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       See :doc:`/ocr/index` for Tesseract setup, layout auto-OCR, and pixmap OCR.
 
+      Example: :ref:`OCR native text and scanned-image text together <ocr-native-text-and-scanned-image-text-together>`.
 
    .. method:: GetDrawings(bool extended: false)
 
@@ -1382,7 +1416,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       ============== ============================================================================
 
       Key `"opacity"` has been replaced by the new keys `"fillOpacity"` and `"strokeOpacity"`. This is now compatible with the corresponding parameters of :meth:`Shape.Finish`.
-
 
       For paths other than groups or clips, key `"type"` takes one of the following values:
 
@@ -1455,15 +1488,17 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. note:: The method is based on the output of :meth:`Page.GetDrawings` -- which is much faster, but requires somewhat more attention processing its output.
 
+      Example: :doc:`Extract vector drawings </examples/drawings/index>`.
+
    .. method:: GetFonts(bool full: false)
 
       PDF only: Return a list of fonts referenced by the page. Wrapper for :meth:`Document.GetPageFonts`.
-
 
    .. method:: GetImages(bool full: false)
 
       PDF only: Return a list of images referenced by the page. Wrapper for :meth:`Document.GetPageImages`.
 
+      Example: :doc:`Extract embedded images to files </examples/extract/index>`.
 
    .. index::
       pair: hashes; GetImageInfo
@@ -1500,11 +1535,10 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
          Multiple occurrences of the same image are always reported. You can detect duplicates by comparing their `digest` values.
 
-
    .. method:: GetXObjects()
+              GetXObjectEntries()
 
-      PDF only: Return a list of Form XObjects referenced by the page. Wrapper for :meth:`Document.GetPageXobjects` / :meth:`GetPageXObjects <Document.GetPageXobjects>`.
-
+      PDF only: Return a list of Form XObjects referenced by the page. Wrapper for :meth:`Document.GetPageXobjects`. :meth:`Page.GetXObjectEntries` returns ``List<Entry>``.
 
    .. index::
       pair: transform; GetImageRects
@@ -1523,7 +1557,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: List
       :returns: Boundary boxes and respective transformation matrices for each image occurrence on the page. If the item is not on the page, an empty list `[]` is returned.
 
-
    .. index::
       pair: transform; GetImageBbox
 
@@ -1537,12 +1570,12 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :rtype: :ref:`Rect` or (:ref:`Rect`, :ref:`Matrix`)
       :returns: the boundary box of the image -- optionally also its transformation matrix.
 
-
       .. note::
 
          1. Be aware that :meth:`Page.GetImages` may contain "dead" entries i.e. images, which the page **does not display**. This is no error, but intended by the PDF creator. No exception will be raised in this case, but an infinite rectangle is returned. You can avoid this from happening by executing :meth:`Page.CleanContents` before this method.
          2. The image's "transformation matrix" is defined as the matrix, for which the expression `bbox / transform == Rect(0, 0, 1, 1)` is true.
 
+      Example: :doc:`Downsample / recompress images </examples/rewrite/index>`.
 
    .. index::
       pair: matrix; GetSvgImage
@@ -1579,7 +1612,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
      :arg IRect clip: restrict rendering to the intersection of this area with the page's rectangle.
      :arg bool alpha: whether to add an alpha channel. Always accept the default *false* if you do not really need transparency. This will save a lot of memory (25% in case of RGB ... and pixmaps are typically **large**!), and also processing time. Also note an **important difference** in how the image will be rendered: with *true* the pixmap's samples area will be pre-cleared with *0x00*. This results in **transparent** areas where the page is empty. With *false* the pixmap's samples will be pre-cleared with *0xff*. This results in **white** where the page has nothing to show.
 
-
      :arg bool annots: whether to also render annotations or to suppress them. You can create pixmaps for annotations separately.
 
      :rtype: :ref:`Pixmap`
@@ -1589,7 +1621,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
          * The pixmap will have *"premultiplied"* pixels if `alpha: true`. To learn about some background, e.g. look for "Premultiplied alpha" `here <https://en.wikipedia.org/wiki/Glossary_of_computer_graphics#P>`_.
 
-
+     Example: :doc:`Render a page to a PNG pixmap </examples/render/index>`.
 
    .. method:: GetAnnotNames()
 
@@ -1602,7 +1634,10 @@ In a nutshell, this is what you can do with MuPDF.NET:
       PDF only: return a list of the :data:`xref` numbers of annotations, widgets and links -- technically of all entries found in the page's */Annots*  array.
 
       :rtype: list of AnnotXref
+
       :returns: a list of items *(xref, type)* where type is the annotation type. Use the type to tell apart links, fields and annotations, see :ref:`AnnotationTypes`.
+
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
 
    .. method:: LoadAnnot(int xref)
 
@@ -1626,7 +1661,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. note:: This is similar to the analogous method :meth:`Page.LoadAnnot` -- except that here only the xref is supported as identifier.
 
-
    .. method:: LoadLinks()
 
       Return the first link on a page. Synonym of property :attr:`FirstLink`.
@@ -1642,6 +1676,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       PDF only: Set the rotation of the page.
 
       :arg int rotate: An integer specifying the required rotation in degrees. Must be an integer multiple of 90. Values will be converted to one of 0, 90, 180, 270.
+
+      Example: :doc:`Rotate a page / set CropBox </examples/rotate/index>`.
 
    .. method:: RemoveRotation()
 
@@ -1676,7 +1712,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :arg Rect clip: choose which part of the source page to show. Default is the full page, else must be finite and its intersection with the source page must not be empty.
 
-      .. note:: In contrast to method :meth:`Document.InsertPdf`, this method does not copy annotations, widgets or links, so these are not included in the target [#f6]_. But all its **other resources (text, images, fonts, etc.)** will be imported into the current PDF. They will therefore appear in text extractions and in :meth:`GetFonts` and :meth:`GetImages` lists -- even if they are not contained in the visible area given by *clip*.
+      .. note:: In contrast to method :meth:`Document.InsertPdf`, this method does not copy annotations, widgets or links, so these are not included in the target [#f6]_. But all its **other resources (text, images, fonts, etc.)** will be imported into the current PDF. They will therefore appear in text extractions and in :meth:`GetFonts` and :meth:`GetImages` lists -- even if they are not contained in the visible area given by *clip*. Each shown page uses a unique form XObject name.
 
       Example: Show the same source page, rotated by 90 and by -90 degrees:
 
@@ -1686,10 +1722,10 @@ In a nutshell, this is what you can do with MuPDF.NET:
          Page page=doc.NewPage()  // new page in A4 format
 
          // upper half page
-         Rect r1 = new Rect(0, 0, page.rect.width, page.rect.height/2)
+         Rect r1 = new Rect(0, 0, page.Rect.Width, page.Rect.Height/2)
 
          // lower half page
-         Rect r2 = r1 + new Rect(0, page.rect.height/2, 0, page.rect.height/2)
+         Rect r2 = r1 + new Rect(0, page.Rect.Height/2, 0, page.Rect.Height/2)
 
          Document src = Document.Open("MuPDF.pdf");  // show page 0 of this
 
@@ -1699,7 +1735,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. image:: ../images/img-showpdfpage.*
          :scale: 70
-
 
    .. method:: NewShape()
 
@@ -1721,9 +1756,10 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg bool multi: Try to read multi barcodes on page.
       :arg bool autoRotate: Indicate whether the image should be automatically rotated. Rotation is supported for 90, 180 and 270 degrees.
 
-
       :rtype: `List<Barcode>`
       :returns: a list of :doc:`Barcode` objects.
+
+      Example: :doc:`Write and read barcodes including QR </examples/barcodes/index>`.
 
    .. method:: WriteBarcode(Rect clip, string text, BarcodeFormat barcodeFormat, string characterSet = null, bool disableEci = false, bool forceFitToRect = false, bool pureBarcode = false, int marginLeft = 0, int marginTop = 0, int marginRight = 0, int marginBottom = 0, int narrowBarWidth = 0)
 
@@ -1742,7 +1778,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
       :arg int marginBottom: Specifies margin bottom in pixels.
       :arg int narrowBarWidth: The width of the narrow bar in pixels.
 
-
+      Example: :doc:`Write and read barcodes including QR </examples/barcodes/index>`.
 
    .. method:: SetContents(int xref)
 
@@ -1777,7 +1813,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
         A list of :ref:`Quad` objects, each of which  -- **normally!** -- surrounds one occurrence of *needle*. **However:** if parts of *needle* occur on more than one line, then a separate item is generated for each these parts. So, if `needle = "search string"`, two quads may be generated.
 
-
       .. note:: The method supports multi-line text marker annotations: you can use the full returned list as **one single** parameter for creating the annotation.
 
       .. caution::
@@ -1785,13 +1820,13 @@ In a nutshell, this is what you can do with MuPDF.NET:
          * There is a tricky aspect: the search logic regards **contiguous multiple occurrences** of *needle* as one: assuming *needle* is "abc", and the page contains "abc" and "abcabc", then only **two** quads will be returned, one for "abc", and a second one for "abcabc".
          * You can always use :meth:`Page.GetTextbox` to check what text actually is being surrounded by each hit.
 
+      Example: :doc:`Extract page text and search for a string </examples/text/index>`.
 
    .. method:: SearchForRects(string needle, Quad clip: null, int maxHits: 16, int flags: 0, TextPage textpage: null)
 
       Same search as :meth:`Page.SearchFor`, returning :ref:`Rect` hits.
 
       :rtype: List<Rect>
-
 
    .. method:: SearchForFuzzy(string needle, int maxEdits, Rect clip: null, TextPage textpage: null)
 
@@ -1820,6 +1855,7 @@ In a nutshell, this is what you can do with MuPDF.NET:
             }
         }
 
+      Example: :doc:`Approximate text search </examples/searchfuzzy/index>`.
 
    .. method:: SetMediaBox(r)
 
@@ -1831,7 +1867,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. caution:: For non-empty pages this may have undesired effects, because the location of all content depends on this value and will therefore change position or even disappear.
 
-
    .. method:: SetCropBox(Rect r)
 
       PDF only: change the visible part of the page.
@@ -1840,13 +1875,13 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       After execution **(if the page is not rotated)**, :attr:`Page.Rect` will equal this rectangle, but be shifted to the top-left position (0, 0) if necessary.
 
-      
+      Example: :doc:`Rotate a page / set CropBox </examples/rotate/index>`.
+
    .. method:: SetArtBox(Rect r)
 
       PDF only: sets the art box for the page.
 
       :arg Rect r:
-
 
    .. method:: SetBleedBox(Rect r)
 
@@ -1860,16 +1895,17 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :arg Rect r:
 
-
    .. attribute:: Rotation
 
       Contains the rotation of the page in degrees (always 0 for non-PDF types). This is a copy of the value in the PDF file. The PDF documentation says:
-      
+
          *"The number of degrees by which the page should be rotated clockwise when displayed or printed. The value must be a multiple of 90. Default value: 0."*
 
          In MuPDF.NET, we make sure that this attribute is always one of 0, 90, 180 or 270.
 
       :type: int
+
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
 
    .. attribute:: CropBoxPosition
 
@@ -1885,6 +1921,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :type: :ref:`Rect`
 
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
+
    .. attribute:: ArtBox
 
    .. attribute:: BleedBox
@@ -1894,6 +1932,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       The page's `/ArtBox`, `/BleedBox`, `/TrimBox`, respectively. If not provided, defaulting to :attr:`Page.CropBox`.
 
       :type: :ref:`Rect`
+
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
 
    .. attribute:: MediaBoxSize
 
@@ -1909,6 +1949,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       .. note:: For most PDF documents and for **all other document types**, :attr:`Page.Rect`, :attr:`Page.CropBox` and :attr:`Page.MediaBox` are equal. However, for some PDFs the visible page is a true subset of :data:`mediabox`. Also, if the page is rotated, :attr:`Page.Rect` may not equal :attr:`Page.CropBox`. In these cases the above attributes help to correctly locate page elements.
 
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
+
    .. attribute:: TransformationMatrix
 
       This matrix translates coordinates from the PDF space to the MuPDF space. For example, in PDF `/Rect [x0 y0 x1 y1]` the pair (x0, y0) specifies the **bottom-left** point of the rectangle -- in contrast to MuPDF's system, where (x0, y0) specify top-left. Multiplying the PDF coordinates with this matrix will deliver the MuPDF rectangle version. Obviously, the inverse matrix will again yield the PDF rectangle.
@@ -1923,10 +1965,9 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
          page.SetRotation(90)  # rotate an ISO A4 page
          page.Rect
-         
+
          Point p = new Point(0, 0)  # where did top-left point land?
          p * page.RotationMatrix
-         
 
       :type: :ref:`Matrix`
 
@@ -1941,6 +1982,8 @@ In a nutshell, this is what you can do with MuPDF.NET:
       Contains the first :ref:`Annot` of a page (or *null*).
 
       :type: :ref:`Annot`
+
+      Example: :ref:`Walk every annotation on the page <walk-annotations-with-firstannot-and-next>`.
 
    .. attribute:: FirstWidget
 
@@ -1960,19 +2003,22 @@ In a nutshell, this is what you can do with MuPDF.NET:
 
       :type: :ref:`Document`
 
-
    .. attribute:: Rect
 
       Contains the rectangle of the page. Same as result of :meth:`Page.GetBound`.
 
       :type: :ref:`Rect`
 
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
+
    .. attribute:: Xref
 
       The page's PDF :data:`xref`. Zero if not a PDF.
 
       :type: int
-   
+
+      Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
+
    .. attribute:: TableSettings
 
       Default :class:`TableSettings` used by :meth:`Page.FindTables` when *settings* is ``null``.
@@ -1984,7 +2030,6 @@ In a nutshell, this is what you can do with MuPDF.NET:
       Check whether contents wrapping is present
 
       :type: `bool`
-
 -----
 
 .. _link_dict_description:

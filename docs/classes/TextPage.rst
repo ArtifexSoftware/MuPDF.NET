@@ -20,12 +20,12 @@ For a description of what this class is all about, see Appendix 2.
 :meth:`~.ExtractBlocks`       Plain text grouped in blocks          "blocks"
 :meth:`~.ExtractWords`        All words with their bbox             "words"
 :meth:`~.ExtractHtml`         Page content in HTML format           "html"
-:meth:`~.ExtractXHtml`        Page content in XHTML format          "xhtml"
-:meth:`~.ExtractXML`          Page text in XML format               "xml"
+:meth:`~.ExtractXhtml`        Page content in XHTML format          "xhtml"
+:meth:`~.ExtractXml`          Page text in XML format               "xml"
 :meth:`~.ExtractDict`         Page content in PageInfo format       "dict"
-:meth:`~.ExtractJSON`         Page content in JSON format           "json"
-:meth:`~.ExtractRAWDict`      Page content in PageInfo format       "rawdict"
-:meth:`~.ExtractRawJSON`      Page content in JSON format           "rawjson"
+:meth:`~.ExtractJson`         Page content in JSON format           "json"
+:meth:`~.ExtractRawPageInfo`  Page content in PageInfo format       "rawdict"
+:meth:`~.ExtractRawJson`      Page content in JSON format           "rawjson"
 :meth:`~.Search`              Search for a string in the page       :meth:`Page.SearchFor`
 :meth:`~.ExtractSelection`    Extract selection in format of string  
 ==========================    ===================================== ==============================
@@ -42,6 +42,7 @@ For a description of what this class is all about, see Appendix 2.
 
       :rtype: string
 
+      Example: :ref:`Extract text with GetTextPage <extract-text-with-gettextpage>`.
 
    .. method:: ExtractBlocks
 
@@ -83,7 +84,7 @@ For a description of what this class is all about, see Appendix 2.
 
       :rtype: dict
 
-   .. method:: ExtractJSON(bool sort: false)
+   .. method:: ExtractJson(bool sort: false)
 
       Textpage content as a JSON string. Created by ``JsonConvert.SerializeObject`` of :meth:`TextPage.ExtractDict`. It is included for backlevel compatibility. You will probably use this method ever only for outputting the result to some file. The  method detects binary image data and converts them to base64 encoded strings.
 
@@ -91,19 +92,19 @@ For a description of what this class is all about, see Appendix 2.
 
       :rtype: string
 
-   .. method:: ExtractXHtml
+   .. method:: ExtractXhtml
 
       Textpage content as a string in XHTML format. Text information detail is comparable with :meth:`TextPage.ExtractText`, but also contains images (base64 encoded). This method makes no attempt to re-create the original visual appearance.
 
       :rtype: string
 
-   .. method:: ExtractXML
+   .. method:: ExtractXml
 
       Textpage content as a string in XML format. This contains complete formatting information about every single character on the page: font, size, line, paragraph, location, color, etc. Contains no images. You need an XML package to interpret the output.
 
       :rtype: string
 
-   .. method:: ExtractRAWDict(bool sort: false)
+   .. method:: ExtractRawPageInfo(bool sort: false)
 
       Textpage content as a dictionary -- technically similar to :meth:`TextPage.ExtractDict`, and it contains that information as a subset (including any images). It provides additional detail down to each character, which makes using XML obsolete in many cases. See below for the structure.
 
@@ -111,9 +112,9 @@ For a description of what this class is all about, see Appendix 2.
 
       :rtype: PageInfo
 
-   .. method:: ExtractRawJSON(bool sort: false)
+   .. method:: ExtractRawJson(bool sort: false)
 
-      Textpage content as a JSON string. Created by ``JsonConvert.SerializeObject`` of :meth:`TextPage.ExtractRAWDict`. You will probably use this method ever only for outputting the result to some file. The  method detects binary image data and converts them to base64 encoded strings.
+      Textpage content as a JSON string. Created by ``JsonConvert.SerializeObject`` of :meth:`TextPage.ExtractRawPageInfo`. You will probably use this method ever only for outputting the result to some file. The  method detects binary image data and converts them to base64 encoded strings.
 
       :arg bool sort: Sort the output by vertical, then horizontal coordinates. In many cases, this should suffice to generate a "natural" reading order.
 
@@ -125,7 +126,7 @@ For a description of what this class is all about, see Appendix 2.
 
       :arg string needle: the string to search for. Upper and lower cases will all match if needle consists of ASCII letters only -- it does not yet work for "Ä" versus "ä", etc.
       :arg bool quads: return quadrilaterals instead of rectangles.
-      
+
       :rtype: list of Quad
       :returns: a list of :ref:`Rect` or :ref:`Quad` objects, each surrounding a found *needle* occurrence. As the search string may contain spaces, its parts may be found on different lines. In this case, more than one rectangle (resp. quadrilateral) are returned. The method **now supports dehyphenation**, so it will find e.g. "method", even if it was hyphenated in two parts "meth-" and "od" across two lines. The two returned rectangles will contain "meth" (no hyphen) and "od".
 
@@ -139,7 +140,6 @@ For a description of what this class is all about, see Appendix 2.
       Example Quad versus Rect: when searching for needle "MuPDF.NET", then the corresponding entry will either be the blue rectangle, or, if *quads* was specified, the quad *Quad(ul, ur, ll, lr)*.
 
       .. image:: ../images/img-quads.*
-
 
    .. method:: ExtractSelection(Point a, Point b)
 
@@ -155,12 +155,11 @@ For a description of what this class is all about, see Appendix 2.
       The rectangle associated with the text page. This either equals the rectangle of the creating page or the `clip` parameter of :meth:`Page.GetTextPage` and text extraction / searching methods.
 
       .. note:: The output of text searching and most text extractions **is restricted to this rectangle**. (X)HTML and XML output will however always extract the full page.
-
 .. _textpagedict:
 
 Structure of Outputs
 --------------------------------
-Methods :meth:`TextPage.ExtractDict`, :meth:`TextPage.ExtractJSON`, :meth:`TextPage.ExtractRAWDict`, and :meth:`TextPage.ExtractRawJSON` return dictionaries, containing the page's text and image content. The dictionary structures of all four methods are almost equal. They strive to map the text page's information hierarchy of blocks, lines, spans and characters as precisely as possible, by representing each of these by its own sub-dictionary:
+Methods :meth:`TextPage.ExtractDict`, :meth:`TextPage.ExtractJson`, :meth:`TextPage.ExtractRawPageInfo`, and :meth:`TextPage.ExtractRawJson` return dictionaries, containing the page's text and image content. The dictionary structures of all four methods are almost equal. They strive to map the text page's information hierarchy of blocks, lines, spans and characters as precisely as possible, by representing each of these by its own sub-dictionary:
 
 * A **page** consists of a list of **blocks**.
 * A (text) **block** consists of a list of **line dictionaries**.
@@ -270,7 +269,7 @@ Size            font size *(float)*
 Flags           font characteristics *(int)*
 Color           text color in sRGB format *(int)*
 Text            (only for :meth:`TextPage.ExtractDict`) text *(string)*
-Chars           (only for :meth:`TextPage.ExtractRAWDict`) *list* of character dictionaries
+Chars           (only for :meth:`TextPage.ExtractRawPageInfo`) *list* of character dictionaries
 =============== =====================================================================
 
 
@@ -303,7 +302,7 @@ The following shows the original span rectangle in red and the rectangle with re
 
 Bits 1 thru 4 are font properties, i.e. encoded in the font program. Please note, that this information is not necessarily correct or complete: fonts quite often contain wrong data here.
 
-Character Structure for :meth:`TextPage.ExtractRAWDict`
+Character Structure for :meth:`TextPage.ExtractRawPageInfo`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 =============== ===========================================================

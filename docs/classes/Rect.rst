@@ -110,7 +110,6 @@ The following remarks are also valid for :ref:`IRect` objects:
 
       Creates the smallest containing :ref:`IRect`. This is **not** the same as simply rounding the rectangle's edges: The top left corner is rounded upwards and to the left while the bottom right corner is rounded downwards and to the right.
 
-      
    .. method:: Transform(Matrix m)
 
       Transforms the rectangle with a matrix and **replaces the original**. If the rectangle is empty or infinite, this is a no-operation.
@@ -142,7 +141,6 @@ The following remarks are also valid for :ref:`IRect` objects:
       :arg p: Point to include.
       :type p: :ref:`Point`
 
-
    .. method:: GetArea(string unit = null)
 
       Calculate the area of the rectangle and, with no parameter, equals *Abs(rect)*. Like an empty rectangle, the area of an infinite rectangle is also zero. So, at least one of *Rect(p1, p2)* and *Rect(p2, p1)* has a zero area.
@@ -170,7 +168,7 @@ The following remarks are also valid for :ref:`IRect` objects:
    .. method:: ToRect(Rect rect)
 
       * New in version 1.19.3
-      
+
       Compute the matrix which transforms this rectangle to a given one.
 
       :arg Rect rect: the target rectangle. Must not be empty or infinite.
@@ -180,7 +178,7 @@ The following remarks are also valid for :ref:`IRect` objects:
    .. method:: Morph(Point fixpoint, Matrix matrix)
 
       * New in version 1.17.0
-      
+
       Return a new quad after applying a matrix to the rectangle using the fixed point `fixpoint`.
 
       :arg Point fixpoint: the fixed point.
@@ -188,7 +186,7 @@ The following remarks are also valid for :ref:`IRect` objects:
       :returns: a new :ref:`Quad`. This a wrapper for the same-named quad method. If infinite, the infinite quad is returned.
 
    .. method:: Norm()
-      
+
       Return the Euclidean norm of the rectangle treated as a vector of four numbers.
 
    .. method:: Normalize()
@@ -278,6 +276,5 @@ The following remarks are also valid for :ref:`IRect` objects:
       `true` if rectangle is valid.
 
       :type: bool
-
 
 .. include:: ../footer.rst

@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-16-DrawShapes
+Draw vector shapes on a page
 ==============================
 
 Draw several vector shapes on a new page with :meth:`Page.DrawLine`, :meth:`Page.DrawRect`, :meth:`Page.DrawCircle`, and related ``Page.Draw*`` methods.

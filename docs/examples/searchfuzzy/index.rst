@@ -1,16 +1,16 @@
 .. include:: ../../header.rst
 
 ==============================
-42-SearchForFuzzy
+Approximate text search
 ==============================
 
 Fall back from exact ``Page.SearchFor`` to approximate ``Page.SearchForFuzzy``.
 
 GitHub: `42-SearchForFuzzy <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/main/MuPDF.NET/42-SearchForFuzzy>`_ in `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_.
 
-``bulletin.pdf`` is the same one-page North Pier bulletin as :doc:`32-ToMarkdown </examples/markdown/index>` (checklist, berth table, spare list). The sample searches for the misspelled ``standing ordres``. Exact search finds nothing. Fuzzy search with ``maxEdits: 2`` returns ``standing orders``. ``Distance`` is ``2`` because transposing adjacent ``r`` and ``e`` in ``ordres`` / ``orders`` is two substitutions (a transposition costs two edits). ``maxEdits`` must be non-negative and **strictly less than** the normalized query length (here 15 characters, so 0 through 14). ``maxEdits: 1`` would miss this hit; ``maxEdits: 0`` is exact after case folding and whitespace collapse. Negative or ``maxEdits >= 15`` throws.
+``bulletin.pdf`` is the same one-page North Pier bulletin as :doc:`Convert a PDF to Markdown </examples/markdown/index>` (checklist, berth table, spare list). The sample searches for the misspelled ``standing ordres``. Exact search finds nothing. Fuzzy search with ``maxEdits: 2`` returns ``standing orders``. ``Distance`` is ``2`` because transposing adjacent ``r`` and ``e`` in ``ordres`` / ``orders`` is two substitutions (a transposition costs two edits). ``maxEdits`` must be non-negative and **strictly less than** the normalized query length (here 15 characters, so 0 through 14). ``maxEdits: 1`` would miss this hit; ``maxEdits: 0`` is exact after case folding and whitespace collapse. Negative or ``maxEdits >= 15`` throws.
 
-To **search for an exact string**, see :doc:`04-TextExtractSearch </examples/text/index>`.
+To **search for an exact string**, see :doc:`Extract page text and search for a string </examples/text/index>`.
 
 .. code-block:: cs
 

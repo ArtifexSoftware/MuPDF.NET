@@ -939,6 +939,52 @@ namespace MuPDF.NET.Test
             Assert.Equal(new[] { "Off", "Female", "Female" }, fieldValues);
         }
 
+        [Fact]
+        public void test_5344()
+        {
+            using var src = new Document(File2333);
+            Assert.Equal("xref", src.XrefGetKey(src.PdfCatalog, "AcroForm").type);
+            bool fieldsBefore = src.IsFormPdf;
+            var expected = WidgetCounts(src);
+            Assert.True(expected.Count(n => n > 0) >= 2);
+
+            using (var tar = new Document())
+            {
+                for (int i = 0; i < src.PageCount; i++)
+                    tar.InsertPdf(src, fromPage: i, toPage: i);
+                Assert.Equal(expected, WidgetCounts(tar));
+                Assert.Equal(WidgetValues(src), WidgetValues(tar));
+            }
+
+            Assert.Equal(fieldsBefore, src.IsFormPdf);
+
+            using var tar2 = new Document();
+            tar2.InsertPdf(src);
+            Assert.Equal(expected, WidgetCounts(tar2));
+        }
+
+        static List<int> WidgetCounts(Document document)
+        {
+            var counts = new List<int>(document.PageCount);
+            for (int i = 0; i < document.PageCount; i++)
+            {
+                using var page = document[i];
+                counts.Add(page.Widgets().Count());
+            }
+            return counts;
+        }
+
+        static List<List<(WidgetFieldType FieldType, string FieldValue)>> WidgetValues(Document document)
+        {
+            var values = new List<List<(WidgetFieldType FieldType, string FieldValue)>>(document.PageCount);
+            for (int i = 0; i < document.PageCount; i++)
+            {
+                using var page = document[i];
+                values.Add(page.Widgets().Select(w => (w.FieldType, w.FieldValue)).ToList());
+            }
+            return values;
+        }
+
         private static List<string> GetAcroNames(Document document)
         {
             var ret = new List<string>();

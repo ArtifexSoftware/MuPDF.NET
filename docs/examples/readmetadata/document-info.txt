@@ -1,0 +1,33 @@
+doc.Metadata.Count = 11
+doc.Metadata["format"] = PDF 1.7
+doc.Metadata["title"] = MuPDF.NET 01-Basic fixture
+doc.Metadata["author"] = Artifex Software
+doc.Metadata["subject"] = 10-page sample covering Document and Page reads
+doc.Metadata["keywords"] = MuPDF.NET, 01-Basic, examples
+doc.Metadata["creator"] = MuPDF.NET
+doc.Metadata["producer"] = MuPDF.NET.Examples
+doc.Metadata["creationDate"] = 
+doc.Metadata["modDate"] = 
+doc.Metadata["trapped"] = 
+doc.Metadata["encryption"] = Standard V5 R6 256-bit AES
+doc.XrefXmlMetadata = 54
+doc.GetXmlMetadata() = <?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about=""
+        xmlns:dc="http://purl.org/dc/elements/1.1/"
+        xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+        xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <dc:title><rdf:Alt><rdf:li xml:lang="x-default">MuPDF.NET 01-Basic fixture</rdf:li></rdf:Alt></dc:title>
+      <dc:creator><rdf:Seq><rdf:li>Artifex Software</rdf:li></rdf:Seq></dc:creator>
+      <pdf:Producer>MuPDF.NET.Examples</pdf:Producer>
+      <xmp:CreatorTool>MuPDF.NET</xmp:CreatorTool>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
+doc.Language = en
+doc.PageLayout = TwoColumnLeft
+doc.PageMode = UseAttachments
+doc.NeedAppearances = True
+doc.GetSigFlags() = -1

@@ -8731,6 +8731,19 @@ public class fz_colorspace : global::System.IDisposable {
     } 
   }
 
+  public SWIGTYPE_p_float lab_range {
+    set {
+      mupdfPINVOKE.fz_colorspace_lab_range_set(swigCPtr, SWIGTYPE_p_float.getCPtr(value));
+      if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    } 
+    get {
+      global::System.IntPtr cPtr = mupdfPINVOKE.fz_colorspace_lab_range_get(swigCPtr);
+      SWIGTYPE_p_float ret = (cPtr == global::System.IntPtr.Zero) ? null : new SWIGTYPE_p_float(cPtr, false);
+      if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+      return ret;
+    } 
+  }
+
   public fz_colorspace() : this(mupdfPINVOKE.new_fz_colorspace(), true) {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
@@ -14838,7 +14851,8 @@ namespace mupdf {
 public enum fz_search_reason {
   FZ_SEARCH_MORE_INPUT = 0,
   FZ_SEARCH_MATCH = 1,
-  FZ_SEARCH_COMPLETE
+  FZ_SEARCH_COMPLETE = 2,
+  FZ_SEARCH_ABORT = 3
 }
 
 }
@@ -30726,15 +30740,19 @@ public class FzColorspace : global::System.IDisposable {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
 
-  public FzColorspace(FzColorspace.Fixed fixed_) : this(mupdfPINVOKE.new_FzColorspace__SWIG_5((int)fixed_), true) {
+  public FzColorspace(SWIGTYPE_p_float range, SWIGTYPE_p_float whitepoint, SWIGTYPE_p_float blackpoint) : this(mupdfPINVOKE.new_FzColorspace__SWIG_5(SWIGTYPE_p_float.getCPtr(range), SWIGTYPE_p_float.getCPtr(whitepoint), SWIGTYPE_p_float.getCPtr(blackpoint)), true) {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
 
-  public FzColorspace(FzColorspace rhs) : this(mupdfPINVOKE.new_FzColorspace__SWIG_6(FzColorspace.getCPtr(rhs)), true) {
+  public FzColorspace(FzColorspace.Fixed fixed_) : this(mupdfPINVOKE.new_FzColorspace__SWIG_6((int)fixed_), true) {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
 
-  public FzColorspace() : this(mupdfPINVOKE.new_FzColorspace__SWIG_7(), true) {
+  public FzColorspace(FzColorspace rhs) : this(mupdfPINVOKE.new_FzColorspace__SWIG_7(FzColorspace.getCPtr(rhs)), true) {
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+  }
+
+  public FzColorspace() : this(mupdfPINVOKE.new_FzColorspace__SWIG_8(), true) {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
 
@@ -30919,7 +30937,7 @@ public class FzColorspace : global::System.IDisposable {
     return ret;
   }
 
-  public FzColorspace(fz_colorspace internal_) : this(mupdfPINVOKE.new_FzColorspace__SWIG_8(fz_colorspace.getCPtr(internal_)), true) {
+  public FzColorspace(fz_colorspace internal_) : this(mupdfPINVOKE.new_FzColorspace__SWIG_9(fz_colorspace.getCPtr(internal_)), true) {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
 
@@ -46773,6 +46791,18 @@ public class FzStextPage : global::System.IDisposable {
     return ret;
   }
 
+  public int fz_match_stext_page_cb_with_cookie(string needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad_int_int__int cb, SWIGTYPE_p_void opaque, fz_search_options options, FzCookie cookie) {
+    int ret = mupdfPINVOKE.FzStextPage_fz_match_stext_page_cb_with_cookie(swigCPtr, needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad_int_int__int.getCPtr(cb), SWIGTYPE_p_void.getCPtr(opaque), (int)options, FzCookie.getCPtr(cookie));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public int fz_match_stext_page_with_cookie(string needle, SWIGTYPE_p_int hit_mark, FzQuad hit_bbox, int hit_max, fz_search_options options, FzCookie cookie) {
+    int ret = mupdfPINVOKE.FzStextPage_fz_match_stext_page_with_cookie(swigCPtr, needle, SWIGTYPE_p_int.getCPtr(hit_mark), FzQuad.getCPtr(hit_bbox), hit_max, (int)options, FzCookie.getCPtr(cookie));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
   public FzBuffer fz_new_buffer_from_flattened_stext_page(fz_text_flatten flatten, FzStextPosition map) {
     FzBuffer ret = new FzBuffer(mupdfPINVOKE.FzStextPage_fz_new_buffer_from_flattened_stext_page(swigCPtr, (int)flatten, FzStextPosition.getCPtr(map)), true);
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
@@ -46822,6 +46852,12 @@ public class FzStextPage : global::System.IDisposable {
 
   public int fz_search_stext_page_cb(string needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad__int cb, SWIGTYPE_p_void opaque) {
     int ret = mupdfPINVOKE.FzStextPage_fz_search_stext_page_cb(swigCPtr, needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad__int.getCPtr(cb), SWIGTYPE_p_void.getCPtr(opaque));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public int fz_search_stext_page_with_cookie(string needle, SWIGTYPE_p_int hit_mark, FzQuad quads, int max_quads, FzCookie cookie) {
+    int ret = mupdfPINVOKE.FzStextPage_fz_search_stext_page_with_cookie(swigCPtr, needle, SWIGTYPE_p_int.getCPtr(hit_mark), FzQuad.getCPtr(quads), max_quads, FzCookie.getCPtr(cookie));
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -70398,6 +70434,74 @@ public class ll_fz_match_stext_page_outparams : global::System.IDisposable {
 }
 namespace mupdf {
 
+public class ll_fz_match_stext_page_with_cookie_outparams : global::System.IDisposable {
+  private global::System.Runtime.InteropServices.HandleRef swigCPtr;
+  protected bool swigCMemOwn;
+
+  internal ll_fz_match_stext_page_with_cookie_outparams(global::System.IntPtr cPtr, bool cMemoryOwn) {
+    swigCMemOwn = cMemoryOwn;
+    swigCPtr = new global::System.Runtime.InteropServices.HandleRef(this, cPtr);
+  }
+
+  internal static global::System.Runtime.InteropServices.HandleRef getCPtr(ll_fz_match_stext_page_with_cookie_outparams obj) {
+    return (obj == null) ? new global::System.Runtime.InteropServices.HandleRef(null, global::System.IntPtr.Zero) : obj.swigCPtr;
+  }
+
+  internal static global::System.Runtime.InteropServices.HandleRef swigRelease(ll_fz_match_stext_page_with_cookie_outparams obj) {
+    if (obj != null) {
+      if (!obj.swigCMemOwn)
+        throw new global::System.ApplicationException("Cannot release ownership as memory is not owned");
+      global::System.Runtime.InteropServices.HandleRef ptr = obj.swigCPtr;
+      obj.swigCMemOwn = false;
+      obj.Dispose();
+      return ptr;
+    } else {
+      return new global::System.Runtime.InteropServices.HandleRef(null, global::System.IntPtr.Zero);
+    }
+  }
+
+  ~ll_fz_match_stext_page_with_cookie_outparams() {
+    Dispose(false);
+  }
+
+  public void Dispose() {
+    Dispose(true);
+    global::System.GC.SuppressFinalize(this);
+  }
+
+  protected virtual void Dispose(bool disposing) {
+    lock(this) {
+      if (swigCPtr.Handle != global::System.IntPtr.Zero) {
+        if (swigCMemOwn) {
+          swigCMemOwn = false;
+          mupdfPINVOKE.delete_ll_fz_match_stext_page_with_cookie_outparams(swigCPtr);
+        }
+        swigCPtr = new global::System.Runtime.InteropServices.HandleRef(null, global::System.IntPtr.Zero);
+      }
+    }
+  }
+
+  public int hit_mark {
+    set {
+      mupdfPINVOKE.ll_fz_match_stext_page_with_cookie_outparams_hit_mark_set(swigCPtr, value);
+      if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    } 
+    get {
+      int ret = mupdfPINVOKE.ll_fz_match_stext_page_with_cookie_outparams_hit_mark_get(swigCPtr);
+      if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+      return ret;
+    } 
+  }
+
+  public ll_fz_match_stext_page_with_cookie_outparams() : this(mupdfPINVOKE.new_ll_fz_match_stext_page_with_cookie_outparams(), true) {
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+  }
+
+}
+
+}
+namespace mupdf {
+
 public class ll_fz_new_brotli_data_outparams : global::System.IDisposable {
   private global::System.Runtime.InteropServices.HandleRef swigCPtr;
   protected bool swigCMemOwn;
@@ -72155,6 +72259,74 @@ public class ll_fz_search_stext_page_outparams : global::System.IDisposable {
   }
 
   public ll_fz_search_stext_page_outparams() : this(mupdfPINVOKE.new_ll_fz_search_stext_page_outparams(), true) {
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+  }
+
+}
+
+}
+namespace mupdf {
+
+public class ll_fz_search_stext_page_with_cookie_outparams : global::System.IDisposable {
+  private global::System.Runtime.InteropServices.HandleRef swigCPtr;
+  protected bool swigCMemOwn;
+
+  internal ll_fz_search_stext_page_with_cookie_outparams(global::System.IntPtr cPtr, bool cMemoryOwn) {
+    swigCMemOwn = cMemoryOwn;
+    swigCPtr = new global::System.Runtime.InteropServices.HandleRef(this, cPtr);
+  }
+
+  internal static global::System.Runtime.InteropServices.HandleRef getCPtr(ll_fz_search_stext_page_with_cookie_outparams obj) {
+    return (obj == null) ? new global::System.Runtime.InteropServices.HandleRef(null, global::System.IntPtr.Zero) : obj.swigCPtr;
+  }
+
+  internal static global::System.Runtime.InteropServices.HandleRef swigRelease(ll_fz_search_stext_page_with_cookie_outparams obj) {
+    if (obj != null) {
+      if (!obj.swigCMemOwn)
+        throw new global::System.ApplicationException("Cannot release ownership as memory is not owned");
+      global::System.Runtime.InteropServices.HandleRef ptr = obj.swigCPtr;
+      obj.swigCMemOwn = false;
+      obj.Dispose();
+      return ptr;
+    } else {
+      return new global::System.Runtime.InteropServices.HandleRef(null, global::System.IntPtr.Zero);
+    }
+  }
+
+  ~ll_fz_search_stext_page_with_cookie_outparams() {
+    Dispose(false);
+  }
+
+  public void Dispose() {
+    Dispose(true);
+    global::System.GC.SuppressFinalize(this);
+  }
+
+  protected virtual void Dispose(bool disposing) {
+    lock(this) {
+      if (swigCPtr.Handle != global::System.IntPtr.Zero) {
+        if (swigCMemOwn) {
+          swigCMemOwn = false;
+          mupdfPINVOKE.delete_ll_fz_search_stext_page_with_cookie_outparams(swigCPtr);
+        }
+        swigCPtr = new global::System.Runtime.InteropServices.HandleRef(null, global::System.IntPtr.Zero);
+      }
+    }
+  }
+
+  public int hit_mark {
+    set {
+      mupdfPINVOKE.ll_fz_search_stext_page_with_cookie_outparams_hit_mark_set(swigCPtr, value);
+      if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    } 
+    get {
+      int ret = mupdfPINVOKE.ll_fz_search_stext_page_with_cookie_outparams_hit_mark_get(swigCPtr);
+      if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+      return ret;
+    } 
+  }
+
+  public ll_fz_search_stext_page_with_cookie_outparams() : this(mupdfPINVOKE.new_ll_fz_search_stext_page_with_cookie_outparams(), true) {
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
   }
 
@@ -79093,6 +79265,12 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_colorspace_name_get")]
   public static extern string fz_colorspace_name_get(global::System.Runtime.InteropServices.HandleRef jarg1);
 
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_colorspace_lab_range_set")]
+  public static extern void fz_colorspace_lab_range_set(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_colorspace_lab_range_get")]
+  public static extern global::System.IntPtr fz_colorspace_lab_range_get(global::System.Runtime.InteropServices.HandleRef jarg1);
+
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_fz_colorspace")]
   public static extern global::System.IntPtr new_fz_colorspace();
 
@@ -80457,15 +80635,6 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FZ_BLEND_LUMINOSITY_get")]
   public static extern int FZ_BLEND_LUMINOSITY_get();
-
-  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FZ_BLEND_MODEMASK_get")]
-  public static extern int FZ_BLEND_MODEMASK_get();
-
-  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FZ_BLEND_ISOLATED_get")]
-  public static extern int FZ_BLEND_ISOLATED_get();
-
-  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FZ_BLEND_KNOCKOUT_get")]
-  public static extern int FZ_BLEND_KNOCKOUT_get();
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FZ_FUNCTION_MAX_N_get")]
   public static extern int FZ_FUNCTION_MAX_N_get();
@@ -90769,6 +90938,12 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_cb")]
   public static extern int ll_fz_match_stext_page_cb(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5);
 
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_cb_with_cookie")]
+  public static extern int ll_fz_match_stext_page_cb_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_with_cookie")]
+  public static extern int ll_fz_match_stext_page_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, int jarg6, global::System.Runtime.InteropServices.HandleRef jarg7);
+
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_matrix_expansion")]
   public static extern float ll_fz_matrix_expansion(global::System.Runtime.InteropServices.HandleRef jarg1);
 
@@ -91170,6 +91345,9 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_new_jpx_image_from_buffer")]
   public static extern global::System.IntPtr ll_fz_new_jpx_image_from_buffer(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_new_lab_colorspace")]
+  public static extern global::System.IntPtr ll_fz_new_lab_colorspace(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2, global::System.Runtime.InteropServices.HandleRef jarg3);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_new_layout")]
   public static extern global::System.IntPtr ll_fz_new_layout();
@@ -92335,6 +92513,9 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_backwards")]
   public static extern global::System.IntPtr ll_fz_search_backwards(global::System.Runtime.InteropServices.HandleRef jarg1);
 
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_backwards_with_cookie")]
+  public static extern global::System.IntPtr ll_fz_search_backwards_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2);
+
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_chapter_page_number")]
   public static extern int ll_fz_search_chapter_page_number(global::System.Runtime.InteropServices.HandleRef jarg1, int jarg2, int jarg3, string jarg4, global::System.Runtime.InteropServices.HandleRef jarg5, global::System.Runtime.InteropServices.HandleRef jarg6, int jarg7);
 
@@ -92349,6 +92530,9 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_forwards")]
   public static extern global::System.IntPtr ll_fz_search_forwards(global::System.Runtime.InteropServices.HandleRef jarg1);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_forwards_with_cookie")]
+  public static extern global::System.IntPtr ll_fz_search_forwards_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_page")]
   public static extern int ll_fz_search_page(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5);
@@ -92370,6 +92554,9 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_stext_page_cb")]
   public static extern int ll_fz_search_stext_page_cb(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_stext_page_with_cookie")]
+  public static extern int ll_fz_search_stext_page_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_seek")]
   public static extern void ll_fz_seek(global::System.Runtime.InteropServices.HandleRef jarg1, long jarg2, int jarg3);
@@ -96902,13 +97089,16 @@ class mupdfPINVOKE {
   public static extern global::System.IntPtr new_FzColorspace__SWIG_4(global::System.Runtime.InteropServices.HandleRef jarg1, int jarg2, global::System.Runtime.InteropServices.HandleRef jarg3);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_FzColorspace__SWIG_5")]
-  public static extern global::System.IntPtr new_FzColorspace__SWIG_5(int jarg1);
+  public static extern global::System.IntPtr new_FzColorspace__SWIG_5(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2, global::System.Runtime.InteropServices.HandleRef jarg3);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_FzColorspace__SWIG_6")]
-  public static extern global::System.IntPtr new_FzColorspace__SWIG_6(global::System.Runtime.InteropServices.HandleRef jarg1);
+  public static extern global::System.IntPtr new_FzColorspace__SWIG_6(int jarg1);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_FzColorspace__SWIG_7")]
-  public static extern global::System.IntPtr new_FzColorspace__SWIG_7();
+  public static extern global::System.IntPtr new_FzColorspace__SWIG_7(global::System.Runtime.InteropServices.HandleRef jarg1);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_FzColorspace__SWIG_8")]
+  public static extern global::System.IntPtr new_FzColorspace__SWIG_8();
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzColorspace_fz_base_colorspace")]
   public static extern global::System.IntPtr FzColorspace_fz_base_colorspace(global::System.Runtime.InteropServices.HandleRef jarg1);
@@ -97003,8 +97193,8 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzColorspace_pdf_is_tint_colorspace")]
   public static extern int FzColorspace_pdf_is_tint_colorspace(global::System.Runtime.InteropServices.HandleRef jarg1);
 
-  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_FzColorspace__SWIG_8")]
-  public static extern global::System.IntPtr new_FzColorspace__SWIG_8(global::System.Runtime.InteropServices.HandleRef jarg1);
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_FzColorspace__SWIG_9")]
+  public static extern global::System.IntPtr new_FzColorspace__SWIG_9(global::System.Runtime.InteropServices.HandleRef jarg1);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_delete_FzColorspace")]
   public static extern void delete_FzColorspace(global::System.Runtime.InteropServices.HandleRef jarg1);
@@ -102937,6 +103127,12 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_match_stext_page_cb")]
   public static extern int FzStextPage_fz_match_stext_page_cb(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5);
 
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_match_stext_page_cb_with_cookie")]
+  public static extern int FzStextPage_fz_match_stext_page_cb_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_match_stext_page_with_cookie")]
+  public static extern int FzStextPage_fz_match_stext_page_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, int jarg6, global::System.Runtime.InteropServices.HandleRef jarg7);
+
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_new_buffer_from_flattened_stext_page")]
   public static extern global::System.IntPtr FzStextPage_fz_new_buffer_from_flattened_stext_page(global::System.Runtime.InteropServices.HandleRef jarg1, int jarg2, global::System.Runtime.InteropServices.HandleRef jarg3);
 
@@ -102963,6 +103159,9 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_search_stext_page_cb")]
   public static extern int FzStextPage_fz_search_stext_page_cb(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_search_stext_page_with_cookie")]
+  public static extern int FzStextPage_fz_search_stext_page_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_FzStextPage_fz_segment_stext_page")]
   public static extern int FzStextPage_fz_segment_stext_page(global::System.Runtime.InteropServices.HandleRef jarg1);
@@ -111700,6 +111899,12 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_match_stext_page_cb")]
   public static extern int fz_match_stext_page_cb(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5);
 
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_match_stext_page_cb_with_cookie")]
+  public static extern int fz_match_stext_page_cb_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_match_stext_page_with_cookie")]
+  public static extern int fz_match_stext_page_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, int jarg6, global::System.Runtime.InteropServices.HandleRef jarg7);
+
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_matrix_expansion")]
   public static extern float fz_matrix_expansion(global::System.Runtime.InteropServices.HandleRef jarg1);
 
@@ -112038,6 +112243,9 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_new_jpx_image_from_buffer")]
   public static extern global::System.IntPtr fz_new_jpx_image_from_buffer(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_new_lab_colorspace")]
+  public static extern global::System.IntPtr fz_new_lab_colorspace(global::System.Runtime.InteropServices.HandleRef jarg1, global::System.Runtime.InteropServices.HandleRef jarg2, global::System.Runtime.InteropServices.HandleRef jarg3);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_new_link_of_size")]
   public static extern global::System.IntPtr fz_new_link_of_size(int jarg1, global::System.Runtime.InteropServices.HandleRef jarg2, string jarg3);
@@ -113016,6 +113224,9 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_search_stext_page_cb")]
   public static extern int fz_search_stext_page_cb(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_search_stext_page_with_cookie")]
+  public static extern int fz_search_stext_page_with_cookie(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, global::System.Runtime.InteropServices.HandleRef jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_fz_seek")]
   public static extern void fz_seek(global::System.Runtime.InteropServices.HandleRef jarg1, long jarg2, int jarg3);
@@ -117487,6 +117698,21 @@ class mupdfPINVOKE {
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_outparams_fn")]
   public static extern int ll_fz_match_stext_page_outparams_fn(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, int jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
 
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_with_cookie_outparams_hit_mark_set")]
+  public static extern void ll_fz_match_stext_page_with_cookie_outparams_hit_mark_set(global::System.Runtime.InteropServices.HandleRef jarg1, int jarg2);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_with_cookie_outparams_hit_mark_get")]
+  public static extern int ll_fz_match_stext_page_with_cookie_outparams_hit_mark_get(global::System.Runtime.InteropServices.HandleRef jarg1);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_ll_fz_match_stext_page_with_cookie_outparams")]
+  public static extern global::System.IntPtr new_ll_fz_match_stext_page_with_cookie_outparams();
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_delete_ll_fz_match_stext_page_with_cookie_outparams")]
+  public static extern void delete_ll_fz_match_stext_page_with_cookie_outparams(global::System.Runtime.InteropServices.HandleRef jarg1);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_match_stext_page_with_cookie_outparams_fn")]
+  public static extern int ll_fz_match_stext_page_with_cookie_outparams_fn(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, int jarg4, int jarg5, global::System.Runtime.InteropServices.HandleRef jarg6, global::System.Runtime.InteropServices.HandleRef jarg7);
+
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_new_brotli_data_outparams_compressed_length_set")]
   public static extern void ll_fz_new_brotli_data_outparams_compressed_length_set(global::System.Runtime.InteropServices.HandleRef jarg1, uint jarg2);
 
@@ -117891,6 +118117,21 @@ class mupdfPINVOKE {
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_stext_page_outparams_fn")]
   public static extern int ll_fz_search_stext_page_outparams_fn(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, int jarg4, global::System.Runtime.InteropServices.HandleRef jarg5);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_stext_page_with_cookie_outparams_hit_mark_set")]
+  public static extern void ll_fz_search_stext_page_with_cookie_outparams_hit_mark_set(global::System.Runtime.InteropServices.HandleRef jarg1, int jarg2);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_stext_page_with_cookie_outparams_hit_mark_get")]
+  public static extern int ll_fz_search_stext_page_with_cookie_outparams_hit_mark_get(global::System.Runtime.InteropServices.HandleRef jarg1);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_new_ll_fz_search_stext_page_with_cookie_outparams")]
+  public static extern global::System.IntPtr new_ll_fz_search_stext_page_with_cookie_outparams();
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_delete_ll_fz_search_stext_page_with_cookie_outparams")]
+  public static extern void delete_ll_fz_search_stext_page_with_cookie_outparams(global::System.Runtime.InteropServices.HandleRef jarg1);
+
+  [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_search_stext_page_with_cookie_outparams_fn")]
+  public static extern int ll_fz_search_stext_page_with_cookie_outparams_fn(global::System.Runtime.InteropServices.HandleRef jarg1, string jarg2, global::System.Runtime.InteropServices.HandleRef jarg3, int jarg4, global::System.Runtime.InteropServices.HandleRef jarg5, global::System.Runtime.InteropServices.HandleRef jarg6);
 
   [global::System.Runtime.InteropServices.DllImport("mupdfcsharp", EntryPoint="CSharp_mupdf_ll_fz_separation_equivalent_outparams_dst_color_set")]
   public static extern void ll_fz_separation_equivalent_outparams_dst_color_set(global::System.Runtime.InteropServices.HandleRef jarg1, float jarg2);
@@ -124294,6 +124535,18 @@ public class mupdf {
     return ret;
   }
 
+  public static int ll_fz_match_stext_page_cb_with_cookie(fz_stext_page page, string needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad_int_int__int cb, SWIGTYPE_p_void opaque, fz_search_options options, fz_cookie cookie) {
+    int ret = mupdfPINVOKE.ll_fz_match_stext_page_cb_with_cookie(fz_stext_page.getCPtr(page), needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad_int_int__int.getCPtr(cb), SWIGTYPE_p_void.getCPtr(opaque), (int)options, fz_cookie.getCPtr(cookie));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static int ll_fz_match_stext_page_with_cookie(fz_stext_page page, string needle, SWIGTYPE_p_int hit_mark, fz_quad hit_bbox, int hit_max, fz_search_options options, fz_cookie cookie) {
+    int ret = mupdfPINVOKE.ll_fz_match_stext_page_with_cookie(fz_stext_page.getCPtr(page), needle, SWIGTYPE_p_int.getCPtr(hit_mark), fz_quad.getCPtr(hit_bbox), hit_max, (int)options, fz_cookie.getCPtr(cookie));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
   public static float ll_fz_matrix_expansion(fz_matrix m) {
     float ret = mupdfPINVOKE.ll_fz_matrix_expansion(fz_matrix.getCPtr(m));
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
@@ -125192,6 +125445,13 @@ public class mupdf {
   public static fz_image ll_fz_new_jpx_image_from_buffer(fz_buffer buffer, fz_colorspace cs) {
     global::System.IntPtr cPtr = mupdfPINVOKE.ll_fz_new_jpx_image_from_buffer(fz_buffer.getCPtr(buffer), fz_colorspace.getCPtr(cs));
     fz_image ret = (cPtr == global::System.IntPtr.Zero) ? null : new fz_image(cPtr, false);
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static fz_colorspace ll_fz_new_lab_colorspace(SWIGTYPE_p_float range, SWIGTYPE_p_float whitepoint, SWIGTYPE_p_float blackpoint) {
+    global::System.IntPtr cPtr = mupdfPINVOKE.ll_fz_new_lab_colorspace(SWIGTYPE_p_float.getCPtr(range), SWIGTYPE_p_float.getCPtr(whitepoint), SWIGTYPE_p_float.getCPtr(blackpoint));
+    fz_colorspace ret = (cPtr == global::System.IntPtr.Zero) ? null : new fz_colorspace(cPtr, false);
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -127645,6 +127905,12 @@ public class mupdf {
     return ret;
   }
 
+  public static fz_search_result ll_fz_search_backwards_with_cookie(SWIGTYPE_p_fz_search search, fz_cookie cookie) {
+    fz_search_result ret = new fz_search_result(mupdfPINVOKE.ll_fz_search_backwards_with_cookie(SWIGTYPE_p_fz_search.getCPtr(search), fz_cookie.getCPtr(cookie)), true);
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
   public static int ll_fz_search_chapter_page_number(fz_document doc, int chapter, int page, string needle, SWIGTYPE_p_int hit_mark, fz_quad hit_bbox, int hit_max) {
     int ret = mupdfPINVOKE.ll_fz_search_chapter_page_number(fz_document.getCPtr(doc), chapter, page, needle, SWIGTYPE_p_int.getCPtr(hit_mark), fz_quad.getCPtr(hit_bbox), hit_max);
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
@@ -127671,6 +127937,12 @@ public class mupdf {
 
   public static fz_search_result ll_fz_search_forwards(SWIGTYPE_p_fz_search search) {
     fz_search_result ret = new fz_search_result(mupdfPINVOKE.ll_fz_search_forwards(SWIGTYPE_p_fz_search.getCPtr(search)), true);
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static fz_search_result ll_fz_search_forwards_with_cookie(SWIGTYPE_p_fz_search search, fz_cookie cookie) {
+    fz_search_result ret = new fz_search_result(mupdfPINVOKE.ll_fz_search_forwards_with_cookie(SWIGTYPE_p_fz_search.getCPtr(search), fz_cookie.getCPtr(cookie)), true);
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -127713,6 +127985,12 @@ public class mupdf {
 
   public static int ll_fz_search_stext_page_cb(fz_stext_page text, string needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad__int cb, SWIGTYPE_p_void opaque) {
     int ret = mupdfPINVOKE.ll_fz_search_stext_page_cb(fz_stext_page.getCPtr(text), needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad__int.getCPtr(cb), SWIGTYPE_p_void.getCPtr(opaque));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static int ll_fz_search_stext_page_with_cookie(fz_stext_page page, string needle, SWIGTYPE_p_int hit_mark, fz_quad quads, int max_quads, fz_cookie cookie) {
+    int ret = mupdfPINVOKE.ll_fz_search_stext_page_with_cookie(fz_stext_page.getCPtr(page), needle, SWIGTYPE_p_int.getCPtr(hit_mark), fz_quad.getCPtr(quads), max_quads, fz_cookie.getCPtr(cookie));
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -137959,6 +138237,18 @@ public class mupdf {
     return ret;
   }
 
+  public static int fz_match_stext_page_cb_with_cookie(FzStextPage page, string needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad_int_int__int cb, SWIGTYPE_p_void opaque, fz_search_options options, FzCookie cookie) {
+    int ret = mupdfPINVOKE.fz_match_stext_page_cb_with_cookie(FzStextPage.getCPtr(page), needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad_int_int__int.getCPtr(cb), SWIGTYPE_p_void.getCPtr(opaque), (int)options, FzCookie.getCPtr(cookie));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static int fz_match_stext_page_with_cookie(FzStextPage page, string needle, SWIGTYPE_p_int hit_mark, FzQuad hit_bbox, int hit_max, fz_search_options options, FzCookie cookie) {
+    int ret = mupdfPINVOKE.fz_match_stext_page_with_cookie(FzStextPage.getCPtr(page), needle, SWIGTYPE_p_int.getCPtr(hit_mark), FzQuad.getCPtr(hit_bbox), hit_max, (int)options, FzCookie.getCPtr(cookie));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
   public static float fz_matrix_expansion(FzMatrix m) {
     float ret = mupdfPINVOKE.fz_matrix_expansion(FzMatrix.getCPtr(m));
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
@@ -138629,6 +138919,12 @@ public class mupdf {
 
   public static FzImage fz_new_jpx_image_from_buffer(FzBuffer buffer, FzColorspace cs) {
     FzImage ret = new FzImage(mupdfPINVOKE.fz_new_jpx_image_from_buffer(FzBuffer.getCPtr(buffer), FzColorspace.getCPtr(cs)), true);
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static FzColorspace fz_new_lab_colorspace(SWIGTYPE_p_float range, SWIGTYPE_p_float whitepoint, SWIGTYPE_p_float blackpoint) {
+    FzColorspace ret = new FzColorspace(mupdfPINVOKE.fz_new_lab_colorspace(SWIGTYPE_p_float.getCPtr(range), SWIGTYPE_p_float.getCPtr(whitepoint), SWIGTYPE_p_float.getCPtr(blackpoint)), true);
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -140508,6 +140804,12 @@ public class mupdf {
 
   public static int fz_search_stext_page_cb(FzStextPage text, string needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad__int cb, SWIGTYPE_p_void opaque) {
     int ret = mupdfPINVOKE.fz_search_stext_page_cb(FzStextPage.getCPtr(text), needle, SWIGTYPE_p_f_p_fz_context_p_void_int_p_fz_quad__int.getCPtr(cb), SWIGTYPE_p_void.getCPtr(opaque));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static int fz_search_stext_page_with_cookie(FzStextPage page, string needle, SWIGTYPE_p_int hit_mark, FzQuad quads, int max_quads, FzCookie cookie) {
+    int ret = mupdfPINVOKE.fz_search_stext_page_with_cookie(FzStextPage.getCPtr(page), needle, SWIGTYPE_p_int.getCPtr(hit_mark), FzQuad.getCPtr(quads), max_quads, FzCookie.getCPtr(cookie));
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -147128,6 +147430,12 @@ public class mupdf {
     return ret;
   }
 
+  public static int ll_fz_match_stext_page_with_cookie_outparams_fn(fz_stext_page page, string needle, fz_quad hit_bbox, int hit_max, fz_search_options options, fz_cookie cookie, ll_fz_match_stext_page_with_cookie_outparams outparams) {
+    int ret = mupdfPINVOKE.ll_fz_match_stext_page_with_cookie_outparams_fn(fz_stext_page.getCPtr(page), needle, fz_quad.getCPtr(hit_bbox), hit_max, (int)options, fz_cookie.getCPtr(cookie), ll_fz_match_stext_page_with_cookie_outparams.getCPtr(outparams));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
   public static SWIGTYPE_p_unsigned_char ll_fz_new_brotli_data_outparams_fn(SWIGTYPE_p_unsigned_char source, uint source_length, fz_brotli_level level, ll_fz_new_brotli_data_outparams outparams) {
     global::System.IntPtr cPtr = mupdfPINVOKE.ll_fz_new_brotli_data_outparams_fn(SWIGTYPE_p_unsigned_char.getCPtr(source), source_length, (int)level, ll_fz_new_brotli_data_outparams.getCPtr(outparams));
     SWIGTYPE_p_unsigned_char ret = (cPtr == global::System.IntPtr.Zero) ? null : new SWIGTYPE_p_unsigned_char(cPtr, false);
@@ -147289,6 +147597,12 @@ public class mupdf {
 
   public static int ll_fz_search_stext_page_outparams_fn(fz_stext_page text, string needle, fz_quad hit_bbox, int hit_max, ll_fz_search_stext_page_outparams outparams) {
     int ret = mupdfPINVOKE.ll_fz_search_stext_page_outparams_fn(fz_stext_page.getCPtr(text), needle, fz_quad.getCPtr(hit_bbox), hit_max, ll_fz_search_stext_page_outparams.getCPtr(outparams));
+    if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
+    return ret;
+  }
+
+  public static int ll_fz_search_stext_page_with_cookie_outparams_fn(fz_stext_page page, string needle, fz_quad quads, int max_quads, fz_cookie cookie, ll_fz_search_stext_page_with_cookie_outparams outparams) {
+    int ret = mupdfPINVOKE.ll_fz_search_stext_page_with_cookie_outparams_fn(fz_stext_page.getCPtr(page), needle, fz_quad.getCPtr(quads), max_quads, fz_cookie.getCPtr(cookie), ll_fz_search_stext_page_with_cookie_outparams.getCPtr(outparams));
     if (mupdfPINVOKE.SWIGPendingException.Pending) throw mupdfPINVOKE.SWIGPendingException.Retrieve();
     return ret;
   }
@@ -147769,9 +148083,6 @@ public class mupdf {
   public static readonly int FZ_BLEND_SATURATION = mupdfPINVOKE.FZ_BLEND_SATURATION_get();
   public static readonly int FZ_BLEND_COLOR = mupdfPINVOKE.FZ_BLEND_COLOR_get();
   public static readonly int FZ_BLEND_LUMINOSITY = mupdfPINVOKE.FZ_BLEND_LUMINOSITY_get();
-  public static readonly int FZ_BLEND_MODEMASK = mupdfPINVOKE.FZ_BLEND_MODEMASK_get();
-  public static readonly int FZ_BLEND_ISOLATED = mupdfPINVOKE.FZ_BLEND_ISOLATED_get();
-  public static readonly int FZ_BLEND_KNOCKOUT = mupdfPINVOKE.FZ_BLEND_KNOCKOUT_get();
 
   public static readonly int FZ_FUNCTION_MAX_N = mupdfPINVOKE.FZ_FUNCTION_MAX_N_get();
   public static readonly int FZ_FUNCTION_MAX_M = mupdfPINVOKE.FZ_FUNCTION_MAX_M_get();
@@ -155727,6 +156038,11 @@ Omitting C# out-param wrapper for fz_match_stext_page() because has pointer-to-c
 
 
 /*
+Omitting C# out-param wrapper for fz_match_stext_page_with_cookie() because has pointer-to-const arg.
+*/
+
+
+/*
 Omitting C# out-param wrapper for fz_new_brotli_data() because Cannot generate C# out-param wrapper for fz_new_brotli_data because it returns unsigned char*.
 */
 
@@ -155897,6 +156213,11 @@ Omitting C# out-param wrapper for fz_search_page_number() because has pointer-to
 
 /*
 Omitting C# out-param wrapper for fz_search_stext_page() because has pointer-to-const arg.
+*/
+
+
+/*
+Omitting C# out-param wrapper for fz_search_stext_page_with_cookie() because has pointer-to-const arg.
 */
 
 

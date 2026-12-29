@@ -1,12 +1,12 @@
 {
   "runtimes": {
-    "win-x86": { "MuPDF.NativeAssets.Windows.x86": "1.28.6" },
-    "win-x64": { "MuPDF.NativeAssets.Windows.x64": "1.28.6" },
-    "win-arm64": { "MuPDF.NativeAssets.Windows.arm64": "1.28.6" },
-    "linux-x64": { "MuPDF.NativeAssets.Linux.x64": "1.28.6" },
-    "linux-arm": { "MuPDF.NativeAssets.Linux.arm": "1.28.6" },
-    "linux-arm64": { "MuPDF.NativeAssets.Linux.arm64": "1.28.6" },
-    "osx-x64": { "MuPDF.NativeAssets.macOS.x64": "1.28.6" },
-    "osx-arm64": { "MuPDF.NativeAssets.macOS.arm64": "1.28.6" }
+    "win-x86": { "MuPDF.NativeAssets.Windows.x86": "1.28.7" },
+    "win-x64": { "MuPDF.NativeAssets.Windows.x64": "1.28.7" },
+    "win-arm64": { "MuPDF.NativeAssets.Windows.arm64": "1.28.7" },
+    "linux-x64": { "MuPDF.NativeAssets.Linux.x64": "1.28.7" },
+    "linux-arm": { "MuPDF.NativeAssets.Linux.arm": "1.28.7" },
+    "linux-arm64": { "MuPDF.NativeAssets.Linux.arm64": "1.28.7" },
+    "osx-x64": { "MuPDF.NativeAssets.macOS.x64": "1.28.7" },
+    "osx-arm64": { "MuPDF.NativeAssets.macOS.arm64": "1.28.7" }
   }
 }

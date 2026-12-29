@@ -41,9 +41,10 @@ There is a parent-child relationship between an annotation and its page. If the 
 :meth:`Annot.SetRotation`          Change rotation
 :meth:`Annot.UpdateFile`           Update attached file content
 :meth:`Annot.Update`               Apply accumulated annot changes
-:attr:`Annot.ApnBbox`              Annotation appearance bbox
+:attr:`Annot.ApnBBox`              Annotation appearance bbox
 :attr:`Annot.ApnMatrix`            Annotation appearance matrix
 :attr:`Annot.BlendMode`            Annotation BlendMode
+:attr:`Annot.Bounds`               Visual bounding box of the annotation
 :attr:`Annot.Border`               Border details
 :attr:`Annot.Colors`               Border / background and fill colors
 :attr:`Annot.FileInfo`             Get attached file information
@@ -58,8 +59,9 @@ There is a parent-child relationship between an annotation and its page. If the 
 :attr:`Annot.Parent`               Page object of the annotation
 :attr:`Annot.PopupRect`            Rectangle of the annotation's Popup
 :attr:`Annot.PopupXref`            The PDF :data:`xref` number of the annotation's Popup
-:attr:`Annot.Rect`                 Rectangle containing the annotation
+:attr:`Annot.Rect`                 Annotation ``/Rect`` (matches :meth:`SetRect`)
 :attr:`Annot.RectDelta`            Annotation delta values to rectangle
+:attr:`Annot.RectFallback`         Fall back to :attr:`Bounds` when ``/Rect`` is missing
 :attr:`Annot.Rotation`             Annotation rotation
 :attr:`Annot.Type`                 Type of the annotation
 :attr:`Annot.Vertices`             Point coordinates of Polygons, PolyLines, etc
@@ -73,6 +75,8 @@ There is a parent-child relationship between an annotation and its page. If the 
    .. method:: CleanContents(int sanitize: 1)
 
       Clean the :data:`contents` streams associated with the annotation. This is the same type of action which :meth:`Page.CleanContents` performs -- just restricted to this annotation.
+
+      Example: :ref:`Appearance stream, then CleanContents <read-appearance-bbox-matrix-then-clean-the-appearance-stream>`.
 
    .. index::
       pair: matrix; Annot.GetPixmap
@@ -96,11 +100,12 @@ There is a parent-child relationship between an annotation and its page. If the 
       :rtype: :ref:`Pixmap`
 
       .. note::
-         
+
          * If the annotation has just been created or modified, you should :meth:`Document.ReloadPage` the page first via `page = doc.ReloadPage(page)`.
 
          * The pixmap will have *"premultiplied"* pixels if `alpha=1`. To learn about some background, e.g. look for "Premultiplied alpha" `here <https://en.wikipedia.org/wiki/Glossary_of_computer_graphics#P>`_.
 
+      Example: :ref:`Read FreeText, and render one annotation as an image <extract-freetext-and-render-one-annotation-to-a-pixmap>`.
 
    .. method:: SetInfo(AnnotInfo info: null, string content: null, string title: null, string creationDate: null, string modDate: null, string subject: null)
 
@@ -112,6 +117,8 @@ There is a parent-child relationship between an annotation and its page. If the 
       :arg string creationDate: date of annot creation. If given, should be in PDF datetime format.
       :arg string modDate: date of last modification. If given, should be in PDF datetime format.
       :arg string subject: see description in :attr:`Info`.
+
+      Example: :doc:`Read type, Rect, Bounds; walk the list </examples/inspectannot/index>`, :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
 
    .. method:: SetLineEnds(PdfLineEnding start, PdfLineEnding end)
 
@@ -125,6 +132,8 @@ There is a parent-child relationship between an annotation and its page. If the 
       :arg start: The symbol number for the first point.
       :arg end: The symbol number for the last point.
 
+      Example: :ref:`Arrows on a line <set-line-end-symbols-on-a-line-annotation>`.
+
    .. method:: SetOC(int oc: 0)
 
       Set the annotation's visibility using PDF optional content mechanisms. This visibility is controlled by the user interface of supporting PDF viewers. It is independent from other attributes like :attr:`Annot.Flags`.
@@ -133,12 +142,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       .. note:: This does **not require executing** :meth:`Annot.Update` to take effect.
 
+      Example: :ref:`Optional content (hide in a viewer) <attach-an-optional-content-group-so-a-viewer-can-hide-the-annotation>`.
+
    .. method:: GetOC()
 
       Return the :data:`xref` of an optional content object, or zero if there is none.
 
       :returns: zero or the xref of an OCG (or OCMD).
 
+      Example: :ref:`Optional content (hide in a viewer) <attach-an-optional-content-group-so-a-viewer-can-hide-the-annotation>`.
 
    .. method:: SetIrtXRef(int xref)
 
@@ -148,6 +160,7 @@ There is a parent-child relationship between an annotation and its page. If the 
 
          .. note:: Must refer to an existing annotation on this page. Setting this property requires no subsequent `Update()`.
 
+      Example: :ref:`Reply to a note, then delete the replies <mark-a-note-as-in-response-to-another-then-delete-replies>`.
 
    .. method:: SetOpen(int isOpen)
 
@@ -155,6 +168,7 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :arg int isOpen: the desired open state (1 = `true`, 0 = `false`)`.`
 
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
 
    .. method:: SetPopup(Rect rect)
 
@@ -162,7 +176,7 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :arg rect: the desired rectangle.
 
-
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
 
    .. method:: SetOpacity(float opacity)
 
@@ -174,6 +188,8 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       .. image:: ../images/img-opacity.*
 
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
+
    .. attribute:: BlendMode
 
       The annotation's blend mode. See :ref:`AdobeManual`, page 324 for explanations.
@@ -181,6 +197,7 @@ There is a parent-child relationship between an annotation and its page. If the 
       :rtype: string
       :returns: the blend mode or `""`.
 
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
 
    .. method:: SetBlendMode(string blendMode)
 
@@ -188,6 +205,7 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :arg string blendmode: set the blend mode. Use :meth:`Annot.Update` to reflect this in the visual appearance. For predefined values see :ref:`BlendModes`. Use :data:`PDF_BM_Normal` to **remove** a blend mode.
 
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
 
    .. method:: SetName(string name)
 
@@ -197,6 +215,8 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       .. caution:: If you set the name of a 'Stamp' annotation, then this will **not change** the rectangle, nor will the text be layouted in any way. If you choose a standard text from :ref:`StampIcons` (the **exact** name piece after `"STAMP_"`), you should receive the original layout. An **arbitrary text** will not be changed to upper case, but be written in font "Times-Bold" as is, horizontally centered in **one line** and be shortened to fit. To get your text fully displayed, its length using :data:`fontSize` 20 must not exceed 190 points. So please make sure that the following inequality is true: :meth:`Utils.GetTextLength` with ``fontName: "tibo"`` and ``fontSize: 20`` must be ``<= 190``.
 
+      Example: :ref:`Polygon vertices and a name <set-polygon-vertices-and-read-them-back>`.
+
    .. method:: SetRect(Rect rect)
 
       Change the rectangle of an annotation. The annotation can be moved around and both sides of the rectangle can be independently scaled. However, the annotation appearance will never get rotated, flipped or sheared. This method only affects certain annotation types [#f2]_ and will lead to a  console message in other cases. No exception will be raised, but `false` will be returned.
@@ -205,6 +225,9 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       .. note:: You **need not** invoke :meth:`Annot.Update` for activation of the effect.
 
+         :attr:`Annot.Rect` reads the ``/Rect`` written here (``pdf_annot_rect``). The visual box is :attr:`Annot.Bounds` (``pdf_bound_annot``).
+
+      Example: :ref:`Move a stamp and rotate it <move-an-annotation-with-setrect-and-rotate-it>`.
 
    .. method:: SetRotation(int rotate: 0)
 
@@ -217,11 +240,11 @@ There is a parent-child relationship between an annotation and its page. If the 
         * For PDF_ANNOT_FREE_TEXT, only one of the values 0, 90, 180 and 270 is possible and will **rotate the text** inside the current rectangle (which remains unchanged). Other values are silently ignored and replaced by 0.
         * Otherwise, only the :ref:`AnnotationTypes` 'Square', 'Circle', 'Caret', 'Text', 'FileAttachment', 'Ink', 'Line', 'Polyline', 'Polygon', and 'Stamp' can be rotated. For all others the method is a no-op.
 
+      Example: :ref:`Move a stamp and rotate it <move-an-annotation-with-setrect-and-rotate-it>`.
 
    .. method:: SetBorder(Border border: null, float width: -1, string style: null, int[] dashes: null, int clouds: -1)
 
       PDF only: Change border width, dashing, style and cloud effect. See the :attr:`Annot.Border` attribute for more details.
-
 
       :arg Dictionary border: a dictionary as returned by the :attr:`Border` property, with keys `"width"` (`float`), `"style"` (`string`),  `"dashes"` (`int[]`) and `clouds` (`int`). Omitted keys will leave the resp. property unchanged. Set the border argument to `null` (the default) to use the other arguments.
 
@@ -230,11 +253,15 @@ There is a parent-child relationship between an annotation and its page. If the 
       :arg int[] dashes: All items of the sequence must be integers, otherwise the parameter is ignored. To remove dashing use: `dashes=[]`. If dashes is a non-empty sequence, "style" will automatically be set to "D" (dashed). 
       :arg int clouds: A value >= 0 will change this property. Use `clouds=0` to remove the cloudy appearance completely. Only annotation types 'Square', 'Circle', and 'Polygon' are supported with this property.
 
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
+
    .. method:: SetFlags(int flags)
 
       Changes the annotation flags. Use the `|` operator to combine several.
 
       :arg int flags: an integer specifying the required flags.
+
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
 
    .. method:: SetColors(Color colors: null, float[] stroke: null, float[] fill: null)
 
@@ -244,11 +271,13 @@ There is a parent-child relationship between an annotation and its page. If the 
       :arg float[] stroke: see above.
       :arg float[] fill: see above.
 
+      Example: :doc:`Read type, Rect, Bounds; walk the list </examples/inspectannot/index>`, :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
 
    .. method:: DeleteResponses()
 
       Delete annotations referring to this one. This includes any 'Popup' annotations and all annotations responding to it.
 
+      Example: :ref:`Reply to a note, then delete the replies <mark-a-note-as-in-response-to-another-then-delete-replies>`.
 
    .. index::
       pair: blendMode; Annot.Update
@@ -291,12 +320,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       .. note:: Using this method inside a :meth:`Page.Annots` loop is **not recommended!** This is because most annotation updates require the owning page to be reloaded -- which cannot be done inside this loop. Please use the example coding pattern given in the documentation of this generator.
 
+      Example: :doc:`Read type, Rect, Bounds; walk the list </examples/inspectannot/index>`, :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
 
    .. method:: GetText()
 
       Extract the annotation's text.
 
       :rtype: string
+
+      Example: :ref:`Read FreeText, and render one annotation as an image <extract-freetext-and-render-one-annotation-to-a-pixmap>`.
 
    .. method:: GetTextbox(Rect rect, int flags: 0)
 
@@ -307,6 +339,8 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: string
 
+      Example: :ref:`Read FreeText, and render one annotation as an image <extract-freetext-and-render-one-annotation-to-a-pixmap>`.
+
    .. method:: GetTextPage(int flags: 0, IRect clip: null)
 
       Make a :ref:`TextPage` from the annotation appearance.
@@ -316,11 +350,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: :ref:`TextPage`
 
-   .. attribute:: ApnBbox
+      Example: :ref:`Read FreeText, and render one annotation as an image <extract-freetext-and-render-one-annotation-to-a-pixmap>`.
+
+   .. attribute:: ApnBBox
 
       Annotation appearance bbox, or an infinite rectangle if there is no appearance stream.
 
       :type: :ref:`Rect`
+
+      Example: :ref:`Appearance stream, then CleanContents <read-appearance-bbox-matrix-then-clean-the-appearance-stream>`.
 
    .. attribute:: ApnMatrix
 
@@ -328,12 +366,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :type: :ref:`Matrix`
 
+      Example: :ref:`Appearance stream, then CleanContents <read-appearance-bbox-matrix-then-clean-the-appearance-stream>`.
+
    .. method:: SetApnBBox(Rect bbox)
-   .. method:: SetApnBbox(Rect bbox)
 
       Set the annotation appearance bbox.
 
       :arg Rect bbox: the new appearance rectangle.
+
+      Example: :ref:`Appearance stream, then CleanContents <read-appearance-bbox-matrix-then-clean-the-appearance-stream>`.
 
    .. method:: SetApnMatrix(Matrix matrix)
 
@@ -341,20 +382,27 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :arg Matrix matrix: the new appearance matrix.
 
+      Example: :ref:`Appearance stream, then CleanContents <read-appearance-bbox-matrix-then-clean-the-appearance-stream>`.
 
    .. attribute:: FileInfo
 
       Basic information of the annot's attached file.
 
       :rtype: FileInfo
+
       :returns: a structure with keys `FileName`, `Desc` (description), `Size` (uncompressed file size), `Length` (compressed length) for FileAttachment annot types, else `null`.
+
+      Example: :doc:`Attach a file as a page annotation </examples/attachfile/index>`, :ref:`File attachment <read-and-update-a-file-attachment-annotation>`.
 
    .. method:: GetFile()
 
       Returns attached file content.
 
       :rtype: byte[]
+
       :returns: the content of the attached file.
+
+      Example: :doc:`Attach a file as a page annotation </examples/attachfile/index>`, :ref:`File attachment <read-and-update-a-file-attachment-annotation>`.
 
    .. index::
       pair: buffer; Annot.UpdateFile
@@ -371,9 +419,11 @@ There is a parent-child relationship between an annotation and its page. If the 
       :arg string uFilename: new unicode filename to associate with the file.
       :arg string desc: new description of the file content.
 
+      Example: :doc:`Attach a file as a page annotation </examples/attachfile/index>`, :ref:`File attachment <read-and-update-a-file-attachment-annotation>`.
+
    .. method:: GetSound()
 
-      Return the embedded sound of an audio annotation.
+      Return the embedded sound of an audio annotation. Needs a Sound annotation; :doc:`Read type, Rect, Bounds; walk the list </examples/inspectannot/index>` does not include one.
 
       :rtype: Sound
       :returns: the sound audio file and accompanying properties. These are the possible dictionary keys, of which only "rate" and "stream" are always present.
@@ -389,18 +439,21 @@ There is a parent-child relationship between an annotation and its page. If the 
         Stream      (byte[], requ.) the sound file content
         =========== =======================================================
 
-
    .. attribute:: Opacity
 
       The annotation's opacity. If set, it is a value in range `[0, 1]`. The PDF default is 1. However, in an effort to tell the difference, we return `-1.0` if not set.
 
       :rtype: float
 
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
+
    .. attribute:: Parent
 
       The owning page object of the annotation.
 
       :rtype: :ref:`Page`
+
+      Example: :ref:`What type it is, and Rect versus Bounds <read-annotation-type-rect-and-visual-bounds>`.
 
    .. attribute:: Rotation
 
@@ -409,11 +462,33 @@ There is a parent-child relationship between an annotation and its page. If the 
       :rtype: int
       :returns: a value [-1, 359]. If rotation is not at all, -1 is returned (and implies a rotation angle of 0). Other possible values are normalized to some value value 0 <= angle < 360.
 
+      Example: :ref:`Move a stamp and rotate it <move-an-annotation-with-setrect-and-rotate-it>`.
+
    .. attribute:: Rect
 
-      The rectangle containing the annotation.
+      The annotation ``/Rect`` in page coordinates. Consistent with :meth:`SetRect` (``pdf_annot_rect``). The visual box is :attr:`Bounds`.
+
+      Types such as StrikeOut are defined by quads and may have no ``/Rect``. When :attr:`RectFallback` is `true` (the default), those cases return :attr:`Bounds`. Removing page rotation uses :attr:`Bounds` so appearance stays correct.
 
       :rtype: :ref:`Rect`
+
+      Example: :ref:`What type it is, and Rect versus Bounds <read-annotation-type-rect-and-visual-bounds>`, :ref:`Strike-through: Rect falls back to Bounds <strikeout-has-no-rect-rect-falls-back-to-bounds>`.
+
+   .. attribute:: Bounds
+
+      The annotation's visual bounding box in page coordinates (``pdf_bound_annot``). Use this when you need the drawn area rather than the ``/Rect`` written by :meth:`SetRect`.
+
+      :rtype: :ref:`Rect`
+
+      Example: :ref:`What type it is, and Rect versus Bounds <read-annotation-type-rect-and-visual-bounds>`, :ref:`Strike-through: Rect falls back to Bounds <strikeout-has-no-rect-rect-falls-back-to-bounds>`.
+
+   .. attribute:: RectFallback
+
+      Static flag. When `true` (the default), :attr:`Rect` returns :attr:`Bounds` if the annotation has no ``/Rect``. Set to `false` to raise instead.
+
+      :rtype: bool
+
+      Example: :ref:`Strike-through: Rect falls back to Bounds <strikeout-has-no-rect-rect-falls-back-to-bounds>`.
 
    .. attribute:: Next
 
@@ -421,11 +496,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: :ref:`Annot`
 
+      Example: :ref:`Walk every annotation on the page <walk-annotations-with-firstannot-and-next>`.
+
    .. attribute:: Type
 
       A number and one or two strings describing the annotation type, like `[2, 'FreeText', 'FreeTextCallout']`. The second string entry is optional and may be empty. See the appendix :ref:`AnnotationTypes` for a list of possible values and their meanings.
 
       :rtype: Tuple(PdfAnnotType, string, string)
+
+      Example: :ref:`What type it is, and Rect versus Bounds <read-annotation-type-rect-and-visual-bounds>`.
 
    .. attribute:: Info
 
@@ -447,17 +526,23 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: :ref:`AnnotInfo`
 
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
+
    .. attribute:: Flags
 
       An integer whose bit positions contain flags for how the annotation should be presented.
 
       :rtype: int
 
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
+
    .. attribute:: LineEnds
 
       A pair of integers specifying start and end symbol of annotations types 'FreeText', 'Line', 'PolyLine', and 'Polygon'. `null` if not applicable. For possible values and descriptions in this list, see the :ref:`AdobeManual`, table 1.76 on page 400.
 
       :rtype: Tuple(PdfLineEnding, PdfLineEnding)
+
+      Example: :ref:`Arrows on a line <set-line-end-symbols-on-a-line-annotation>`.
 
    .. attribute:: Vertices
 
@@ -471,6 +556,7 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: Dynamic
 
+      Example: :ref:`Polygon vertices and a name <set-polygon-vertices-and-read-them-back>`.
 
    .. attribute:: Colors
 
@@ -478,11 +564,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: float[]
 
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
+
    .. attribute:: Xref
 
       The PDF :data:`xref`.
 
       :rtype: int
+
+      Example: :ref:`What type it is, and Rect versus Bounds <read-annotation-type-rect-and-visual-bounds>`.
 
    .. attribute:: IrtXref
 
@@ -490,11 +580,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: int
 
+      Example: :ref:`Reply to a note, then delete the replies <mark-a-note-as-in-response-to-another-then-delete-replies>`.
+
    .. attribute:: PopupXref
 
       The PDF :data:`xref` of the associated Popup annotation. Zero if non-existent.
 
       :rtype: int
+
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
 
    .. attribute:: HasPopup
 
@@ -502,11 +596,15 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: bool
 
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
+
    .. attribute:: IsOpen
 
       Whether the annotation's Popup is open -- **or** the annotation itself ('Text' annotations only).
 
       :rtype: bool
+
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
 
    .. attribute:: PopupRect
 
@@ -514,9 +612,13 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: :ref:`Rect`
 
+      Example: :ref:`Print flag, open the note, add a Popup <set-print-flag-open-the-sticky-note-and-attach-a-popup>`.
+
    .. attribute:: RectDelta
 
       A tuple of four floats representing the `/RD` entry of the annotation. The four numbers describe the numerical differences (left, top, -right, -bottom) between two rectangles: the :attr:`Rect` of the annotation and a rectangle contained within that rectangle. If the entry is missing, this property is `(0, 0, 0, 0)`. If the annotation border is a normal, straight line, these numbers are typically border width divided by 2. If the annotation has a "cloudy" border, you will see the breadth of the cloud semi-circles here. In general, the numbers need not be identical. To compute the inner rectangle do `a.rect + a.rect_delta`.
+
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
 
    .. attribute:: Border
 
@@ -532,7 +634,7 @@ There is a parent-child relationship between an annotation and its page. If the 
 
       :rtype: Border
 
-
+      Example: :ref:`Colors, a dashed border, and transparency <set-stroke-fill-colors-a-dashed-border-and-opacity>`.
 .. _mupdficons:
 
 Annotation Icons in MuPDF

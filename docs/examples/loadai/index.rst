@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-41-LoadAi
-==============================
+==========================================
+Index PDFs then Ask, Search, and Summarize
+==========================================
 
 Index PDFs with :meth:`Utils.LoadAiAsync`, then Ask, Summarize, Search, Add, and Remove on :class:`AiDocumentCollection`.
 
@@ -10,7 +10,7 @@ GitHub: `41-LoadAi <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/m
 
 ``pier-orders.pdf`` (500×280 standing orders) and ``pier-schedule.pdf`` (500×260 berth table) are two North Pier notices. ``MuPDF4LLM.SetLayout(false)`` selects the classic extract path (no layout worker). ``CreateDevelopmentAiOptions`` uses hash embeddings and an in-memory index. ``ExampleRagChatClient`` is a local ``IChatClient`` so this sample needs no API keys. Swap that client for OpenAI, Azure, or Ollama — the MuPDF.NET extract/RAG API stays the same. ``LoadAiAsync`` returns an ``AiDocumentCollection``. The listing is UTF-8 without a BOM.
 
-To **split a PDF into layout chunks** without embed/ask, see :doc:`35-ToChunks </examples/chunks/index>`. For **one LlamaIndex document per page**, see :doc:`38-LlamaMarkdownReader </examples/llamareader/index>`. To **convert a PDF to Markdown**, see :doc:`32-ToMarkdown </examples/markdown/index>`.
+To **split a PDF into layout chunks** without embed/ask, see :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`. For **one LlamaIndex document per page**, see :doc:`Load LlamaIndex documents (one per page) </examples/llamareader/index>`. To **convert a PDF to Markdown**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`.
 
 .. code-block:: cs
 
@@ -22,6 +22,8 @@ To **split a PDF into layout chunks** without embed/ask, see :doc:`35-ToChunks <
 
 API: :meth:`MuPDF4LLM.SetLayout` (also :meth:`Utils.SetLayout`), :meth:`Utils.CreateDevelopmentAiOptions`, :meth:`Utils.LoadAiAsync`, :class:`AiDocumentCollection`.
 
+
+.. _ask-summarize-and-search:
 
 Ask, Summarize, and Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -95,9 +97,20 @@ API: :meth:`AiDocumentCollection.AskAsync`, :meth:`AiDocumentCollection.Summariz
 
 Listing written to ``load-ai.txt``:
 
+.. raw:: html
+
+   <details class="example-result">
+   <summary>Show result</summary>
+
 .. literalinclude:: load-ai.txt
    :language: text
 
+.. raw:: html
+
+   </details>
+
+
+.. _adddocumentsasync-index-another-pdf:
 
 AddDocumentsAsync — index another PDF
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -127,6 +140,8 @@ Result:
    :language: text
 
 
+.. _removedocumentasync-drop-one-source:
+
 RemoveDocumentAsync — drop one source
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -154,6 +169,8 @@ Result:
 .. literalinclude:: remove.txt
    :language: text
 
+
+.. _filter-ask-search-summarize-by-source:
 
 Filter Ask / Search / Summarize by source
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

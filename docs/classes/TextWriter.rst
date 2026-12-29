@@ -61,7 +61,6 @@ Using this object entails three steps:
       :arg float opacity: sets the transparency for the text to store here. Values outside the interval `[0, 1)` will be ignored. A value of e.g. 0.5 means 50% transparency.
       :arg float[] color: the color of the text. All colors are specified as floats *0 <= color <= 1*. A single float represents some gray level, an array of float implies the colorspace via its length.
 
-
    .. method:: Append(Point pos, string text, Font font: null, int fontSize: 11, string language: null, bool right2left: false, int smallCaps: 0)
 
       Add some new text in horizontal writing.
@@ -90,11 +89,9 @@ Using this object entails three steps:
 
       .. image:: ../images/img-smallcaps.png
 
-
-
-
       :returns: :attr:`TextWriter.TextRect` and :attr:`TextWriter.LastPoint`. Raises an exception for an unsupported font -- checked via :attr:`Font.IsWritable`.
 
+      Example: :doc:`Write text onto a page </examples/textwriter/index>`.
 
    .. method:: Appendv(Point pos, string text, Font font: null, float fontSize: 11, string language: null, int smallCaps: 0)
 
@@ -130,6 +127,7 @@ Using this object entails three steps:
       :rtype: list of Tuple(string, float)
       :returns: List of lines that did not fit in the rectangle. Each item is a tuple `(text, length)` containing a string and its length (on the page).
 
+      Example: :doc:`Write text onto a page </examples/textwriter/index>`.
    .. note:: Use these methods as often as is required -- there is no technical limit (except memory constraints of your system). You can also mix :meth:`Append` and text boxes and have multiple of both. Text positioning is exclusively controlled by the insertion point. Therefore there is no need to adhere to any order. Raise an exception for an unsupported font -- checked via :attr:`Font.IsWritable`.
 
    .. method:: WriteText(Page page, float[] color: null, float opacity: -1, int overlay: 1, Morph morph: null, Matrix matrix: null, int renderMode: 0, int oc: 0, Point morphFix: null, Matrix morphMat: null)
@@ -149,6 +147,7 @@ Using this object entails three steps:
 
          .. image:: ../images/img-rendermode.*
 
+      Example: :doc:`Write text onto a page </examples/textwriter/index>`.
 
    .. attribute:: TextRect
 
@@ -156,11 +155,15 @@ Using this object entails three steps:
 
       :rtype: :ref:`Rect`
 
+      Example: :doc:`Write text onto a page </examples/textwriter/index>`.
+
    .. attribute:: LastPoint
 
       The "cursor position" -- a :ref:`Point` -- after the last written character (its bottom-right).
 
       :rtype: :ref:`Point`
+
+      Example: :doc:`Write text onto a page </examples/textwriter/index>`.
 
    .. attribute:: Opacity
 
@@ -179,8 +182,6 @@ Using this object entails three steps:
       The page rectangle for which this TextWriter was created. Must not be modified.
 
       :rtype: :ref:`Rect`
-
-
 .. note:: To see some demo scripts dealing with TextWriter, have a look at `this <https://github.com/ArtifexSoftware/MuPDF.NET/tree/main/Examples/Textwriter>`_ repository.
 
   1. Opacity and color apply to **all the text** in this object.

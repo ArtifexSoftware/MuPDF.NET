@@ -35,7 +35,7 @@ Using DocumentWriter_ also for other document types might happen in the future.
       This class can also be used as a context manager.
 
       :arg path: the output file. This may be a string file name.
-      
+
       :arg string options: specify saving options for the output PDF. Typical are "compress" or "clean". More possible values may be taken from help output of the `mutool convert` CLI utility.
 
    .. method:: BeginPage(Rect mediabox)
@@ -51,7 +51,6 @@ Using DocumentWriter_ also for other document types might happen in the future.
    .. method:: Close()
 
       Close the output file. This method is required for writing any pending data.
-
    For usage examples consult the section of :ref:`Story`.
 
 .. include:: ../footer.rst

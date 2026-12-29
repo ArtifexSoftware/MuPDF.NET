@@ -1,16 +1,16 @@
 .. include:: ../../header.rst
 
-==============================
-05-ToMarkdown
-==============================
+====================================
+Convert an HWPX document to Markdown
+====================================
 
 Unlock Office, then run ``Document.ToMarkdown`` on an HWPX path.
 
 GitHub: `05-ToMarkdown <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/main/MuPDF.NET.Office/05-ToMarkdown>`_ in `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_.
 
-``pier-notice.hwpx`` is the same one-page Hancom HWPX berth notice as :doc:`02-OpenHwpxDocx </examples/office/openhwpx>`. Call :meth:`MuPDFOffice.Unlock` first so the Office document handler is registered. Empty / unset ``MUPDF_OFFICE_KEY`` is restricted mode (first 3 pages). The sample never prints the key. ``fontPathAuto`` is ``true``. ``MuPDF4LLM.SetLayout`` is ``false`` (classic extract, no layout worker). ``useOcr`` is ``false`` because this document is already text. This is :meth:`Document.ToMarkdown` after Unlock, not :meth:`MuPDFOffice.ToMarkdown`. The ``.md`` file is UTF-8 without a BOM.
+``pier-notice.hwpx`` is the same one-page Hancom HWPX berth notice as :doc:`Open DOCX and HWPX </examples/office/openhwpx>`. Call :meth:`MuPDFOffice.Unlock` first so the Office document handler is registered. Empty / unset ``MUPDF_OFFICE_KEY`` is restricted mode (first 3 pages). The sample never prints the key. ``fontPathAuto`` is ``true``. ``MuPDF4LLM.SetLayout`` is ``false`` (classic extract, no layout worker). ``useOcr`` is ``false`` because this document is already text. This is :meth:`Document.ToMarkdown` after Unlock, not :meth:`MuPDFOffice.ToMarkdown`. The ``.md`` file is UTF-8 without a BOM.
 
-To **open DOCX and HWPX without converting**, see :doc:`02-OpenHwpxDocx </examples/office/openhwpx>`. To **export a DOCX with the Office helpers**, see :doc:`04-ExportToMarkdownJson </examples/office/exportmdjson>`. To **convert a PDF to Markdown**, see :doc:`32-ToMarkdown </examples/markdown/index>`.
+To **open DOCX and HWPX without converting**, see :doc:`Open DOCX and HWPX </examples/office/openhwpx>`. To **export a DOCX with the Office helpers**, see :doc:`Export an Office document to Markdown and JSON </examples/office/exportmdjson>`. To **convert a PDF to Markdown**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`.
 
 .. code-block:: cs
 

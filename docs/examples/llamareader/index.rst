@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-38-LlamaMarkdownReader
-==============================
+========================================
+Load LlamaIndex documents (one per page)
+========================================
 
 Load one LlamaIndex document per page with :meth:`Utils.LlamaMarkdownReader`.
 
@@ -12,7 +12,7 @@ GitHub: `38-LlamaMarkdownReader <https://github.com/ArtifexSoftware/MuPDF.NET.Ex
 
 ``LlamaMarkdownReader(metaFilter)`` rewrites that ExtraInfo. ``LoadData`` also accepts ``extraInfo`` (keys merged into every page) and ``loadKwargs`` (options forwarded to the Markdown extractor, such as ``table_output``).
 
-To **convert a whole PDF to one Markdown string**, see :doc:`32-ToMarkdown </examples/markdown/index>`. For **layout retrieval chunks**, see :doc:`35-ToChunks </examples/chunks/index>`. To **embed chunks and Ask / Search**, see :doc:`41-LoadAi </examples/loadai/index>`.
+To **convert a whole PDF to one Markdown string**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`. For **layout retrieval chunks**, see :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`. To **embed chunks and Ask / Search**, see :doc:`Index PDFs then Ask, Search, and Summarize </examples/loadai/index>`.
 
 .. code-block:: cs
 
@@ -24,6 +24,8 @@ To **convert a whole PDF to one Markdown string**, see :doc:`32-ToMarkdown </exa
 
 API: :meth:`MuPDF4LLM.SetLayout` (also :meth:`Utils.SetLayout`), :meth:`Utils.LlamaMarkdownReader`, :meth:`PDFMarkdownReader.LoadData`.
 
+
+.. _default-reader-no-parameters:
 
 Default reader (no parameters)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -74,8 +76,17 @@ API: :meth:`Utils.LlamaMarkdownReader`, :meth:`PDFMarkdownReader.LoadData`, :att
 
 Listing written to ``llama-docs.txt``:
 
+.. raw:: html
+
+   <details class="example-result">
+   <summary>Show result</summary>
+
 .. literalinclude:: llama-docs.txt
    :language: text
+
+.. raw:: html
+
+   </details>
 
 
 metaFilter — rewrite ExtraInfo
@@ -114,6 +125,8 @@ Result:
    :language: text
 
 
+.. _extrainfo-merge-your-own-keys:
+
 extraInfo — merge your own keys
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -147,6 +160,8 @@ Result:
 .. literalinclude:: extrainfo.txt
    :language: text
 
+
+.. _loadkwargs-options-for-the-markdown-extractor:
 
 loadKwargs — options for the Markdown extractor
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

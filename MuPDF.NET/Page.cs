@@ -3319,28 +3319,7 @@ namespace MuPDF.NET
             return m;
         }
 
-        private string MakeShowPdfResourceName()
-        {
-            // MuPDF show_pdf_page: list of existing /Form /XObjects, images, fonts
-            var doc = RequireParent();
-            var ilst = new HashSet<string>();
-            foreach (var item in doc._getPageInfo_py(Number, 3))
-                ilst.Add((string)item[1]);
-            foreach (var item in doc.get_page_images_py(Number, full: false))
-                ilst.Add((string)item[7]);
-            foreach (var item in doc.get_page_fonts_py(Number, full: false))
-                ilst.Add((string)item[4]);
-
-            string n = "fzFrm";
-            int i = 0;
-            string imgname = n + "0";
-            while (ilst.Contains(imgname))
-            {
-                i++;
-                imgname = n + i.ToString(CultureInfo.InvariantCulture);
-            }
-            return imgname;
-        }
+        private string MakeShowPdfResourceName() => $"fzFrm-{Utils.MakeUniqueId()}";
 
         // ─── Fonts and Images ───────────────────────────────────────────
 
@@ -3449,34 +3428,8 @@ namespace MuPDF.NET
             return imageXref;
         }
 
-        /// <summary>Allocates a unique image resource name (<c>fzImg*</c>).</summary>
-        private string AllocateFzImgName()
-        {
-            var doc = RequireParent();
-            var names = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var im in GetImageRows(false))
-            {
-                if (!string.IsNullOrEmpty(im.name))
-                    names.Add(im.name);
-            }
-            foreach (var xo in doc.GetPageXobjects(Number))
-            {
-                if (xo.TryGetValue("name", out var o) && o is string xs && !string.IsNullOrEmpty(xs))
-                    names.Add(xs);
-            }
-            foreach (var fn in GetFonts(false))
-            {
-                if (!string.IsNullOrEmpty(fn.name))
-                    names.Add(fn.name);
-            }
-            const string prefix = "fzImg";
-            for (int i = 0; ; i++)
-            {
-                var cand = prefix + i.ToString(CultureInfo.InvariantCulture);
-                if (!names.Contains(cand))
-                    return cand;
-            }
-        }
+        /// <summary>Allocates a unique image resource name (<c>fzImg-*</c>).</summary>
+        private string AllocateFzImgName() => $"fzImg-{Utils.MakeUniqueId()}";
 
         /// <summary>
         /// PDF only: Add a new font to be used by text output methods and return its xref. If not already present in the file, the font definition will be added. Supported are the built-in Base14_Fonts and the CJK fonts via "reserved" fontnames. Fonts can also be provided as a file path or a memory area containing the image of a font file.
@@ -4868,7 +4821,7 @@ namespace MuPDF.NET
                 {
                     ["annot"] = annot,
                     ["type"] = annotType,
-                    ["rect"] = new Rect(annot.Rect),
+                    ["rect"] = new Rect(annot.Bounds),
                     ["apn_matrix"] = new Matrix(annot.ApnMatrix),
                 };
                 if (annotType == AnnotationType.FreeText)

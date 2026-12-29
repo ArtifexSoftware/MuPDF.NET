@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-06-StoryHtmlBox
-==============================
+==================================
+Lay out HTML into a page rectangle
+==================================
 
 Lay out HTML into a page rectangle using :ref:`Story` / :meth:`Page.InsertHtmlBox`.
 

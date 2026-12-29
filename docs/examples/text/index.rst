@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-04-TextExtractSearch
-==============================
+=========================================
+Extract page text and search for a string
+=========================================
 
 Extract plain text from page 1 and search for a string.
 
@@ -10,7 +10,7 @@ GitHub: `04-TextExtractSearch <https://github.com/ArtifexSoftware/MuPDF.NET.Exam
 
 ``unicode.pdf`` has one page of labeled lines in English, German, French, Spanish, Russian, Greek, Vietnamese, Chinese, Japanese, Arabic, Hebrew, Thai, and Hindi. ``SearchFor`` looks for ``こんにちは``.
 
-To **search with typos** (edit distance), see :doc:`42-SearchForFuzzy </examples/searchfuzzy/index>`. To **convert a PDF to Markdown**, see :doc:`32-ToMarkdown </examples/markdown/index>`. For **layout plain text** with ``Document.ToText``, see :doc:`34-ToText </examples/totext/index>`. For **OCR on a scan**, see :doc:`36-Ocr </examples/ocr/index>`.
+To **search with typos** (edit distance), see :doc:`Approximate text search </examples/searchfuzzy/index>`. To **replay cached drawing commands** into a text page, see :doc:`Cache a page as a DisplayList and replay it </examples/displaylist/index>`. To **convert a PDF to Markdown**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`. For **layout plain text** with ``Document.ToText``, see :doc:`Convert a PDF to plain text </examples/totext/index>`. For **OCR on a scan**, see :doc:`OCR an image-only scan </examples/ocrscan/index>`.
 
 .. code-block:: cs
 
@@ -44,6 +44,12 @@ Result of ``page.SearchFor("こんにちは")``:
 
 .. literalinclude:: search.summary.txt
    :language: text
+
+Result of ``page.png`` (``unicode.pdf`` page 1 at 2×). ``SearchFor`` hits the Japanese line:
+
+.. image:: ../../images/examples-text.png
+   :alt: unicode.pdf page 1 with labeled lines in several scripts
+   :width: 420
 
 
 .. include:: ../../footer.rst

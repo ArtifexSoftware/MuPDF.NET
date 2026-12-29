@@ -103,6 +103,99 @@ namespace MuPDF.NET.Test
             }
         }
 
+        [Fact]
+        public void test_4394()
+        {
+            Console.WriteLine();
+            var info = new Dictionary<int, Dictionary<bool, Dictionary<string, object>>>();
+            foreach (int angle in new[] { 0, 90, 180, 270 })
+            {
+                info[angle] = new Dictionary<bool, Dictionary<string, object>>();
+                foreach (bool cropped in new[] { false, true })
+                    info[angle][cropped] = Test4394Internal(angle, cropped);
+            }
+
+            foreach (int angle in info.Keys.OrderBy(a => a))
+            {
+                foreach (bool cropped in info[angle].Keys.OrderBy(c => c ? 1 : 0))
+                {
+                    var ret = info[angle][cropped];
+                    var items = new List<string>
+                    {
+                        $"angle={angle}",
+                        $"cropped={cropped}",
+                        $"visible: {FmtSize(ret["size_before"])} => {FmtSize(ret["size_after"])}",
+                        $"text-after: {(string.IsNullOrEmpty((string)ret["text_after"]) ? "empty" : "present")}",
+                        $"dark-pixels: {ret["dark_pixels_before"]} => {ret["dark_pixels_after"]}",
+                        $"pixels-identical: {ret["pixels_identical"]}",
+                        $"  {ret["path"]}",
+                    };
+                    int?[] widths = { 12, 16, 36, 24, 28, 28, null };
+                    Assert.Equal(widths.Length, items.Count);
+                    for (int i = 0; i < items.Count; i++)
+                    {
+                        string item = items[i];
+                        if (widths[i] is int w)
+                            item = item.PadLeft(w);
+                        Console.Write(" " + item);
+                    }
+                    Console.WriteLine();
+                }
+            }
+
+            // Python 2.3 prints diagnostics only (cropped 180 can drop text).
+            Assert.Equal(8, info.Sum(kv => kv.Value.Count));
+        }
+
+        private Dictionary<string, object> Test4394Internal(int angle, bool cropped)
+        {
+            using var doc = new Document();
+            var page = doc.NewPage(width: 400, height: 300);
+            page.InsertText(new Point(80, 90), "SYNTHETIC CROP TEST");
+            if (cropped)
+                page.SetCropBox(new Rect(50, 30, 350, 250));
+            page.SetRotation(angle);
+            using var before = page.GetPixmap(cs: Colorspace.Gray);
+            string textBefore = ((string)page.GetText() ?? "").Trim();
+            page.RemoveRotation();
+            using var saved = new Document(doc.ToBytes(), "pdf");
+            using var after = saved[0].GetPixmap(cs: Colorspace.Gray);
+            string path = Out($"test_4394_out_{angle}_{cropped}.pdf");
+            saved.Save(path);
+            byte[] beforeSamples = before.Samples;
+            byte[] afterSamples = after.Samples;
+            return new Dictionary<string, object>
+            {
+                ["rotation"] = angle,
+                ["cropped"] = cropped,
+                ["size_before"] = new[] { before.Width, before.Height },
+                ["size_after"] = new[] { after.Width, after.Height },
+                ["text_before"] = textBefore,
+                ["text_after"] = ((string)saved[0].GetText() ?? "").Trim(),
+                ["dark_pixels_before"] = CountDarkPixels(beforeSamples),
+                ["dark_pixels_after"] = CountDarkPixels(afterSamples),
+                ["pixels_identical"] = beforeSamples.SequenceEqual(afterSamples),
+                ["path"] = path,
+            };
+        }
+
+        private static int CountDarkPixels(byte[] samples)
+        {
+            int n = 0;
+            for (int i = 0; i < samples.Length; i++)
+            {
+                if (samples[i] < 240)
+                    n++;
+            }
+            return n;
+        }
+
+        private static string FmtSize(object size)
+        {
+            var a = (int[])size;
+            return $"[{a[0]}, {a[1]}]";
+        }
+
         private static void AddTestContent(Page page, int rotation)
         {
             page.DrawPolyline(new[]

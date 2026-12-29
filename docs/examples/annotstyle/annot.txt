@@ -1,0 +1,10 @@
+opacity=0.7
+borderWidth=2
+borderStyle=D
+rectDelta=(1, 1, -1, -1)
+colorsStroke=0,0.4,0.8
+blendMode=Normal
+apnBBox=71,71,161,161
+apnMatrix=Matrix(1, 0, 0, 1, 0, 0)
+apNormalChars=173
+

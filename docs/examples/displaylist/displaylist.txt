@@ -1,0 +1,8 @@
+pageRect=0,0,500,460
+listRect=0,0,500,460
+width=1000
+height=920
+n=3
+chars=549
+lines=34
+first=North Pier bulletin

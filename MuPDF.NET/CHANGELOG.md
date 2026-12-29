@@ -2,6 +2,20 @@
 
 Notable changes in each MuPDF.NET release.
 
+### [4.3.0] - 2026-12-21
+
+- Built on MuPDF **1.28.7**. Ported from [PyMuPDF](https://pypi.org/project/pymupdf/) **2.3**.
+- `Annot.Rect` is the `/Rect` written by `SetRect` (`pdf_annot_rect`). Visual box is `Annot.Bounds` (`pdf_bound_annot`). StrikeOut and similar types fall back to bounds. `RemoveRotation` keeps appearance using `Bounds`.
+- `Document.RecalculateForm` rebuilds widget appearance streams after JavaScript cross-field calculations.
+- `InsertPdf` no longer empties the source `/AcroForm/Fields` on an indirect AcroForm, so later copies from the same document still get widgets.
+- `DeletePage` ignores unreadable named GoTo destinations instead of throwing.
+- `ExtractImage` keeps a CMYK JPEG with a soft mask instead of re-encoding it as JPEG-with-alpha.
+- `GetText("text", sort: true)` follows visual character order (for example `7,0` instead of `0,7`).
+- Faster unique PDF ids for `InsertImage`, `ShowPdfPage`, and annotation `/NM`.
+- `ToMarkdown` accepts `invisibleText` (`KEEP` / `IGNORE` / `KEEP_UNLESS_VISIBLE_TEXT_EXISTS`).
+- Optional layout analysis uses pymupdf **2.3**.
+- Office and HWP files: [MuPDF.NET.Office](https://www.nuget.org/packages/MuPDF.NET.Office) **2.3.0**.
+
 ### [4.2.0] - 2026-12-02
 
 - Built on MuPDF **1.28.6**. Ported from [PyMuPDF](https://pypi.org/project/pymupdf/) **2.2**.

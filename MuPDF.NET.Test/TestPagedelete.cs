@@ -319,5 +319,22 @@ namespace MuPDF.NET.Test
                 Assert.Equal(2, document.PageCount);
             }
         }
+
+        [Fact]
+        public void test_5270()
+        {
+            foreach (string destination in new[] { "FEFF0041", "FEFFD800" })
+            {
+                using var document = new Document();
+                for (int number = 0; number < 3; number++)
+                    document.NewPage().InsertText(new Point(40, 40), $"synthetic page {number}");
+                int xref = document.GetNewXref();
+                document.UpdateObject(xref, $"<</Type /Annot /Subtype /Link /Rect [0 0 20 20] /A <</S /GoTo /D <{destination}>>>>>");
+                document.XrefSetKey(document.PageXref(0), "Annots", $"[{xref} 0 R]");
+                document.Save(Out("test_5270_out.pdf"));
+                document.DeletePage(1);
+                Assert.Equal(2, document.PageCount);
+            }
+        }
     }
 }

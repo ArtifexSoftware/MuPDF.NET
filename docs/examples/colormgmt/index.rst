@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-19-ColorManagement
-==============================
+======================================
+ICC soft proof, separations, overprint
+======================================
 
 Inspect OutputIntent, spot separations, and overprint, then render device and ICC proofs.
 
@@ -37,7 +37,7 @@ Render page 1 as a viewer pixmap
     static void Viewing(Document document, Page page, string outputDir)
     {
         Console.WriteLine("--- viewing ---");
-        using (Pixmap viewer = page.GetPixmap(dpi: 144, cs: Colorspace.Rgb, alpha: false))
+        using (Pixmap viewer = page.GetPixmap(dpi: 144, cs: ColorSpace.csRGB, alpha: false))
         {
             viewer.Save(Path.Combine(outputDir, "viewer-page-1-144dpi.png"));
             Console.WriteLine($"viewer pages={document.PageCount} size={viewer.W}x{viewer.H} n={viewer.N}");
@@ -57,6 +57,8 @@ Result:
    :width: 480
 
 
+.. _render-device-rgb-gray-and-cmyk:
+
 Render device RGB, Gray, and CMYK
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -66,17 +68,17 @@ Render device RGB, Gray, and CMYK
     static void DeviceColorspaces(Page page, string outputDir)
     {
         Console.WriteLine("--- device colorspaces ---");
-        using (Pixmap rgb = page.GetPixmap(dpi: 96, cs: Colorspace.Rgb))
+        using (Pixmap rgb = page.GetPixmap(dpi: 96, cs: ColorSpace.csRGB))
         {
             rgb.Save(Path.Combine(outputDir, "device-rgb.png"));
             Console.WriteLine($"device-rgb n={rgb.N} cs={rgb.ColorSpace.Name}");
         }
-        using (Pixmap gray = page.GetPixmap(dpi: 96, cs: Colorspace.Gray))
+        using (Pixmap gray = page.GetPixmap(dpi: 96, cs: ColorSpace.csGRAY))
         {
             gray.Save(Path.Combine(outputDir, "device-gray.png"));
             Console.WriteLine($"device-gray n={gray.N} cs={gray.ColorSpace.Name}");
         }
-        using (Pixmap cmyk = page.GetPixmap(dpi: 96, cs: Colorspace.Cmyk))
+        using (Pixmap cmyk = page.GetPixmap(dpi: 96, cs: ColorSpace.csCMYK))
         {
             cmyk.Save(Path.Combine(outputDir, "device-cmyk.pam"));
             Console.WriteLine($"device-cmyk n={cmyk.N} cs={cmyk.ColorSpace.Name}");
@@ -110,6 +112,8 @@ Page 1 as DeviceRGB, DeviceGray, and DeviceCMYK (RGB preview of ``device-cmyk.pa
           :alt: color-managed.pdf page 1 rendered as DeviceCMYK
           :width: 240
 
+
+.. _inspect-catalog-outputintents-and-xref-objects:
 
 Inspect catalog OutputIntents and xref objects
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -151,7 +155,7 @@ Zoom page 1 and count links and TOC entries
     static void ZoomAndNavigation(Document document, Page page, string outputDir)
     {
         Console.WriteLine("--- zoom and navigation ---");
-        using (Pixmap zoomed = page.GetPixmap(matrix: new Matrix(2, 2), cs: Colorspace.Rgb))
+        using (Pixmap zoomed = page.GetPixmap(matrix: new Matrix(2, 2), cs: ColorSpace.csRGB))
         {
             zoomed.Save(Path.Combine(outputDir, "zoomed-page-1.png"));
             int links = page.GetLinks().Count;
@@ -483,6 +487,8 @@ Load an ICC profile as a MuPDF colorspace
 
 API: :class:`ColorSpace`.
 
+
+.. _print-colorspace-name-channel-count-and-colorants:
 
 Print colorspace name, channel count, and colorants
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

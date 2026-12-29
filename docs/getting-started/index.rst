@@ -65,6 +65,8 @@ Now add the **MuPDF.NET** package to your existing project by adding the `MuPDF.
 
     dotnet add package MuPDF.NET
 
+This documentation is for **MuPDF.NET 4.3.0** (native MuPDF **1.28.7**, aligned with PyMuPDF **2.3**).
+
 
 Use the package
 ~~~~~~~~~~~~~~~~~

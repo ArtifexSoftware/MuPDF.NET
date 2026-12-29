@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-05-Recolor
-==============================
+==========================================
+Convert a page to DeviceCMYK, RGB, or Gray
+==========================================
 
 Recolor page 1 of a PDF to CMYK (4 components) and save.
 

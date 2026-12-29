@@ -194,7 +194,9 @@ There is no need to ever directly construct an :ref:`Xml` object: after creating
        :arg string key: the name of the attribute.
 
     .. method:: SetBgColor(int value)
+
     .. method:: SetBgColor(float[] value)
+
     .. method:: SetBgColor(string value)
 
        Set the background color. Only works for block-level tags.
@@ -295,7 +297,6 @@ There is no need to ever directly construct an :ref:`Xml` object: after creating
 
        :arg value: a valid `text-indent <https://developer.mozilla.org/en-US/docs/Web/CSS/text-indent>`_ value. Please note that negative values do not work.
 
-
     .. method:: AppendChild(Xml child)
 
        Append a child node. This is a low-level method used by other methods like :meth:`Xml.AddParagraph`.
@@ -342,7 +343,6 @@ There is no need to ever directly construct an :ref:`Xml` object: after creating
 
        Remove this node from the DOM.
 
-
     .. method:: Debug()
 
        For debugging purposes, print this node's structure in a simplified form.
@@ -364,7 +364,6 @@ There is no need to ever directly construct an :ref:`Xml` object: after creating
 
        :rtype: :ref:`Xml`.
        :returns: `null` if none more found, otherwise the next matching node.
-
 
     .. attribute:: TagName
 
@@ -397,8 +396,6 @@ There is no need to ever directly construct an :ref:`Xml` object: after creating
     .. attribute:: Root
 
        The top node of the DOM, which hence has the tagname :htmlTag:`html`.
-
-
 Setting Text properties
 ------------------------
 

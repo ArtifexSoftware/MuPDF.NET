@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-02-PagesMergeSplit
+Merge and split PDF pages
 ==============================
 
 Merge a page from one PDF into another, then copy the first page into a new document.
@@ -10,7 +10,7 @@ GitHub: `02-PagesMergeSplit <https://github.com/ArtifexSoftware/MuPDF.NET.Exampl
 
 ``pages-a.pdf`` is the destination (3 pages). ``pages-b.pdf`` is the source; only page 0 is inserted at position 1.
 
-To **move, delete, or select pages**, see :doc:`29-PageOps </examples/pageops/index>`.
+To **move, delete, or select pages**, see :doc:`Reorder / delete / select pages </examples/pageops/index>`.
 
 .. code-block:: cs
 
@@ -46,6 +46,21 @@ Result of ``first-page.pdf``:
 
 .. literalinclude:: first-page.summary.txt
    :language: text
+
+Result of ``merged.pdf`` at 2×. Page 0 is the first page of ``pages-a.pdf``; page 1 is the inserted page from ``pages-b.pdf``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - merged page 0
+     - merged page 1 (from B)
+   * - .. image:: ../../images/examples-pages-merged-0.png
+          :alt: merged.pdf page 0
+          :width: 220
+     - .. image:: ../../images/examples-pages-merged-1.png
+          :alt: merged.pdf page 1 inserted from pages-b.pdf
+          :width: 220
 
 
 .. include:: ../../footer.rst

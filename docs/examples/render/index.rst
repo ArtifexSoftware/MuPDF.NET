@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-03-RenderPixmap
+Render a page to a PNG pixmap
 ==============================
 
 Render page 1 of a PDF to a PNG pixmap at 2× zoom.
@@ -10,7 +10,7 @@ GitHub: `03-RenderPixmap <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/
 
 ``color-shapes.pdf`` is a one-page RGB board (hue bar, swatches, circle, round rect, triangle). This method renders page 0. ``Matrix(2, 2)`` is about 144 dpi from a 72 dpi page.
 
-To **render several PDFs in parallel**, see :doc:`31-ParallelPixmap </examples/parallel/index>`.
+To **render several PDFs in parallel**, see :doc:`Render many files/pages in parallel </examples/parallel/index>`. To **cache drawing commands and replay** them without parsing the page again, see :doc:`Cache a page as a DisplayList and replay it </examples/displaylist/index>`.
 
 .. code-block:: cs
 

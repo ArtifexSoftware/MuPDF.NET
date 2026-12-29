@@ -30,7 +30,7 @@ Overview
      - Do not run. Layout is required.
      - Same OCR arguments as :meth:`Document.ToMarkdown`.
 
-Off the layout path, extract is classic: it reads existing PDF text and never OCRs. On the layout path, a page is OCR'd only when page analysis expects a gain (``useOcr`` defaults to ``true``). ``forceOcr: true`` OCRs every requested page. ``useOcr: false`` skips OCR. ``ocrFunction`` replaces the built-in engine. :doc:`36-Ocr </examples/ocr/index>` runs ``useOcr`` off versus ``forceOcr`` on ``ocr-scan.pdf``.
+Off the layout path, extract is classic: it reads existing PDF text and never OCRs. On the layout path, a page is OCR'd only when page analysis expects a gain (``useOcr`` defaults to ``true``). ``forceOcr: true`` OCRs every requested page. ``useOcr: false`` skips OCR. ``ocrFunction`` replaces the built-in engine. :doc:`OCR an image-only scan </examples/ocrscan/index>` runs ``useOcr`` off versus ``forceOcr`` on ``ocr-scan.pdf``.
 
 .. note::
 
@@ -117,7 +117,7 @@ Layout worker (auto-OCR in Markdown)
 Layout auto-OCR needs an OCR engine **and** the layout worker. RapidOCR does not replace the worker: the worker decides page structure; OCR only supplies text the text layer does not have.
 
 1. Python 3.11+ on ``PATH``.
-2. ``dotnet msbuild -t:MuPDFNetSetupLayoutPython``.
+2. ``dotnet msbuild -t:MuPDFNetSetupLayoutPython``. That installs **pymupdf 2.3** (the worker; layout is ``pymupdf.layout`` in that package) and the empty stub **pymupdf-layout 2.3**.
 3. :meth:`MuPDF4LLM.SetLayout` (``true``).
 
 See :class:`MuPDF4LLM`.
@@ -141,7 +141,7 @@ Default OCR is partial. Native PDF text is read as-is; only regions without extr
    * - :meth:`Page.GetTextPageOcr` ``full: true``
      - Whole page rasterized and OCR'd. Native text is **not** read, so clean lines can pick up the same errors as a scan.
 
-``forceOcr`` is not this switch. It only decides **whether** layout extract runs OCR on a page the analysis would skip. The pass is still partial: legible native lines stay, and images are OCR'd. ``full`` exists only on :meth:`Page.GetTextPageOcr`. Use ``full: true`` for an image-only page, or when the text layer itself should be discarded. :doc:`36-Ocr </examples/ocr/index>` uses ``full: false`` on ``ocr-hybrid.pdf`` (native lines plus the slip) and ``full: true`` on ``ocr-scan.pdf``. ``forceOcr: true`` on that scan only forces the layout pass to run.
+``forceOcr`` is not this switch. It only decides **whether** layout extract runs OCR on a page the analysis would skip. The pass is still partial: legible native lines stay, and images are OCR'd. ``full`` exists only on :meth:`Page.GetTextPageOcr`. Use ``full: true`` for an image-only page, or when the text layer itself should be discarded. :doc:`OCR an image-only scan </examples/ocrscan/index>` uses ``full: false`` on ``ocr-hybrid.pdf`` (native lines plus the slip) and ``full: true`` on ``ocr-scan.pdf``. ``forceOcr: true`` on that scan only forces the layout pass to run.
 
 
 Auto-OCR in layout extract
@@ -172,13 +172,13 @@ Layout extract OCRs a page only when **all** of these hold:
 
 The analysis looks for no selectable text under images, many character-sized vectors, or too many unreadable characters (``�``). It exists so an ordinary text PDF is not OCR'd. A noisy copier scan can fail that check; use ``forceOcr: true`` then.
 
-If no engine is available, the result is the same as ``useOcr: false``: native text only, image-only pages empty. :doc:`36-Ocr </examples/ocr/index>` runs the scan case on ``ocr-scan.pdf``, hybrid OCR on ``ocr-hybrid.pdf``, and ``ocrLanguage: "eng+deu"`` on ``ocr-multilingual.pdf``.
+If no engine is available, the result is the same as ``useOcr: false``: native text only, image-only pages empty. :doc:`OCR an image-only scan </examples/ocrscan/index>` runs the scan case on ``ocr-scan.pdf``, hybrid OCR on ``ocr-hybrid.pdf``, and ``ocrLanguage: "eng+deu"`` on ``ocr-multilingual.pdf``.
 
 
 Forcing OCR
 ------------------------------
 
-``forceOcr: true`` runs the partial OCR pass on every requested page that is not text-only, and ignores the analysis. Legible native lines are kept. It does not rasterize the page; that is ``full: true`` on :meth:`Page.GetTextPageOcr`. Use ``forceOcr`` when a scan fails auto-detect. :doc:`36-Ocr </examples/ocr/index>` sets it on ``ocr-scan.pdf`` for that reason.
+``forceOcr: true`` runs the partial OCR pass on every requested page that is not text-only, and ignores the analysis. Legible native lines are kept. It does not rasterize the page; that is ``full: true`` on :meth:`Page.GetTextPageOcr`. Use ``forceOcr`` when a scan fails auto-detect. :doc:`OCR an image-only scan </examples/ocrscan/index>` sets it on ``ocr-scan.pdf`` for that reason.
 
 .. code-block:: cs
 
@@ -216,7 +216,7 @@ Disabling OCR
     string md = doc.ToMarkdown(useOcr: false);
     Console.WriteLine(md);
 
-Nothing is recognized, so an image-only page comes back empty. Use ``useOcr: false`` when the file is already text, or when OCR is a later step of your own. :doc:`36-Ocr </examples/ocr/index>` writes that empty result to ``ocr-off.md``.
+Nothing is recognized, so an image-only page comes back empty. Use ``useOcr: false`` when the file is already text, or when OCR is a later step of your own. :doc:`OCR an image-only scan </examples/ocrscan/index>` writes that empty result to ``ocr-off.md``.
 
 
 OCR adaptors
@@ -292,7 +292,7 @@ Write the recognized text onto the page. Layout extract then reads it with the r
     string md = doc.ToMarkdown(ocrFunction: ExecOcr, forceOcr: true);
     Console.WriteLine(md);
 
-:doc:`36-Ocr </examples/ocr/index>` does this with ``PseudoOcr``, which inserts known text and does not call RapidOCR or Tesseract. The result prints ``keepOcrText=False``.
+:doc:`OCR an image-only scan </examples/ocrscan/index>` does this with ``PseudoOcr``, which inserts known text and does not call RapidOCR or Tesseract. The result prints ``keepOcrText=False``.
 
 
 OCR language
@@ -309,7 +309,7 @@ OCR language
    * - RapidOCR
      - Bundled Latin PP-OCRv5 ONNX models. The argument is accepted so the signature matches Tesseract; it does not load extra packs. Latin text, including German ``ä``, can still be read.
 
-:doc:`36-Ocr </examples/ocr/index>` passes ``ocrLanguage: "eng+deu"`` on ``ocr-multilingual.pdf``.
+:doc:`OCR an image-only scan </examples/ocrscan/index>` passes ``ocrLanguage: "eng+deu"`` on ``ocr-multilingual.pdf``.
 
 .. code-block:: cs
 
@@ -342,7 +342,7 @@ Constraints:
 - Style is regular black. Bold, italic, and the original font are not recovered.
 - Vector drawings are not recognized. Tesseract sees pixels, not paths.
 
-A scanned PDF follows the same path per page: render to a pixmap, OCR to a 1-page PDF, append with :meth:`Document.InsertPdf`. :doc:`36-Ocr </examples/ocr/index>` does this with :meth:`Pixmap.PdfOCR2Bytes` on ``ocr-scan.pdf``.
+A scanned PDF follows the same path per page: render to a pixmap, OCR to a 1-page PDF, append with :meth:`Document.InsertPdf`. :doc:`OCR an image-only scan </examples/ocrscan/index>` does this with :meth:`Pixmap.PdfOCR2Bytes` on ``ocr-scan.pdf``.
 
 .. code-block:: cs
 
@@ -376,7 +376,7 @@ How to OCR a document page
    * - ``true``
      - The page is rasterized and that picture is OCR'd. The native layer is not read. Every line is Tesseract, including text that was already selectable.
 
-:doc:`36-Ocr </examples/ocr/index>` compares both: ``full: false`` on ``ocr-hybrid.pdf``, ``full: true`` on ``ocr-scan.pdf``.
+:doc:`OCR an image-only scan </examples/ocrscan/index>` compares both: ``full: false`` on ``ocr-hybrid.pdf``, ``full: true`` on ``ocr-scan.pdf``.
 
 .. code-block:: cs
 
@@ -406,7 +406,7 @@ OCR dominates runtime. Limit it:
 See also
 ------------------------------
 
-- :doc:`36-Ocr </examples/ocr/index>` — scan, hybrid text+image, multilingual, custom ``ocrFunction``
+- :doc:`OCR an image-only scan </examples/ocrscan/index>` — scan, hybrid text+image, multilingual, custom ``ocrFunction``
 - :meth:`Page.GetTextPageOcr`, :meth:`Pixmap.SavePdfOCR`, :meth:`Pixmap.PdfOCR2Bytes`
 - :meth:`Document.ToMarkdown`, :meth:`Document.ToJson`, :meth:`Document.ToText`, :meth:`Document.ToChunks`
 - :attr:`Utils.RapidOcrAvailable`, :attr:`Utils.TESSDATA_PREFIX`

@@ -1,0 +1,6 @@
+freeText=Keep this copy with the noon report.
+textbox=Keep this copy with the noon report.
+textPage=Keep this copy with the noon report.
+language=en
+annotPixmap=180x180
+

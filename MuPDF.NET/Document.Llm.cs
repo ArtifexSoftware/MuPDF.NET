@@ -38,7 +38,8 @@ namespace MuPDF.NET
             bool forceOcr = false,
             OcrPageFunction ocrFunction = null,
             string tableOutput = "markdown",
-            float? edgeThreshold = null)
+            float? edgeThreshold = null,
+            string invisibleText = null)
         {
             return LlmEngine.ToMarkdown(
                 this,
@@ -64,7 +65,8 @@ namespace MuPDF.NET
                 forceOcr,
                 ocrFunction,
                 tableOutput,
-                edgeThreshold);
+                edgeThreshold,
+                invisibleText);
         }
 
         /// <summary>Convert this document to layout JSON (<c>Document.to_json</c>).</summary>

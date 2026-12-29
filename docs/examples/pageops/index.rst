@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-29-PageOps
-==============================
+===============================
+Reorder / delete / select pages
+===============================
 
 Delete, move, and select pages with :meth:`Document.InsertPdf`, :meth:`Document.MovePage`, :meth:`Document.DeletePage`, and :meth:`Document.Select`.
 
@@ -10,7 +10,7 @@ GitHub: `29-PageOps <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/
 
 ``page-ops.pdf`` is three labeled pages (A, B, C). ``page-ops-insert.pdf`` is page X. The method inserts X at index 1, copies A again at index 2 (``A,X,A,B,C``), moves the last page to the front (``C,A,X,A,B``), deletes index 1 (``C,X,A,B``), and ``Select`` keeps only page 0 (``C``).
 
-To **merge / extract via InsertPdf only**, see :doc:`02-PagesMergeSplit </examples/pages/index>`.
+To **merge / extract via InsertPdf only**, see :doc:`Merge and split PDF pages </examples/pages/index>`. To **insert, copy, and duplicate** pages, see :doc:`Insert, copy, and duplicate pages </examples/copypages/index>`.
 
 .. code-block:: cs
 

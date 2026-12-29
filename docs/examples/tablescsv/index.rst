@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-37-TablesCsv
+Detect a table and write CSV
 ==============================
 
 Detect tables on a page and write the first table as CSV with :meth:`Page.GetTables` and :meth:`Table.Extract`.
@@ -10,7 +10,7 @@ GitHub: `37-TablesCsv <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tre
 
 ``tables-csv.pdf`` is a one-page ruled North Pier berth grid (header plus three data rows). ``GetTables`` uses the ``lines_strict`` strategy so stroked vector lines become the table grid. ``Extract`` returns cell text; cells with spaces are quoted in the CSV. The ``.csv`` file is UTF-8 without a BOM.
 
-To **export a table as Markdown**, see :doc:`11-Tables </examples/tables/index>`. To **convert a whole PDF to Markdown**, see :doc:`32-ToMarkdown </examples/markdown/index>`.
+To **walk the Table API** (Markdown, HTML, boxes, header, refine), see :doc:`Detect a table and extract Markdown </examples/detecttable/index>`. To **convert a whole PDF to Markdown**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`.
 
 .. code-block:: cs
 

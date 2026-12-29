@@ -1,0 +1,5 @@
+before title=Secret title author=Secret author subject=Do not keep
+before embedded=1 hasLinks=True
+after title= author= subject=
+after embedded=0 hasLinks=False
+

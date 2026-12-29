@@ -48,15 +48,15 @@ Have a look at the examples to see some pixmap usage "at work".
 :meth:`Pixmap.ApplyImageFilters` Apply an :class:`ImageFilterPipeline` and return a new pixmap
 :meth:`Pixmap.Dispose`           Disposes of the pixmap
 :attr:`Pixmap.Alpha`             Transparency indicator
-:attr:`Pixmap.ColorSpace`        Pixmap's :ref:`Colorspace`
+:attr:`Pixmap.ColorSpace`        Pixmap's :ref:`ColorSpace`
 :attr:`Pixmap.Digest`            MD5 hashcode of the pixmap
 :attr:`Pixmap.IsMonochrome`      Check if only black and white occur
-:attr:`Pixmap.IsUniColor`        Check if only one color occurs
+:attr:`Pixmap.IsUnicolor`        Check if only one color occurs
 :attr:`Pixmap.IRect`             :ref:`IRect` of the pixmap
 :attr:`Pixmap.N`                 Bytes per pixel
 :attr:`Pixmap.SAMPLES_MV`        ``Memory<byte>`` of pixel area
 :attr:`Pixmap.SamplesPtr`        Pointer to pixel area
-:attr:`Pixmap.SAMPLES`           `bytes` copy of pixel area
+:attr:`Pixmap.Samples`           `bytes` copy of pixel area
 :attr:`Pixmap.Size`              Pixmap's total length
 :attr:`Pixmap.Stride`            Size of one image row
 :attr:`Pixmap.W`                 Pixmap width
@@ -76,7 +76,7 @@ Have a look at the examples to see some pixmap usage "at work".
       **New empty pixmap:** Create an empty pixmap of size and origin given by the rectangle. So, *irect.TopLeft* designates the top left corner of the pixmap, and its width and height are *irect.Width* resp. *irect.Height*. Note that the image area is **not initialized** and will contain crap data -- use eg. :meth:`ClearWith` or :meth:`SetRect` to be sure.
 
       :arg colorspace: colorspace.
-      :type colorspace: :ref:`Colorspace`
+      :type colorspace: :ref:`ColorSpace`
 
       :arg IRect irect: The pixmap's position and dimension.
 
@@ -155,7 +155,6 @@ Have a look at the examples to see some pixmap usage "at work".
          1. The following equation **must be true**: *(colorspace.n + alpha) * width * height == len(samples)*.
          2. Starting with version 1.14.13, the samples data are **copied** to the pixmap.
 
-
    .. method:: Pixmap(Document doc, int xref)
 
       **From a PDF image:** Create a pixmap from an image **contained in PDF** *doc* identified by its :data:`xref`. All pixmap properties are set by the image.
@@ -187,7 +186,6 @@ Have a look at the examples to see some pixmap usage "at work".
          * `TintWith(0x000000, 0xFFFFFF)` is a no-op.
          * `TintWith(0x00FF00, 0xFFFFFF)` changes black to green, leaves white intact.
          * `TintWith(0xFF0000, 0x0000FF)` changes black to red and white to blue.
-
 
    .. method:: GammaWith(float gamma)
 
@@ -239,14 +237,12 @@ Have a look at the examples to see some pixmap usage "at work".
       :arg int x: x coordinate
       :arg int y: y coordinate
 
-
    .. method:: SetDpi(int xres, int yres)
 
       Set the resolution (dpi) in x and y direction.
 
       :arg int xres: resolution in x direction.
       :arg int yres: resolution in y direction.
-
 
    .. method:: SetAlpha(byte[] alphaValues: null, int premultiply: 1, int[] opaque: null, int[] matte: null)
 
@@ -256,7 +252,6 @@ Have a look at the examples to see some pixmap usage "at work".
       :arg int premultiply: Whether to premultiply color components with the alpha value.
       :arg int[] opaque: ignore the alpha value and set this color to fully transparent. Integers from 0 through 255 with a length of :attr:`Pixmap.N`. Default is *null*. For example, a typical choice for RGB would be ``opaque: new[] { 255, 255, 255 }`` (white).
       :arg int[] matte: preblending background color.
-
 
    .. method:: InvertIRect(IRect bbox: null)
 
@@ -304,6 +299,8 @@ Have a look at the examples to see some pixmap usage "at work".
 
       :raises ValueError: For unsupported image formats.
 
+      Example: :doc:`Render a page to a PNG pixmap </examples/render/index>`, :ref:`Render a pixmap from the list <render-a-pixmap-from-the-list>`.
+
    .. method:: ToBytes(string output: "png", int jpgQuality: 95)
 
       :arg string output: The desired image format. The default is "png". For possible values see :ref:`PixmapOutput`.
@@ -330,9 +327,9 @@ Have a look at the examples to see some pixmap usage "at work".
       Perform text recognition using Tesseract and convert the image to a 1-page PDF with an OCR text layer. Internally invokes :meth:`Pixmap.SavePdfOCR`.
 
       :returns: A 1-page PDF file in memory. Could be opened like `doc=new Document("pdf", pix.PdfOCR2Bytes())`, and text extractions could be performed on its `page=doc[0]`.
-      
+
          .. note::
-         
+
             Another possible use is insertion into some pdf. The following snippet reads the images of a folder and stores them as pages in a new PDF that contain an OCR text layer:
 
          .. code-block:: cs
@@ -348,6 +345,7 @@ Have a look at the examples to see some pixmap usage "at work".
             }
             doc.Save("ocr-images.pdf")
 
+      Example: :ref:`OCR a pixmap to a 1-page PDF with a Tesseract text layer <ocr-a-pixmap-to-a-1-page-pdf-with-a-tesseract-text-layer>`.
    ..  method:: Warp(Quad quad, float width, float height)
 
       Return a new pixmap by "warping" the quad such that the quad corners become the new pixmap's corners. The target pixmap's `IRect` will be `(0, 0, Width, Height)`.
@@ -362,7 +360,6 @@ Have a look at the examples to see some pixmap usage "at work".
               :scale: 40
               :align: center
 
-
    ..  method:: ColorCount(bool colors: false, dynamic clip: null)
 
       Determine the pixmap's unique colors and their count.
@@ -376,7 +373,6 @@ Have a look at the examples to see some pixmap usage "at work".
 
             * The response time depends on the pixmap's samples size and may be more than a second for very large pixmaps.
             * Where applicable, pixels with different alpha values will be treated as different colors.
-
 
    ..  method:: ColorTopUsage(dynamic clip: null)
 
@@ -396,10 +392,11 @@ Have a look at the examples to see some pixmap usage "at work".
       :rtype: :class:`Pixmap`
       :returns: the filtered pixmap. The source pixmap may be consumed / disposed -- do not use it afterward.
 
+      Example: :doc:`Denoise a pixmap (median filter) </examples/filters/index>`.
+
    .. method:: Dispose()
 
       Disposes of the pixmap.
-
 
    .. attribute:: Alpha
 
@@ -417,17 +414,18 @@ Have a look at the examples to see some pixmap usage "at work".
 
       The colorspace of the pixmap. This value may be *null* if the image is to be treated as a so-called *image mask* or *stencil mask* (currently happens for extracted PDF document images only).
 
-      :type: :ref:`Colorspace`
+      :type: :ref:`ColorSpace`
+
+      Example: :ref:`Render device RGB, Gray, and CMYK <render-device-rgb-gray-and-cmyk>`.
 
    .. attribute:: Stride
 
-      Contains the length of one row of image data in :attr:`Pixmap.SAMPLES`. This is primarily used for calculation purposes. The following expressions are true:
+      Contains the length of one row of image data in :attr:`Pixmap.Samples`. This is primarily used for calculation purposes. The following expressions are true:
 
       * `len(samples) == height * stride`
       * `width * n == stride`
 
       :type: int
-
 
    .. attribute:: IsMonochrome
 
@@ -435,13 +433,11 @@ Have a look at the examples to see some pixmap usage "at work".
 
       :type: bool
 
-
-   .. attribute:: IsUniColor
+   .. attribute:: IsUnicolor
 
       Is `true` if all pixels are identical (any colorspace). Where applicable, pixels with different alpha values will be treated as different colors.
 
       :type: bool
-
 
    .. attribute:: IRect
 
@@ -450,10 +446,8 @@ Have a look at the examples to see some pixmap usage "at work".
       :type: :ref:`IRect`
 
    .. attribute:: Samples
-   .. attribute:: SAMPLES
 
       The color and (if :attr:`Pixmap.Alpha` is true) transparency values for all pixels. It is an area of `width * height * n` bytes. Each n bytes define one pixel. Each successive n bytes yield another pixel in scanline order. Subsequent scanlines follow each other with no padding. E.g. for an RGBA colorspace this means, *samples* is a sequence of bytes like *..., R, G, B, A, ...*, and the four byte values R, G, B, A define one pixel.
-
 
       .. note::
          * The underlying data is typically a **large** memory area, from which a ``byte[]`` copy is made for this attribute ... each time you access it: for example an RGB-rendered letter page has a samples size of almost 1.4 MB. So consider assigning a new variable to it or use the ``Memory<byte>`` version :attr:`Pixmap.SAMPLES_MV`.
@@ -464,7 +458,7 @@ Have a look at the examples to see some pixmap usage "at work".
    .. attribute:: SAMPLES_MV
 
       ``Memory<byte>`` format. It is built pointing to the memory in the pixmap -- not from a copy of it. So its creation speed is independent from the pixmap size, and any changes to pixels will be available immediately.
-      
+
       We also have ``pix.Samples.Length == pix.SAMPLES_MV.Length``.
 
       :type: Memory<byte>
@@ -526,7 +520,6 @@ Have a look at the examples to see some pixmap usage "at work".
       Vertical resolution in dpi (dots per inch). Please also see :data:`Resolution`. Cannot directly be changed -- use :meth:`Pixmap.SetDpi`.
 
       :type: float
-
 .. _ImageFiles:
 
 Supported Input Image Formats

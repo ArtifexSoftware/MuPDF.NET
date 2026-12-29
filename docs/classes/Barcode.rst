@@ -49,7 +49,6 @@ Class representing a barcode object.
       :arg BarcodeFormat format: :ref:`BarcodeFormat <Barcode_BarcodeFormat>` for barcode.
       :arg long timestamp: Timestamp for barcode.
 
-
    .. method:: putMetadata(BarcodeMetadataType type, object value)
 
       Adds metadata to the barcode
@@ -57,20 +56,17 @@ Class representing a barcode object.
       :arg BarcodeMetadataType type: Type of barcode.
       :arg object value: A key/value object for the meatadata.
 
-
    .. method:: putAllMetadata(IDictionary<BarcodeMetadataType, object> metadata)
 
       Adds metadata from a dictionary listing to the barcode.
 
       :arg IDictionary metadata: Dictionary of metadata.
 
-
    .. method:: addResultPoints(BarcodePoint[] newPoints)
 
       Adds result points to a barcode.
 
       :arg BarcodePoint[] newPoints: An array of barcode points.
-
 
    .. method:: ToString()
 
@@ -79,12 +75,13 @@ Class representing a barcode object.
       :rtype: `string`
       :returns: the string value of the text or the bytes length as a string.
 
-
    .. attribute:: Text
 
       The text value for the barcode. Get only.
 
       :type: `bool`
+
+      Example: :doc:`Write and read barcodes including QR </examples/barcodes/index>`.
 
    .. attribute:: RawBytes
 
@@ -104,6 +101,8 @@ Class representing a barcode object.
 
       :type: :ref:`BarcodeFormat <Barcode_BarcodeFormat>`
 
+      Example: :doc:`Write and read barcodes including QR </examples/barcodes/index>`.
+
    .. attribute:: BarcodeMetadata
 
       The barcode's metadata. Get only.
@@ -116,16 +115,11 @@ Class representing a barcode object.
 
       :type: `long`
 
-
    .. attribute:: NumBits
 
       The barcode's number of bits. Get only.
 
       :type: `int`
-
-
-
-
 .. _Barcode_BarcodeFormat:
 
 

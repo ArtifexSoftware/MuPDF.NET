@@ -58,9 +58,9 @@ Story
         or alternatively,
         the looping can handled for you using the :meth:`Story.Write` or :meth:`Story.WriteStabilized` methods.
         Which method you choose is largely a matter of taste.
-        
+
         * To work in the first of these styles, the following loop should be used:
-        
+
           1. Obtain a suitable device to write to;
              typically by requesting a new,
              empty page from a :ref:`DocumentWriter`.
@@ -107,8 +107,10 @@ Story
       :arg string userCss: CSS source code. If provided, must contain valid CSS specifications.
       :arg float em: the default text font size.
       :arg archive: an :ref:`Archive` from which to load resources for rendering. Currently supported resource types are images and text fonts. If omitted, the story will not try to look up any such data and may thus produce incomplete output.
-      
+
          .. note:: Instead of an actual archive, valid arguments for **creating** an :ref:`Archive` can also be provided -- in which case an archive will temporarily be constructed. So, instead of `story = new Story(archive: new Archive("myfolder"))`.
+
+      Example: :ref:`Use the archive with InsertHtmlBox <use-the-archive-with-inserthtmlbox>`.
 
    .. method:: Place(Rect where)
 
@@ -137,7 +139,6 @@ Story
       :arg Position arg: an optional :class:`Position` whose fields (for example :attr:`Position.PageNum`) are copied onto each record passed to ``function``.
       :arg Dictionary<string, object> args: optional extra fields merged onto each record for the second overload. Keys must be valid C# identifiers. The complete set of information is explained below.
 
-
    .. method:: Reset()
 
       Rewind the story's document to the beginning for starting over its output.
@@ -152,16 +153,16 @@ Story
         calling code to implement a loop that calls :meth:`Story.Place` and
         :meth:`Story.Draw` etc, at the expense of having to provide at least the
         ``rectfn`` callback.
-       
+
         :arg writer: a `DocumentWriter` or null.
         :arg rectfn: a callable taking ``(rectN: int, filled: Rect)`` and
             returning ``(mediabox, rect, ctm)``:
-            
+
             * mediabox: null or rect for new page.
             * rect: The next rect into which content should be placed.
             * ctm: null or a `Matrix`.
         :arg positionfn: null, or a callable taking `Action<Position>`:
-            
+
             * position:
                 A :class:`Position` with :attr:`Position.PageNum` set.
                 Typically called multiple times as we generate elements that
@@ -169,9 +170,8 @@ Story
         :arg pagefn:
             ``Action<int, Rect, DeviceWrapper, bool>`` or ``null``;
             called at start (`after=0`) and end (`after=1`) of each page.
-
    .. staticmethod:: WriteStabilized(DocumentWriter writer, ContentFunction contentfn, RectFunction rectfn, string userCss: null, float em: 12, Action<Position> positionfn: null, Action<int, Rect, DeviceWrapper, bool> pagefn: null, Archive archive: null, bool addHeaderIds: true)
-   
+
         Static method that does iterative layout of html content to a
         `DocumentWriter`.
 
@@ -210,19 +210,18 @@ Story
             don't already have an id. This can help automatic
             generation of tables of contents.
         :rtype: void
-       
+
    .. method:: WriteWithLinks(RectFunction rectfn, Action<Position> positionfn: null, Action<int, Rect, DeviceWrapper, bool> pagefn: null)
 
         Similar to :meth:`Story.Write` except that we don't have a `writer` arg
         and we return a PDF `Document` in which links have been created
         for each internal html link.
-
    .. staticmethod:: WriteStabilizedWithLinks(ContentFunction contentfn, RectFunction rectfn, string userCss: null, float em: 12, Action<Position> positionfn: null, Action<int, Rect, DeviceWrapper, bool> pagefn: null, Archive archive: null, bool addHeaderIds: true)
 
         Similar to :meth:`Story.WriteStabilized` except that we don't have a `writer`
         arg and instead return a PDF `Document` in which links have been
         created for each internal html link.
-    
+
    .. class:: Story.FitResult
     
         The result from :meth:`Story.Fit`, :meth:`Story.FitScale`, :meth:`Story.FitHeight`, or :meth:`Story.FitWidth`.
@@ -245,12 +244,12 @@ Story
    .. method:: Fit(Func<Rect, float, Rect> fn, Rect rect, float pmin: null, float pmax: null, float delta: 0.001, bool verbose: false)
 
         Finds optimal rect that contains the story `self`.
-        
+
         Returns a `Story.FitResult` instance.
-            
+
         On success, the last call to :meth:`Story.Place` will have been with the
         returned rectangle, so :meth:`Story.Draw` can be used directly.
-        
+
         :arg fn:
             A callable taking a floating point `parameter` and returning a
             `Rect()`. If the rect is empty, we assume the story will
@@ -332,8 +331,6 @@ Story
             Maximum error in returned width.
         :arg verbose:
             If true we output diagnostics.
-
-
 Element Positioning CallBack function
 --------------------------------------
 

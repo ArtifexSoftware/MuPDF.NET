@@ -10,6 +10,7 @@
     <readme>Description.md</readme>
     <projectUrl>https://github.com/ArtifexSoftware/MuPDF.NET</projectUrl>
     <description>A C# binding for MuPDF.</description>
+    <copyright>Artifex</copyright>
     <repository url="https://github.com/ArtifexSoftware/MuPDF.NET" />
     <dependencies>
       <group targetFramework="netstandard2.0">

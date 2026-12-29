@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-10-OutlineLinks
-==============================
+==============================================
+Build a table of contents and an internal link
+==============================================
 
 Build a table of contents (bookmarks) and an internal go-to link with :meth:`Document.SetToc` and :meth:`Page.InsertLink`.
 

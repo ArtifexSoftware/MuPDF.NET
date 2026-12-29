@@ -1,0 +1,10 @@
+afterInsert=2
+copyXrefEqual=True
+afterCopy=3
+fullXrefEqual=False
+afterFullCopy=4
+0 xref=4 text=Alpha
+1 xref=8 text=Beta
+2 xref=4 text=Alpha
+3 xref=11 text=Beta
+

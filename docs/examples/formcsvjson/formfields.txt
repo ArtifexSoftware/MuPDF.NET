@@ -1,0 +1,7 @@
+dictCount=7
+language=Python
+country=Japan
+email=ada@artifex.com
+jsonChars=942
+csvChars=360
+

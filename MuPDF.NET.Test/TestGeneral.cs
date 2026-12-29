@@ -7,6 +7,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Xunit;
 using MuPDF.NET;
 namespace MuPDF.NET.Test
@@ -2382,6 +2383,15 @@ namespace MuPDF.NET.Test
             }
             sb.Append('\'');
             return sb.ToString();
+        }
+
+        [Fact]
+        public void test_gen_id_doc()
+        {
+            string uid = Utils.MakeUniqueId();
+            Console.WriteLine();
+            Console.WriteLine($"uid={uid}");
+            Assert.Matches(new Regex("^[a-zA-Z0-9]{7}-[a-zA-Z0-9]+-[0-9]+$"), uid);
         }
 
         /// <summary>CRT file descriptors for <c>test_3081</c> (Python <c>os.open</c> / <c>os.close</c>).</summary>

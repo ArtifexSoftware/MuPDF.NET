@@ -7,7 +7,7 @@ LayerConfigUI
 ================
 
 
-One user-interface item from :meth:`Document.LayerUIConfigs` for optional content that a PDF viewer can show or hide.
+One user-interface item from :meth:`Document.GetLayerUiConfigItems` for optional content that a PDF viewer can show or hide.
 
 
 ================================================ =======================================================

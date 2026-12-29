@@ -135,13 +135,14 @@ namespace MuPDF.NET
             bool forceOcr = false,
             OcrPageFunction ocrFunction = null,
             string tableOutput = "markdown",
-            float? edgeThreshold = null)
+            float? edgeThreshold = null,
+            string invisibleText = null)
         {
             return LlmEngine.ToMarkdown(
                 doc, header, footer, pages, writeImages, embedImages, imagePath, imageFormat,
                 filename, forceText, pageChunks, pageSeparators, dpi, ocrDpi, pageWidth, pageHeight,
                 ignoreCode, showProgress, useOcr, ocrLanguage, forceOcr, ocrFunction, tableOutput,
-                edgeThreshold);
+                edgeThreshold, invisibleText);
         }
 
         /// <summary>Convert a supported document path to Markdown.</summary>
@@ -169,13 +170,14 @@ namespace MuPDF.NET
             bool forceOcr = false,
             OcrPageFunction ocrFunction = null,
             string tableOutput = "markdown",
-            float? edgeThreshold = null)
+            float? edgeThreshold = null,
+            string invisibleText = null)
         {
             return LlmEngine.ToMarkdown(
                 path, header, footer, pages, writeImages, embedImages, imagePath, imageFormat,
                 filename, forceText, pageChunks, pageSeparators, dpi, ocrDpi, pageWidth, pageHeight,
                 ignoreCode, showProgress, useOcr, ocrLanguage, forceOcr, ocrFunction, tableOutput,
-                edgeThreshold);
+                edgeThreshold, invisibleText);
         }
 
         /// <summary>Convert a document to layout JSON.</summary>

@@ -2244,5 +2244,65 @@ namespace MuPDF.NET.Test
             }
         }
 
+        [Fact]
+        public void test_5327()
+        {
+            using var document = new Document();
+            var page = document.NewPage(width: 300, height: 120);
+            float x0 = 40, x1 = 140, x2 = 260, y0 = 40, y1 = 70;
+            foreach (var (a, b) in new (Point, Point)[]
+            {
+                (new Point(x0, y0), new Point(x2, y0)),
+                (new Point(x0, y1), new Point(x2, y1)),
+                (new Point(x0, y0), new Point(x0, y1)),
+                (new Point(x1, y0), new Point(x1, y1)),
+                (new Point(x2, y0), new Point(x2, y1)),
+            })
+            {
+                page.DrawLine(a, b);
+            }
+
+            const float size = 10;
+            page.InsertText(new Point(60, 60), "Pillows", fontSize: size);
+            page.InsertText(new Point(200, 60), "600.000", fontSize: size);
+            float space = Utils.GetTextLength(" ", fontSize: size);
+            // 8 padding spaces; the last one starts 0.5 pt inside the '6'.
+            page.InsertText(new Point(200.5f - 7 * space, 60), new string(' ', 8), fontSize: size);
+
+            document.Save(Out("test_5327.pdf"));
+
+            var text = ((List<WordBlock>)page.GetText("words")).Select(w => w.word).ToList();
+            Console.WriteLine($"text=[{string.Join(", ", text.Select(t => $"'{t}'"))}]");
+
+            Exception e = null;
+            List<List<string?>> table = null;
+            try
+            {
+                table = page.FindTables()[0].Extract();
+            }
+            catch (Exception ee)
+            {
+                e = ee;
+            }
+
+            if (UseLayout() && Utils.LayoutPythonAvailable)
+            {
+                // Layout gating finds no tables on this padded-space grid.
+                Assert.True(e != null, "Did not receive expected exception from pymupdf (not lite).");
+            }
+            else
+            {
+                Assert.True(e == null, $"Received unexpected exception from pymupdf-lite: {e}");
+                Console.WriteLine($"table={PprintExtract(table)}");
+                Assert.Equal(new List<string> { "Pillows", "600.000" }, text);
+                AssertExtractRowsEqual(
+                    new List<List<string?>>
+                    {
+                        new() { "Pillows", "6 00.000" },
+                    },
+                    table);
+            }
+        }
+
     }
 }

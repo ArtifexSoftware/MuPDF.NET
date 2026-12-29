@@ -71,6 +71,34 @@ namespace MuPDF.NET
 
         public static string ANNOT_ID_STEM = "fitz";
 
+        static readonly string UniqueIdBase = CreateUniqueIdBase();
+
+        static string CreateUniqueIdBase()
+        {
+            const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            string ToStr(long n)
+            {
+                if (n == 0)
+                    return "";
+                var sb = new StringBuilder();
+                while (n > 0)
+                {
+                    long r = n % chars.Length;
+                    n /= chars.Length;
+                    sb.Insert(0, chars[(int)r]);
+                }
+                return sb.ToString();
+            }
+            long t = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            int rand;
+            lock (ANNOT_ID_STEM)
+                rand = new Random().Next(chars.Length * chars.Length * chars.Length);
+            return $"{ToStr(t)}-{ToStr(rand)}";
+        }
+
+        /// <summary>Short unique id for annot <c>/NM</c>, <c>fzImg-*</c>, and <c>fzFrm-*</c> names.</summary>
+        internal static string MakeUniqueId() => $"{UniqueIdBase}-{Tools.GenId()}";
+
         /// <summary>MuPDF.NET /: get or set annotation /NM name prefix.</summary>
         public static string SetAnnotStem(string stem = null)
         {
@@ -1122,74 +1150,291 @@ namespace MuPDF.NET
             TextPage textpage = null,
             float tolerance = 3)
         {
-            Rect clip = clipRect;
-            string LineText(Rect clipRect, List<(Rect wr, string text)> line)
+            const float epsilon = 1e-5f;
+            page.RemoveRotation();
+
+            int useFlags;
+            if (flags is int f && f >= 0)
+                useFlags = f | mupdf.mupdf.FZ_STEXT_PRESERVE_LIGATURES | mupdf.mupdf.FZ_STEXT_PRESERVE_WHITESPACE;
+            else
+                useFlags = mupdf.mupdf.FZ_STEXT_PRESERVE_LIGATURES
+                    | mupdf.mupdf.FZ_STEXT_PRESERVE_WHITESPACE
+                    | mupdf.mupdf.FZ_STEXT_ACCURATE_BBOXES;
+
+            TextPage tp = textpage;
+            bool ownTp = false;
+            if (tp == null)
             {
-                // Create the string of one text line.
-                line.Sort((a, b) => a.wr.X0.CompareTo(b.wr.X0));
-                var sb = new System.Text.StringBuilder();
-                float x1 = clipRect.X0;
-                foreach (var (r, t) in line)
-                {
-                    float width = (float)Math.Max(r.Width, 1e-6);
-                    int dist = Math.Max(
-                        (int)Math.Round((r.X0 - x1) / width * t.Length),
-                        (x1 == clipRect.X0 || r.X0 <= x1) ? 0 : 1);
-                    sb.Append(' ', dist);
-                    sb.Append(t);
-                    x1 = r.X1;
-                }
-                return sb.ToString();
+                tp = page.GetTextPage(useFlags, clipRect);
+                ownTp = true;
             }
 
-            // Extract words in correct sequence first.
-            var words = new List<(Rect wr, string text)>();
-            foreach (var w in page.GetTextWords(clip, flags, textpage, sort: true, tolerance: tolerance))
-                words.Add((new Rect(w.x0, w.y0, w.x1, w.y1), w.word));
-
-            if (words.Count == 0)
-                return "";
-
-            var totalbox = new Rect(words[0].wr);
-            foreach (var (wr, _) in words)
-                totalbox |= wr;
-
-            var lines = new List<(Rect lrect, string ltext)>();
-            var line = new List<(Rect wr, string text)> { words[0] };
-            var lrect = words[0].wr;
-
-            for (int i = 1; i < words.Count; i++)
+            try
             {
-                var (wr, text) = words[i];
-                if (Math.Abs(lrect.Y0 - wr.Y0) <= tolerance || Math.Abs(lrect.Y1 - wr.Y1) <= tolerance)
+                Rect clip = clipRect == null ? page.Rect : page.Rect & clipRect;
+
+                static float[] AsBox(object o)
                 {
-                    line.Add((wr, text));
-                    lrect |= wr;
+                    if (o is float[] a && a.Length >= 4)
+                        return a;
+                    if (o is Rect r)
+                        return new[] { r.X0, r.Y0, r.X1, r.Y1 };
+                    return new[] { 0f, 0f, 0f, 0f };
+                }
+
+                static bool BboxInClip(float[] bbox, Rect clipRect)
+                {
+                    float x0 = bbox[0], y0 = bbox[1], x1 = bbox[2], y1 = bbox[3];
+                    float itemArea = (x1 - x0) * (y1 - y0);
+                    if (itemArea == 0)
+                        return false;
+                    float ix0 = Math.Max(x0, clipRect.X0);
+                    float iy0 = Math.Max(y0, clipRect.Y0);
+                    float ix1 = Math.Min(x1, clipRect.X1);
+                    float iy1 = Math.Min(y1, clipRect.Y1);
+                    float inter = Math.Max(0, ix1 - ix0) * Math.Max(0, iy1 - iy0);
+                    return inter > 0.5f * itemArea;
+                }
+
+                static int FindLineY(List<int> values, int value)
+                {
+                    int i = values.BinarySearch(value);
+                    if (i < 0)
+                        i = ~i;
+                    if (i > 0 && (i == values.Count || values[i] > value))
+                        i--;
+                    if (i < 0)
+                        throw new InvalidOperationException($"Line for {value} not found");
+                    return values[i];
+                }
+
+                static List<int> CurateRows(HashSet<int> rows, float tol)
+                {
+                    var sorted = rows.OrderBy(y => y).ToList();
+                    if (sorted.Count == 0)
+                        return sorted;
+                    var nrows = new List<int> { sorted[0] };
+                    foreach (int y in sorted.Skip(1))
+                    {
+                        if (y >= nrows[nrows.Count - 1] + tol)
+                            nrows.Add(y);
+                    }
+                    return nrows;
+                }
+
+                static float Median(List<float> widths)
+                {
+                    widths.Sort();
+                    int n = widths.Count;
+                    if (n == 0)
+                        return 0;
+                    if ((n & 1) == 1)
+                        return widths[n / 2];
+                    return (widths[n / 2 - 1] + widths[n / 2]) / 2f;
+                }
+
+                var raw = tp.ExtractRawDict(sort: false);
+                var blocks = raw.TryGetValue("blocks", out var blocksObj)
+                    ? (List<Dictionary<string, object>>)blocksObj
+                    : new List<Dictionary<string, object>>();
+
+                var rowSet = new HashSet<int>();
+                float pageWidth = page.Rect.Width;
+                float pageHeight = page.Rect.Height;
+                float rowheight = pageHeight;
+                float left = pageWidth;
+                float right = 0;
+                var chars = new List<Dictionary<string, object>>();
+                var verticalLines = new List<Dictionary<string, object>>();
+
+                foreach (var block in blocks)
+                {
+                    int type = Convert.ToInt32(block.TryGetValue("type", out var t) ? t : 0, CultureInfo.InvariantCulture);
+                    if (type != 0)
+                        continue;
+                    if (!block.TryGetValue("lines", out var linesObj) || linesObj is not List<Dictionary<string, object>> lines)
+                        continue;
+                    foreach (var line in lines)
+                    {
+                        float[] dir = line.TryGetValue("dir", out var d) ? (d as float[] ?? new[] { 1f, 0f }) : new[] { 1f, 0f };
+                        float xDir = dir.Length > 0 ? dir[0] : 1;
+                        float yDir = dir.Length > 1 ? dir[1] : 0;
+                        if (xDir != 0 && yDir != 0)
+                            continue;
+                        if (xDir == 0)
+                        {
+                            verticalLines.Add(line);
+                            continue;
+                        }
+                        int rtl = xDir >= 0 ? 1 : -1;
+                        float[] lb = AsBox(line["bbox"]);
+                        int lineY = (int)Math.Round(lb[3]);
+                        rowSet.Add(lineY);
+                        rowheight = Math.Max(rowheight, Math.Abs(lb[3] - lb[1]));
+                        if (!line.TryGetValue("spans", out var spansObj) || spansObj is not List<Dictionary<string, object>> spans)
+                            continue;
+                        foreach (var span in spans)
+                        {
+                            float size = Convert.ToSingle(span.TryGetValue("size", out var sz) ? sz : 0, CultureInfo.InvariantCulture);
+                            if (size <= tolerance)
+                                continue;
+                            if (!span.TryGetValue("chars", out var charsObj) || charsObj is not List<Dictionary<string, object>> spanChars)
+                                continue;
+                            foreach (var c in spanChars)
+                            {
+                                float[] bbox = AsBox(c["bbox"]);
+                                if (!BboxInClip(bbox, clip))
+                                    continue;
+                                float x0 = bbox[0], x1 = bbox[2];
+                                float cwidth = Math.Abs(x1 - x0);
+                                string ch = c.TryGetValue("c", out var cv) ? cv?.ToString() ?? "" : "";
+                                if (ch.Length > 0 && !char.IsWhiteSpace(ch[0]))
+                                {
+                                    left = Math.Min(left, x0);
+                                    right = Math.Max(right, x1);
+                                }
+                                chars.Add(new Dictionary<string, object>
+                                {
+                                    ["ch"] = ch,
+                                    ["x"] = rtl > 0 ? x0 : x1,
+                                    ["y"] = lineY,
+                                    ["w"] = cwidth,
+                                    ["rtl"] = rtl,
+                                });
+                            }
+                        }
+                    }
+                }
+
+                if (chars.Count == 0 && verticalLines.Count == 0)
+                    return "";
+
+                var rows = CurateRows(rowSet, tolerance);
+                chars.Sort((a, b) =>
+                {
+                    int rtl = Convert.ToInt32(a["rtl"], CultureInfo.InvariantCulture);
+                    float ax = Convert.ToSingle(a["x"], CultureInfo.InvariantCulture) * rtl;
+                    float bx = Convert.ToSingle(b["x"], CultureInfo.InvariantCulture) * Convert.ToInt32(b["rtl"], CultureInfo.InvariantCulture);
+                    return ax.CompareTo(bx);
+                });
+
+                var lineChars = new Dictionary<int, List<Dictionary<string, object>>>();
+                foreach (var c in chars)
+                {
+                    int y = FindLineY(rows, Convert.ToInt32(c["y"], CultureInfo.InvariantCulture));
+                    if (!lineChars.TryGetValue(y, out var list))
+                    {
+                        list = new List<Dictionary<string, object>>();
+                        lineChars[y] = list;
+                    }
+                    list.Add(c);
+                }
+
+                var keys = lineChars.Keys.OrderBy(y => y).ToList();
+                float slot = right - left;
+                var minslots = new Dictionary<int, float>();
+                foreach (int y in keys)
+                {
+                    var lchars = lineChars[y];
+                    if (lchars.Count < 2)
+                    {
+                        minslots[y] = 1;
+                        continue;
+                    }
+                    var widths = lchars.Select(c => Convert.ToSingle(c["w"], CultureInfo.InvariantCulture)).ToList();
+                    float thisSlot = Median(widths);
+                    if (thisSlot < slot)
+                        slot = thisSlot;
+                    widths.Sort();
+                    minslots[y] = widths[0];
+                }
+
+                if (rows.Count > 0)
+                {
+                    rowheight = rowheight * (rows[rows.Count - 1] - rows[0]) / (rowheight * rows.Count) * 1.2f;
                 }
                 else
+                    rowheight = 0;
+                float rowpos = rows.Count > 0 ? rows[0] : 0;
+
+                string MakeTextline(float leftEdge, float slotW, float minslot, List<Dictionary<string, object>> lchars)
                 {
-                    lines.Add((lrect, LineText(totalbox, line)));
-                    line = new List<(Rect wr, string text)> { (wr, text) };
-                    lrect = wr;
+                    if (minslot <= epsilon)
+                        throw new InvalidOperationException($"program error: minslot too small = {minslot:g}");
+                    var text = new StringBuilder();
+                    string oldChar = "";
+                    float oldX1 = 0;
+                    float oldOx = 0;
+                    foreach (var c in lchars)
+                    {
+                        string ch = c["ch"]?.ToString() ?? "";
+                        float ox = Convert.ToSingle(c["x"], CultureInfo.InvariantCulture) - leftEdge;
+                        float cwidth = Convert.ToSingle(c["w"], CultureInfo.InvariantCulture);
+                        float x1 = ox + cwidth;
+                        if (oldChar == ch && ox - oldOx <= cwidth * 0.2f)
+                            continue;
+                        if (ch == " " && cwidth != 0 && (oldX1 - ox) / cwidth > 0.8f)
+                            continue;
+                        oldChar = ch;
+                        if (ox < oldX1 + minslot)
+                        {
+                            text.Append(ch);
+                            oldX1 = x1;
+                            oldOx = ox;
+                            continue;
+                        }
+                        if (ch == " ")
+                            continue;
+                        int delta = (int)(ox / slotW) - text.Length;
+                        if (ox > oldX1 && delta > 1)
+                            text.Append(' ', delta);
+                        text.Append(ch);
+                        oldX1 = x1;
+                        oldOx = ox;
+                    }
+                    return text.ToString().TrimEnd();
                 }
+
+                var textout = new StringBuilder();
+                foreach (int y in keys)
+                {
+                    while (rowpos < y)
+                    {
+                        textout.Append('\n');
+                        rowpos += rowheight;
+                    }
+                    textout.Append(MakeTextline(left, slot, minslots[y], lineChars[y]));
+                    textout.Append('\n');
+                    rowpos = y + rowheight;
+                }
+
+                foreach (var line in verticalLines)
+                {
+                    float[] lb = AsBox(line["bbox"]);
+                    if (!BboxInClip(lb, clip))
+                        continue;
+                    var vclip = new Rect(lb[0], lb[1], lb[2], lb[3]);
+                    var words = tp.ExtractWordTuples();
+                    var parts = new List<string>();
+                    foreach (var w in words)
+                    {
+                        if (BboxInClip(new[] { w.x0, w.y0, w.x1, w.y1 }, vclip))
+                            parts.Add(w.word);
+                    }
+                    if (parts.Count > 0)
+                    {
+                        textout.Append(string.Join(" ", parts));
+                        textout.Append('\n');
+                    }
+                }
+
+                return textout.ToString();
             }
-
-            lines.Add((lrect, LineText(totalbox, line)));
-            lines.Sort((a, b) => a.lrect.Y1.CompareTo(b.lrect.Y1));
-
-            var result = new System.Text.StringBuilder(lines[0].ltext);
-            float y1 = lines[0].lrect.Y1;
-            for (int i = 1; i < lines.Count; i++)
+            finally
             {
-                var (lrect2, ltext) = lines[i];
-                float height = (float)Math.Max(lrect2.Height, 1e-6);
-                int distance = Math.Min((int)Math.Round((lrect2.Y0 - y1) / height), 5);
-                result.Append('\n', distance + 1);
-                result.Append(ltext);
-                y1 = lrect2.Y1;
+                if (ownTp)
+                    tp.Dispose();
             }
-
-            return result.ToString();
         }
 
         /// <summary>

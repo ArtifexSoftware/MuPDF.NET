@@ -1,0 +1,36 @@
+pageCount=1
+layoutEnabled=True
+chunkCount=4
+c0 tokens=6 pages=1-1
+c1 tokens=5 pages=1-1
+c2 tokens=63 pages=1-1
+c3 tokens=63 pages=1-1
+summary=ChunkedDocument(chunks=4, tables=1, figures=0, sections=4)
+count=4
+diagChunks=4
+maxTokens=400
+minTokens=120
+tables=1
+figures=0
+sections=4
+elements=16
+table=t0 page=1 tokens=32
+section=s0 level=1 title=North Pier bulletin
+section=s1 level=2 title=Wharf checklist
+section=s2 level=2 title=Spare list
+section=s3 level=2 title=Berth schedule
+hier=s0 level=1 title=North Pier bulletin
+hier=s1 level=2 title=Wharf checklist
+hier=s2 level=2 title=Spare list
+hier=s3 level=2 title=Berth schedule
+getC0=c0
+getT0=t0
+getMissing=True
+reassemblyParams=breakpoint_threshold,max_tokens,merge_small_chunks,min_tokens,respect_section_starts,table_mode
+reassembledCount=4
+reassembled=ChunkedDocument(chunks=4, tables=1, figures=0, sections=4)
+dictCount=4
+dict0Keys=content_hash,id,metadata,text
+dict0Id=c0
+jsonHasId=True
+
