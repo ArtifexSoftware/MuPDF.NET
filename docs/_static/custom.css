@@ -146,6 +146,11 @@ button.cta a {
     padding: 0;
 }
 
+.sidebar-scroll {
+    overflow-anchor: none !important;
+    scroll-behavior: auto !important;
+}
+
 
 .sidebar-search-container.top {
     /*position:sticky;
@@ -333,4 +338,39 @@ html[data-theme="dark"] {
     #feedbackArea .close-btn {
         color: #fff;
     }
+}
+
+/* Collapsed dump for long example results */
+details.example-result {
+    border: 1px solid var(--color-background-border, #c8c8c8);
+    border-radius: 6px;
+    padding: 0.35rem 0.85rem 0.5rem;
+    margin: 0.75rem 0 1.25rem;
+    background: var(--color-background-secondary, transparent);
+}
+
+details.example-result > summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    padding: 0.35rem 0;
+}
+
+details.example-result > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.example-result > summary::before {
+    content: "▸ ";
+    display: inline-block;
+    width: 1em;
+}
+
+details.example-result[open] > summary::before {
+    content: "▾ ";
+}
+
+details.example-result[open] > summary {
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-background-border, #c8c8c8);
 }

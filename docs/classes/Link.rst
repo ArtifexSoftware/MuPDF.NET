@@ -56,11 +56,9 @@ There is a parent-child relationship between a link and its page. If the page ob
 
       Set the PDF `/F` property of the link annotation. See :meth:`Annot.SetFlags` for details. If not a PDF, this method is a no-op.
 
-
    .. attribute:: Flags
 
       Return the link annotation flags, an integer (see :attr:`Annot.Flags` for details). Zero if not a PDF.
-
 
    .. attribute:: Color
 
@@ -96,7 +94,7 @@ There is a parent-child relationship between a link and its page. If the page ob
 
       A string specifying the link target. The meaning of this property should
       be evaluated in conjunction with property `IsExternal`:
-      
+
       *
         `IsExternal` is true: `uri` points to some target outside the current
         PDF, which may be an internet resource (`uri` starts with ``http://`` or

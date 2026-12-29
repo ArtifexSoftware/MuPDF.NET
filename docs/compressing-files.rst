@@ -12,7 +12,7 @@ MuPDF.NET & Compression
 
 There are various ways to reduce the size of a PDF file and a variety of options for doing so with the :meth:`Document.Save()` method parameters.
 
-By using the `mupdf_explored <https://mupdf.readthedocs.io/en/1.28.2/cookbook/mupdf-explored.html>`_ PDF as a control file let's look at the effect of various save-time parameters on the file size of a PDF document.
+By using the `mupdf_explored <https://mupdf.readthedocs.io/en/1.28.7/cookbook/mupdf-explored.html>`_ PDF as a control file let's look at the effect of various save-time parameters on the file size of a PDF document.
 
 The original file is 1.8 MB in size. Let's see what happens when we save it with various optional parameters defined.
 
@@ -248,7 +248,7 @@ See also
 
 
 
-.. [1] If you've used Brotli to compress your PDFs and found that they don't work in your favorite viewer, please try `MUPDF GL <https://mupdf.readthedocs.io/en/1.28.2/tools/mupdf-gl.html>`_. If you still find a problem viewing the file then please file an issue on our `Github tracker <https://github.com/ArtifexSoftware/MuPDF.NET/issues>`_.
+.. [1] If you've used Brotli to compress your PDFs and found that they don't work in your favorite viewer, please try `MUPDF GL <https://mupdf.readthedocs.io/en/1.28.7/tools/mupdf-gl.html>`_. If you still find a problem viewing the file then please file an issue on our `Github tracker <https://github.com/ArtifexSoftware/MuPDF.NET/issues>`_.
 
 
 .. include:: footer.rst

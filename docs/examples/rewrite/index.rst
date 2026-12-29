@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-20-RewriteImages
+Downsample / recompress images
 ==============================
 
 Downsample and recompress images in a PDF with :meth:`Document.RewriteImages`.

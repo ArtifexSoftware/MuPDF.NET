@@ -68,7 +68,7 @@ Outline
 
       A string specifying the link target. The meaning of this property should
       be evaluated in conjunction with property `IsExternal`:
-      
+
       *
         `IsExternal` is true: `Uri` points to some target outside the current
         PDF, which may be an internet resource (`Uri` starts with ``http://`` or

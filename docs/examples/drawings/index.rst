@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-22-GetDrawings
+Extract vector drawings
 ==============================
 
 Draw vector shapes, then extract path info with :meth:`Page.GetDrawings`.

@@ -57,18 +57,22 @@ Layout analysis switch for Markdown, JSON, text extract, and chunks. Same namesp
 
          using MuPDF.NET;
 
+         MuPDF4LLM.SetLayout(true);
          if (!MuPDF4LLM.LayoutAvailable)
          {
              Console.WriteLine("LAYOUT_UNAVAILABLE");
+             Console.WriteLine("Install: dotnet msbuild -t:MuPDFNetSetupLayoutPython");
+             Console.WriteLine("Check:   dotnet msbuild -t:MuPDFNetVerifyLayoutPython");
          }
          else
          {
-             MuPDF4LLM.SetLayout(true);
              Document doc = Document.Open("input.pdf");
              string json = doc.ToJson(showProgress: false, useOcr: false);
              Console.WriteLine($"layoutEnabled={MuPDF4LLM.LayoutEnabled}");
              Console.WriteLine(json);
          }
+
+              Example: :doc:`Convert a PDF to Markdown </examples/markdown/index>`.
 
   .. attribute:: LayoutEnabled
 
@@ -100,6 +104,8 @@ Layout analysis switch for Markdown, JSON, text extract, and chunks. Same namesp
          else
              Console.WriteLine($"layoutAvailable={MuPDF4LLM.LayoutAvailable}");
 
+     Example: :ref:`Print whether RapidOCR, Tesseract tessdata, and the layout worker are available <print-whether-rapidocr-tesseract-tessdata-and-the-layout-worker-are-available>`.
+
   .. method:: SetLayoutProvider(Func<Page, object> provider)
 
      Register the callback that supplies page layout boxes, or ``null`` to clear it. Same namespace as :class:`Document`: ``using MuPDF.NET;`` is enough. :meth:`SetLayout` (``true``) registers a provider when the layout worker is available. Most applications do not call this directly.
@@ -113,9 +119,6 @@ Layout analysis switch for Markdown, JSON, text extract, and chunks. Same namesp
          MuPDF4LLM.SetLayoutProvider(null);
          Console.WriteLine($"layoutAvailable={MuPDF4LLM.LayoutAvailable}");
 
-
-
-See :doc:`32-ToMarkdown </examples/markdown/index>` (classic extract), :doc:`33-ToJsonLayout </examples/json/index>`, :doc:`34-ToText </examples/totext/index>`, :doc:`35-ToChunks </examples/chunks/index>` and :doc:`36-Ocr </examples/ocr/index>`.
-
+Example: :doc:`Convert a PDF to Markdown </examples/markdown/index>` (classic extract), :doc:`Convert a PDF to layout JSON </examples/json/index>`, :doc:`Convert a PDF to plain text </examples/totext/index>`, :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`, :doc:`OCR an image-only scan </examples/ocrscan/index>`.
 
 .. include:: ../footer.rst

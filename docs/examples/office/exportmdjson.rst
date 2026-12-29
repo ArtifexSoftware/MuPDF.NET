@@ -1,16 +1,16 @@
 .. include:: ../../header.rst
 
-==============================
-04-ExportToMarkdownJson
-==============================
+==============================================
+Export an Office document to Markdown and JSON
+==============================================
 
 Export an Office document to Markdown and JSON with ``MuPDFOffice.ToMarkdown`` and ``MuPDFOffice.ToJson``.
 
 GitHub: `04-ExportToMarkdownJson <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/main/MuPDF.NET.Office/04-ExportToMarkdownJson>`_ in `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_.
 
-``pier-yard.docx`` is the same one-page North Pier yard board as :doc:`03-ExportToPdf </examples/office/exportpdf>` (heading, mark image, status shapes, berth table). Call :meth:`MuPDFOffice.Unlock` first so the Office document handler is registered. Empty / unset ``MUPDF_OFFICE_KEY`` is restricted mode (first 3 pages). The sample never prints the key. ``fontPathAuto`` is ``true``. When the output path is set, ``ToMarkdown`` and ``ToJson`` write the file and return ``null``. ``ToMarkdown`` turns the berth grid into a Markdown table. Full JSON embeds OS font names and glyph metrics, so the listing is page size, block counts, and text only (layout ``box`` and vector ``path`` blocks are counted, not dumped). The listing is UTF-8 without a BOM.
+``pier-yard.docx`` is the same one-page North Pier yard board as :doc:`Export an Office document to PDF </examples/office/exportpdf>` (heading, mark image, status shapes, berth table). Call :meth:`MuPDFOffice.Unlock` first so the Office document handler is registered. Empty / unset ``MUPDF_OFFICE_KEY`` is restricted mode (first 3 pages). The sample never prints the key. ``fontPathAuto`` is ``true``. When the output path is set, ``ToMarkdown`` and ``ToJson`` write the file and return ``null``. ``ToMarkdown`` turns the berth grid into a Markdown table. Full JSON embeds OS font names and glyph metrics, so the listing is page size, block counts, and text only (layout ``box`` and vector ``path`` blocks are counted, not dumped). The listing is UTF-8 without a BOM.
 
-This is the Office export API, not :meth:`Document.ToMarkdown` / :meth:`Document.ToJson`. To **export the same DOCX to PDF**, see :doc:`03-ExportToPdf </examples/office/exportpdf>`. To **convert a PDF to Markdown**, see :doc:`32-ToMarkdown </examples/markdown/index>`. For **layout JSON from a PDF**, see :doc:`33-ToJsonLayout </examples/json/index>`.
+This is the Office export API, not :meth:`Document.ToMarkdown` / :meth:`Document.ToJson`. To **export the same DOCX to PDF**, see :doc:`Export an Office document to PDF </examples/office/exportpdf>`. To **convert a PDF to Markdown**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`. For **layout JSON from a PDF**, see :doc:`Convert a PDF to layout JSON </examples/json/index>`.
 
 .. code-block:: cs
 
@@ -139,8 +139,17 @@ Markdown written to ``pier-yard.md``:
 
 JSON summary (not the full file):
 
+.. raw:: html
+
+   <details class="example-result">
+   <summary>Show result</summary>
+
 .. literalinclude:: json-summary.txt
    :language: text
+
+.. raw:: html
+
+   </details>
 
 
 .. include:: ../../footer.rst

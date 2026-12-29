@@ -175,7 +175,6 @@ Several draw methods can be executed in a row and each one of them will contribu
          .. image:: ../images/img-drawCurve.png
             :align: center
 
-
    .. index::
       pair: fullSector; DrawSector
 
@@ -197,7 +196,6 @@ Several draw methods can be executed in a row and each one of them will contribu
          .. image:: ../images/img-drawSector1.*
 
          .. image:: ../images/img-drawSector2.*
-
 
    .. method:: DrawRect(Rect rect, float radius: 0)
 
@@ -238,13 +236,13 @@ Several draw methods can be executed in a row and each one of them will contribu
    .. method:: Finish(float[] color: null, float[] fill: null, float width: 1, int lineCap: 0, int lineJoin: 0, string dashes: null, bool closePath: true, bool evenOdd: false, float strokeOpacity: 1, float fillOpacity: 1, string blendMode: null, int oc: 0, Point morphFix: null, Matrix morphMat: null)
 
       Finish a set of Draw methods by applying :ref:`CommonParams` to all of them.
-      
+
       It has **no effect on** :meth:`Shape.InsertText` and :meth:`Shape.InsertTextbox`.
 
       The method also supports **morphing the compound drawing** using :ref:`Point` *morphFix* and :ref:`Matrix` *morphMat*.
 
       :arg Point morphFix: fixed point for morphing. Together with *morphMat*, morph the compound drawing around this point. Default is no morphing (*null*).
-      :arg Matrix morphMat: morph matrix applied around *morphFix*. The matrix can contain any values in its first 4 components, *matrix.e == matrix.f == 0* must be true. This means that any combination of scaling, shearing, rotating, flipping, etc. is possible, but translations are not.
+      :arg Matrix morphMat: morph matrix applied around *morphFix*. The matrix can contain any values in its first 4 components, *matrix.E == matrix.F == 0* must be true. This means that any combination of scaling, shearing, rotating, flipping, etc. is possible, but translations are not.
       :arg string blendMode: optional PDF blend mode name. Default is *null*.
 
       :arg float strokeOpacity: set transparency for stroke colors. Value < 0 or > 1 will be ignored. Default is 1 (intransparent).
@@ -337,7 +335,7 @@ Several draw methods can be executed in a row and each one of them will contribu
       :arg int expandTabs: controls handling of tab characters ``\t`` using the spaces of `expandTabs` method **per each line**.
 
       :arg float strokeOpacity: set transparency for stroke colors. Negative values and values > 1 will be ignored. Default is 1 (intransparent).
-      
+
       :arg float fillOpacity: set transparency for fill colors. Default is 1 (intransparent). Use this value to control transparency of the text color. Stroke opacity **only** affects the border line of characters.
 
       :arg int rotate: requests text to be rotated in the rectangle. This value must be a multiple of 90 degrees. Default is 0 (no rotation). Effectively, the four values `0`, `90`, `180` and `270` (= `-90`) are processed, each causing the text to start in a different rectangle corner. Bottom-left is `90`, bottom-right is `180`, and `-90 / 270` is top-right. See the example how text is filled in a rectangle. This argument takes precedence over morphing. See the second example, which shows text first rotated left by `90` degrees and then the whole rectangle rotated clockwise around is lower left corner.
@@ -356,22 +354,20 @@ Several draw methods can be executed in a row and each one of them will contribu
 
       For a description of the other parameters see :ref:`CommonParams`.
 
-
    .. index::
       pair: overlay; commit
 
    .. method:: Commit(bool overlay: true)
 
       Update the page's :data:`contents` with the accumulated drawings, followed by any text insertions. If text overlaps drawings, it will be written on top of the drawings.
-      
+
       .. warning:: **Do not forget to execute this method:**
-      
+
             If a shape is **not committed, it will be ignored and the page will not be changed!**
 
       The method will reset attributes :attr:`Shape.Rect`, :attr:`LastPoint`, :attr:`DrawCont`, :attr:`TextCont` and :attr:`TotalCont`. Afterwards, the shape object can be reused for the **same page**.
 
       :arg bool overlay: determine whether to put content in foreground (default) or background. Relevant only, if the page already has a non-empty :data:`contents` object.
-
    **---------- Attributes ----------**
 
    .. attribute:: Doc
@@ -436,7 +432,6 @@ Several draw methods can be executed in a row and each one of them will contribu
       For reference only: the current point of the drawing path. It is *null* at *Shape* creation and after each :meth:`Shape.Finish` and :meth:`Shape.Commit`.
 
       :type: :ref:`Point`
-
 Usage
 ------
 A drawing object is constructed by *shape = page.NewShape()*. After this, as many draw, finish and text insertions methods as required may follow. Each sequence of draws must be finished before the drawing is committed. The overall coding pattern looks like this::
@@ -600,7 +595,7 @@ Common Parameters
 
 **MorphFix / MorphMat** (*Point* / *Matrix*)
 
-  Causes "morphing" of either a shape, created by Draw methods such as :meth:`Shape.DrawLine` and :meth:`Shape.DrawRect`, or the text inserted by :meth:`Shape.InsertTextbox` / :meth:`Shape.InsertText`. Pass *morphFix* (:ref:`Point`) and *morphMat* (:ref:`Matrix`). The matrix can be anything except translations, i.e. *matrix.e == matrix.f == 0* must be true. The point is used as a fixed point for the matrix operation. For example, if *matrix* is a rotation or scaling, then *point* is its center. Similarly, if *matrix* is a left-right or up-down flip, then the mirroring axis will be the vertical, respectively horizontal line going through *point*, etc.
+  Causes "morphing" of either a shape, created by Draw methods such as :meth:`Shape.DrawLine` and :meth:`Shape.DrawRect`, or the text inserted by :meth:`Shape.InsertTextbox` / :meth:`Shape.InsertText`. Pass *morphFix* (:ref:`Point`) and *morphMat* (:ref:`Matrix`). The matrix can be anything except translations, i.e. *matrix.E == matrix.F == 0* must be true. The point is used as a fixed point for the matrix operation. For example, if *matrix* is a rotation or scaling, then *point* is its center. Similarly, if *matrix* is a left-right or up-down flip, then the mirroring axis will be the vertical, respectively horizontal line going through *point*, etc.
 
   .. note:: Several methods contain checks whether the to be inserted items will actually fit into the page (like :meth:`Shape.InsertText`, or :meth:`Shape.DrawRect`). For the result of a morphing operation there is however no such guarantee: this is entirely the programmer's responsibility.
 

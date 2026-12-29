@@ -59,7 +59,6 @@ The `ImageFilterPipeline` class provide a Helper that lets callers compose and r
         .. note::
             Null filters are automatically excluded during the removal process.
 
-
     .. method:: AddFilter(ImageProcessingFilterType type, IImageProcessingFilterOptions options = null, bool replaceExisting = false)
 
         Adds a filter to the pipeline.
@@ -123,11 +122,14 @@ The `ImageFilterPipeline` class provide a Helper that lets callers compose and r
         Adds a median filter to the pipeline.
 
         :param blockSize: Size of the median filter kernel. Must be positive.
+
         :type blockSize: int
         :param replaceExisting: If true, removes all existing median filters before adding. Default is false.
         :type replaceExisting: bool
         :raises ArgumentOutOfRangeException: Thrown when blockSize is not positive.
         :rtype: void
+
+        Example: :doc:`Denoise a pixmap (median filter) </examples/filters/index>`.
 
     .. method:: AddGamma(double gamma, bool replaceExisting = true)
 
@@ -178,8 +180,6 @@ The `ImageFilterPipeline` class provide a Helper that lets callers compose and r
         :type replaceExisting: bool
         :raises ArgumentOutOfRangeException: Thrown when scaleFactor is not greater than zero.
         :rtype: void
-
-
 
     .. method:: AddScaleFit(int maxDimension, SKFilterQuality quality = SKFilterQuality.High, bool replaceExisting = true)
 

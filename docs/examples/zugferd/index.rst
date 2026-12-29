@@ -1,7 +1,7 @@
 ﻿.. include:: ../../header.rst
 
 ==============================
-18-ZugferdEmbedded
+Embed Factur-X / ZUGFeRD XML
 ==============================
 
 Embed Factur-X / ZUGFeRD XML into an invoice PDF with :meth:`Document.AddEmbeddedFile`.

@@ -56,6 +56,8 @@ Install via Nuget with:
 
     dotnet add package MuPDF.NET.Office
 
+Package **2.3.0** requires **MuPDF.NET 4.3.0** or later (native MuPDF **1.28.7**).
+
 Loading an **Office** document
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

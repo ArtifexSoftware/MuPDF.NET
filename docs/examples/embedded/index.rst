@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-13-EmbeddedFiles
+Attach a file to a PDF
 ==============================
 
 Attach a file to a PDF and list embedded attachments with :meth:`Document.AddEmbeddedFile` (also AddEmbfile) and :meth:`Document.GetEmbfileNames` (also GetEmbeddedFileNames).
@@ -10,7 +10,7 @@ GitHub: `13-EmbeddedFiles <https://github.com/ArtifexSoftware/MuPDF.NET.Examples
 
 ``Blank.pdf`` is the host document. ``note.txt`` is a 42-byte payload. ``AddEmbeddedFile`` stores the bytes in the PDF EmbeddedFiles name tree. The listing is name, filename, size, and SHA-256 of the extracted bytes.
 
-To **attach a file as a page annotation** (paperclip) instead, see :doc:`30-FileAnnot </examples/fileannot/index>`.
+To **attach a file as a page annotation** (paperclip) instead, see :doc:`Attach a file as a page annotation </examples/attachfile/index>`. To **remove** embedded files along with metadata and links, see :doc:`Scrub sensitive data from a PDF </examples/scrub/index>`.
 
 .. code-block:: cs
 

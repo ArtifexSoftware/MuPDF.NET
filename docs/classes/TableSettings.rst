@@ -155,5 +155,4 @@ Strategy selects the line grid. It does **not** turn layout analysis off. For li
 
      :type: Dictionary<string, object>
 
-
 .. include:: ../footer.rst

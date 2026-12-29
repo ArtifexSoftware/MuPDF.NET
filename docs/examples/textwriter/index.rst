@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-15-TextWriter
+Write text onto a page
 ==============================
 
 Write text onto a new page with :class:`TextWriter` and :class:`Font`.

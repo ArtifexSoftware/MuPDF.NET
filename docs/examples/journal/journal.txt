@@ -1,0 +1,7 @@
+enabled=True
+afterInsert step=1 steps=1 undo=True redo=False pages=1 text=Hello
+opName=insert-hello
+journalBytes=246
+afterUndo step=0 steps=1 undo=False redo=True pages=0 text=
+afterRedo step=1 steps=1 undo=True redo=False pages=1 text=Hello
+

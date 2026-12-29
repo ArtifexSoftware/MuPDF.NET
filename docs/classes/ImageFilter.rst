@@ -38,8 +38,6 @@ The `ImageFilter` class provides methods to work with image filters applied a PD
 
       Instantiation method.
 
-
-
     .. method:: AutoDeskew(ref SKBitmap image, double minAngle = DeskewFilterOptions.DEFAULT_TILT_CORRECTION_ANGLE_THRESHOLD)
 
         Automatically detects and corrects image skew (rotation) using projection-based analysis.
@@ -115,7 +113,6 @@ The `ImageFilter` class provides methods to work with image filters applied a PD
         :raises ArgumentNullException: Thrown when image is null.
         :rtype: void
 
-
     .. method:: ApplyMedian(ref SKBitmap image, int kernelSize = 3)
 
         Applies median filter to reduce noise in the image.
@@ -189,8 +186,6 @@ The `ImageFilter` class provides methods to work with image filters applied a PD
         :raises ArgumentNullException: Thrown when image is null.
         :rtype: void
 
-
-
     .. method:: ScaleImage(ref SKBitmap image, double scaleFactor, SKFilterQuality quality = SKFilterQuality.High)
 
         Scales the image by the specified factor while maintaining aspect ratio.
@@ -228,7 +223,6 @@ The `ImageFilter` class provides methods to work with image filters applied a PD
         .. note::
             The image is scaled proportionally to fit within a square of maxDimension × maxDimension pixels.
             If the image is already smaller than this size, it remains unchanged.
-            
 
     .. function:: ApplyFilters(ref SKBitmap image, IEnumerable<PreprocessingFilter> filters)
 
@@ -260,8 +254,6 @@ The `ImageFilter` class provides methods to work with image filters applied a PD
         - **Scale**: Scales image by a specified factor: ``ImageProcessingFilterType.Scale``
         - **Fit**: Scales image to fit within maximum dimensions: ``ImageProcessingFilterType.Fit`` 
 
-
-
     .. method:: EnsureColorType(ref SKBitmap bitmap, SKColorType colorType, SKAlphaType? alphaType = null)
 
         Ensures the bitmap has the specified color type and alpha type.
@@ -278,6 +270,5 @@ The `ImageFilter` class provides methods to work with image filters applied a PD
         .. note::
             If the bitmap already has the specified color type and alpha type, no conversion is performed.
             When conversion occurs, the original bitmap is disposed and replaced with the converted version.
-            
-    
+
 .. include:: ../footer.rst

@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-09-InsertImage
+Place a new image on a page
 ==============================
 
 Create a page and insert a PNG into a rectangle with :meth:`Page.InsertImage`.

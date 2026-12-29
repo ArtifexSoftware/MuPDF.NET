@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-26-Watermark
+Stamp an image on every page
 ==============================
 
 Insert a stamp image as a watermark on every page with :meth:`Page.InsertImage`.
@@ -10,7 +10,7 @@ GitHub: `26-Watermark <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tre
 
 ``watermark.pdf`` is a two-page host. ``watermark.png`` is a transparent DRAFT stamp. The method inserts the PNG once (``overlay: "true"`` puts it in front of the page content), then reuses that image :data:`xref` on every later page so the PDF stores the raster only once.
 
-To **place a new image** without repeating it as a watermark, see :doc:`09-InsertImage </examples/insert/index>`.
+To **place a new image** without repeating it as a watermark, see :doc:`Place a new image on a page </examples/insert/index>`.
 
 .. code-block:: cs
 

@@ -26,6 +26,8 @@ Welcome to |MuPDF.NET|
 
 |MuPDF.NET| is hosted on `GitHub <https://github.com/ArtifexSoftware/MuPDF.NET>`_ and is registered on `NuGet <https://www.nuget.org/packages/MuPDF.NET/>`_.
 
+This documentation is for **MuPDF.NET 4.3.0** (native MuPDF **1.28.7**, aligned with PyMuPDF **2.3**).
+
 
 
 Developer documentation to help you get started

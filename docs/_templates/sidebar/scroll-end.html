@@ -1,0 +1,17 @@
+</div>
+<script>
+(function () {
+  var KEY = "mupdfnet-docs-sidebar-scroll";
+  var el = document.querySelector(".sidebar-scroll");
+  if (!el) return;
+  el.style.scrollBehavior = "auto";
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved === null) return;
+    var top = parseInt(saved, 10);
+    if (!isNaN(top)) {
+      el.scrollTo({ top: top, behavior: "instant" });
+    }
+  } catch (e) {}
+})();
+</script>

@@ -43,6 +43,7 @@ Point
      :arg float y: y coordinate of the point
 
    .. method:: DistanceTo(Point x, string unit)
+
    .. method:: DistanceTo(Rect x, string unit)
 
       Calculate the distance to *x*, which may be :data:`Point` or :data:`Rect`. The distance is given in units of either pixels (default), inches, centimeters or millimeters.
@@ -91,6 +92,5 @@ Point
       The y coordinate
 
       :type: float
-
 
 .. include:: ../footer.rst

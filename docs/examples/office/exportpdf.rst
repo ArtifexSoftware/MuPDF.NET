@@ -1,8 +1,8 @@
 .. include:: ../../header.rst
 
-==============================
-03-ExportToPdf
-==============================
+================================
+Export an Office document to PDF
+================================
 
 Export an Office document to PDF with ``MuPDFOffice.ToPdf``.
 
@@ -10,7 +10,7 @@ GitHub: `03-ExportToPdf <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/t
 
 ``pier-yard.docx`` is a one-page North Pier yard board: a heading, an embedded mark image, status shapes (circle, rounded rectangle, rectangle), and a three-row berth table. Call :meth:`MuPDFOffice.Unlock` first so the Office document handler is registered. Empty / unset ``MUPDF_OFFICE_KEY`` is restricted mode (first 3 pages). The sample never prints the key. ``fontPathAuto`` is ``true``. When ``outputPath`` is set, ``ToPdf`` writes the PDF and returns ``null``. PDF bytes embed OS fonts, so the listing is page count and collapsed per-page text, not a byte hash. The listing is UTF-8 without a BOM.
 
-To **open DOCX and HWPX without exporting**, see :doc:`02-OpenHwpxDocx </examples/office/openhwpx>`.
+To **open DOCX and HWPX without exporting**, see :doc:`Open DOCX and HWPX </examples/office/openhwpx>`.
 
 .. code-block:: cs
 

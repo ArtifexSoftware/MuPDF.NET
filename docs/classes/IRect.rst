@@ -54,7 +54,6 @@ IRect
 
       The other parameters mean integer coordinates.
 
-
    .. method:: GetArea([unit])
 
       Calculates the area of the rectangle and, with no parameter, equals `abs(IRect)`. Like an empty rectangle, the area of an infinite rectangle is also zero.
@@ -91,13 +90,12 @@ IRect
       Compute the matrix which transforms this rectangle to a given one. See :meth:`Rect.ToRect`.
 
       :arg Rect rect: the target rectangle. Must not be empty or infinite.
-      
+
       :rtype: :ref:`Matrix`
       :returns: a matrix `mat` such that `self * mat = rect`. Can for example be used to transform between the page and the pixmap coordinates.
 
-
    .. method:: Morph(Point p, Matrix m)
-      
+
       Return a new quad after applying a matrix to it using a fixed point.
 
       :arg Point p: the fixed point.
@@ -105,7 +103,7 @@ IRect
       :returns: a new :ref:`Quad`. This a wrapper of the same-named quad method. If infinite, the infinite quad is returned.
 
    .. method:: Norm()
-      
+
       Return the Euclidean norm of the rectangle treated as a vector of four numbers.
 
    .. method:: Normalize()
@@ -195,7 +193,6 @@ IRect
       *true* if rectangle is empty, `false` otherwise.
 
       :type: bool
-
 
 .. include:: ../footer.rst
 

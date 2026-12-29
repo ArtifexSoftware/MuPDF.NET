@@ -36,7 +36,7 @@ Setting Up the Environment
 
       .. code-block:: shell
 
-        dotnet add package MuPDF.NET --version 2.1.1
+        dotnet add package MuPDF.NET --version 4.3.0
 
 
       To make available to your application code, use it with:

@@ -62,6 +62,8 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
        A *ChunkedDocument* created this way cannot be re-chunked with :meth:`ChunkedDocument.ReassembleChunks`, because it does not hold the sentence data the chunker needs.
 
+    Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
+
   .. method:: Get(string id, object defaultValue: null, bool throwIfMissing: true)
 
     Looks up any item by its ID. IDs have these forms:
@@ -84,6 +86,8 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
         var table = (TableChunk)chunks.Get("t0");
         var element = (ChunkElement)chunks.Get("p1.b3", throwIfMissing: false);
 
+    Example: :ref:`Look up a chunk or table by Get <look-up-a-chunk-or-table-by-get>`.
+
   .. method:: ReassembleChunks(int? maxTokens: null, int? minTokens: null, double? breakpointThreshold: null, string tableMode: null, bool? mergeSmallChunks: null, bool? respectSectionStarts: null)
 
     Builds a new *ChunkedDocument* with different chunking settings, reusing the already parsed document. This is much faster than calling :meth:`Document.ToChunks` again. Parameters left as `null` keep their current value from :attr:`Params`. See :meth:`Document.ToChunks` for what each parameter does.
@@ -101,6 +105,8 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
         ChunkedDocument smaller = chunks.ReassembleChunks(maxTokens: 200);
 
+    Example: :ref:`ReassembleChunks with a smaller token budget <reassemblechunks-with-a-smaller-token-budget>`.
+
   .. method:: ToDicts(bool includeTagged: true)
 
     Returns the chunks as a list of dictionaries, for example to store in a vector database. Each dictionary has the keys `"id"`, `"text"`, `"content_hash"`, `"metadata"` and, if *includeTagged* is `true`, `"tagged_content"`. The `"metadata"` dictionary holds the values of :ref:`ChunkMetadata <ChunkedDocument_ChunkMetadata>` with snake_case keys (`"page_start"`, `"section_path"`, `"token_count"` and so on).
@@ -108,6 +114,8 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
     :arg bool includeTagged: include the :attr:`Chunk.TaggedContent` of each chunk.
 
     :rtype: `List<Dictionary<string, object>>`
+
+      Example: :ref:`ToDicts and ToJson <todicts-and-tojson>`.
 
   .. method:: ToJson(bool includeTagged: true)
 
@@ -117,11 +125,15 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :rtype: `string`
 
+      Example: :ref:`ToDicts and ToJson <todicts-and-tojson>`.
+
   .. method:: ToString()
 
     Returns a short summary, for example `ChunkedDocument(chunks=12, tables=2, figures=1, sections=5)`.
 
     :rtype: `string`
+
+      Example: :ref:`ToString, Count, and Diagnostics <tostring-count-and-diagnostics>`.
 
   .. attribute:: Chunks
 
@@ -129,11 +141,15 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :type: `IReadOnlyList<Chunk>`
 
+      Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
+
   .. attribute:: Count
 
     Number of chunks.
 
     :type: `int`
+
+      Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`, :ref:`ToString, Count, and Diagnostics <tostring-count-and-diagnostics>`.
 
   .. attribute:: Text
 
@@ -141,11 +157,15 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :type: `string`
 
+      Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
+
   .. attribute:: Elements
 
     All layout elements (text blocks, titles, tables, pictures and so on) of the parsed pages, including headers and footers.
 
     :type: `List<ChunkElement>`
+
+      Example: :ref:`Tables, figures, sections, and Hierarchy <tables-figures-sections-and-hierarchy>`.
 
   .. attribute:: Tables
 
@@ -153,11 +173,15 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :type: `List<TableChunk>`
 
+      Example: :ref:`Tables, figures, sections, and Hierarchy <tables-figures-sections-and-hierarchy>`, :ref:`Look up a chunk or table by Get <look-up-a-chunk-or-table-by-get>`.
+
   .. attribute:: Figures
 
     All figures and formulas found in the document.
 
     :type: `List<FigureChunk>`
+
+      Example: :ref:`Tables, figures, sections, and Hierarchy <tables-figures-sections-and-hierarchy>`.
 
   .. attribute:: Sections
 
@@ -165,11 +189,15 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :type: `List<SectionChunk>`
 
+      Example: :ref:`Tables, figures, sections, and Hierarchy <tables-figures-sections-and-hierarchy>`.
+
   .. attribute:: Hierarchy
 
     The section headings as a tree. The root node has level 0 and an empty title; its children are the top-level sections.
 
     :type: `SectionNode`
+
+      Example: :ref:`Tables, figures, sections, and Hierarchy <tables-figures-sections-and-hierarchy>`.
 
   .. attribute:: Params
 
@@ -177,11 +205,15 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :type: `IReadOnlyDictionary<string, object>`
 
+      Example: :ref:`ToString, Count, and Diagnostics <tostring-count-and-diagnostics>`.
+
   .. attribute:: ReassemblyParams
 
     Static. The names of the parameters that :meth:`ChunkedDocument.ReassembleChunks` can change: ``max_tokens``, ``min_tokens``, ``breakpoint_threshold``, ``table_mode``, ``merge_small_chunks`` and ``respect_section_starts``.
 
     :type: `HashSet<string>`
+
+      Example: :ref:`ReassembleChunks with a smaller token budget <reassemblechunks-with-a-smaller-token-budget>`.
 
   .. attribute:: Diagnostics
 
@@ -196,26 +228,7 @@ A *ChunkedDocument* is a read-only list of :ref:`Chunk <ChunkedDocument_Chunk>` 
 
     :type: `Dictionary<string, object>`
 
-
-**Example**
-
-.. code-block:: cs
-
-    MuPDF4LLM.SetLayout(true);
-    Document doc = Document.Open("report.pdf");
-    ChunkedDocument chunks = doc.ToChunks(maxTokens: 300);
-
-    Console.WriteLine(chunks); // ChunkedDocument(chunks=..., tables=..., ...)
-
-    foreach (Chunk chunk in chunks)
-    {
-        var meta = chunk.Metadata;
-        Console.WriteLine($"{chunk.Id} pages {meta.PageStart}-{meta.PageEnd}, {meta.TokenCount} tokens");
-        Console.WriteLine($"  section: {string.Join(" > ", meta.SectionPath)}");
-    }
-
-    File.WriteAllText("chunks.json", chunks.ToJson());
-
+      Example: :ref:`ToString, Count, and Diagnostics <tostring-count-and-diagnostics>`.
 
 ----
 
@@ -235,11 +248,15 @@ One retrieval-ready chunk of text.
 
     :type: `string`
 
+      Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
+
   .. attribute:: Text
 
     The chunk text, in Markdown.
 
     :type: `string`
+
+      Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
 
   .. attribute:: TaggedContent
 
@@ -261,12 +278,15 @@ One retrieval-ready chunk of text.
 
     :type: :ref:`ChunkMetadata <ChunkedDocument_ChunkMetadata>`
 
+      Example: :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
+
   .. attribute:: ContentHash
 
     SHA-256 hash (hex) of the chunk text with whitespace normalized. Use it to detect unchanged chunks when re-indexing a document.
 
     :type: `string`
 
+      Example: :ref:`ToDicts and ToJson <todicts-and-tojson>`.
 
 .. _ChunkedDocument_ChunkMetadata:
 
@@ -360,8 +380,6 @@ Metadata of a :ref:`Chunk <ChunkedDocument_Chunk>`.
     Number of pages in the source document.
 
     :type: `int?`
-
-
 .. _ChunkedDocument_TableChunk:
 
 TableChunk
@@ -448,8 +466,6 @@ A table, as listed in :attr:`ChunkedDocument.Tables`.
     The table content: :attr:`Html` if set, otherwise :attr:`Markdown`.
 
     :type: `string`
-
-
 .. _ChunkedDocument_FigureChunk:
 
 FigureChunk
@@ -536,8 +552,6 @@ A figure or formula, as listed in :attr:`ChunkedDocument.Figures`.
     `true` if :attr:`OcrText` is not empty.
 
     :type: `bool`
-
-
 .. _ChunkedDocument_SectionChunk:
 
 SectionChunk
@@ -612,8 +626,6 @@ A section, as listed in :attr:`ChunkedDocument.Sections`. A section starts at a 
     The text of all elements in the section, without headers and footers.
 
     :type: `string`
-
-
 .. _ChunkedDocument_SectionNode:
 
 SectionNode
@@ -646,8 +658,6 @@ A node of :attr:`ChunkedDocument.Hierarchy`.
     The sub-sections.
 
     :type: `List<SectionNode>`
-
-
 .. _ChunkedDocument_ChunkElement:
 
 ChunkElement
@@ -698,6 +708,5 @@ One layout element (box) of a page, as listed in :attr:`ChunkedDocument.Elements
     `true` if the element is a page header or footer.
 
     :type: `bool`
-
 
 .. include:: ../footer.rst

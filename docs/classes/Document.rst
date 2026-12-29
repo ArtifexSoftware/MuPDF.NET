@@ -45,9 +45,9 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.FullCopyPage`                   PDF only: duplicate a page (also CopyFullPage)
 :meth:`Document.GetLayer`                       PDF only: lists of OCGs in ON, OFF, RBGroups
 :meth:`Document.GetLayers`                      PDF only: list of optional content configurations
-:meth:`Document.GetOc`                          PDF only: get OCG / OCMD xref (also GetOC)
+:meth:`Document.GetOC`                          PDF only: get OCG / OCMD xref
 :meth:`Document.GetOcgs`                        PDF only: info on all optional content groups
-:meth:`Document.GetOcmd`                        PDF only: retrieve definition of an OCMD (also GetOCMD)
+:meth:`Document.GetOcmd`                        PDF only: retrieve definition of an OCMD (`GetOcmdInfo` returns :class:`OCMD`)
 :meth:`Document.GetOutlineXrefs`                Get list of outline xref numbers
 :meth:`Document.GetPageFonts`                   PDF only: list of fonts referenced by a page
 :meth:`Document.GetPageImages`                  PDF only: list of images referenced by a page
@@ -55,7 +55,7 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.GetPageNumbers`                 PDF only: get page numbers having a given label
 :meth:`Document.GetPagePixmap`                  Create a pixmap of a page by page number
 :meth:`Document.GetPageText`                    Extract the text of a page by page number
-:meth:`Document.GetPageXobjects`                PDF only: list of page XObjects (also GetPageXObjects)
+:meth:`Document.GetPageXobjects`                PDF only: list of page XObjects (`GetPageXObjectEntries` returns ``List<Entry>``)
 :meth:`Document.GetSigFlags`                    PDF only: determine signature state
 :meth:`Document.GetToc`                         Extract the table of contents
 :meth:`Document.GetKeyValues`                   PDF only: extract form field names and values
@@ -77,7 +77,7 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.JournalStartOp`                 PDF only: start an “operation” giving it a name
 :meth:`Document.JournalStopOp`                  PDF only: end current operation
 :meth:`Document.JournalUndo`                    PDF only: undo current operation
-:meth:`Document.LayerUIConfigs`                 PDF only: list of optional content intents
+:meth:`Document.LayerUiConfigs`                 PDF only: list of optional content intents (`GetLayerUiConfigItems` returns :class:`LayerConfigUI`)
 :meth:`Document.SetLayout`                      Re-paginate the document (if supported)
 :meth:`Document.SetLanguage`                    Set language       
 :meth:`Document.LoadPage`                       Load a page
@@ -100,6 +100,7 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.LoadOutline`                    Load first outline
 :meth:`Document.ReloadPage`                     PDF only: provide a new copy of a page
 :meth:`Document.Recolor`                        PDF only: recolor pages of document
+:meth:`Document.RecalculateForm`                PDF only: recalculate form fields with /AA/C JavaScript
 :meth:`Document.ForgetPage`                     Remove a page from document page dict
 :meth:`Document.ResolveNames`                   PDF only: Convert destination names into a Dictionary 
 :meth:`Document.RewriteImages`                  PDF only: rewrite / extra compression for images
@@ -110,18 +111,18 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.Scrub`                          PDF only: remove sensitive data
 :meth:`Document.SearchPageFor`                  Search for a string on a page
 :meth:`Document.Select`                         PDF only: select a subset of pages
-:meth:`Document.SetLayerUIConfig`               PDF only: set OCG visibility temporarily
+:meth:`Document.SetLayerUiConfig`               PDF only: set OCG visibility temporarily
 :meth:`Document.SetLayer`                        PDF only: mass changing OCG states
 :meth:`Document.SetMarkInfo`                    PDF only: set the MarkInfo values
 :meth:`Document.SetMetadata`                    PDF only: set the metadata
-:meth:`Document.SetOc`                          PDF only: attach OCG/OCMD (also SetOC)
-:meth:`Document.SetOcmd`                        PDF only: create or update an OCMD (also SetOCMD)
+:meth:`Document.SetOC`                          PDF only: attach OCG/OCMD
+:meth:`Document.SetOcmd`                        PDF only: create or update an OCMD (`SetOcmdInfo` accepts :class:`OCMD`)
 :meth:`Document.SetPageLabels`                  PDF only: add/update page label definitions
 :meth:`Document.SetPageMode`                    PDF only: set the PageMode
 :meth:`Document.SetPageLayout`                  PDF only: set the PageLayout
 :meth:`Document.SetToc`                         PDF only: set the table of contents (TOC)
 :meth:`Document.SetTocItem`                     Update TOC item by index
-:meth:`Document.SetXmlMetaData`                 PDF only: create or update document XML metadata
+:meth:`Document.SetXmlMetadata`                 PDF only: create or update document XML metadata
 :meth:`Document.SubsetFonts`                    PDF only: create font subsets
 :meth:`Document.SwitchLayer`                    PDF only: activate OC configuration
 :meth:`Document.ToChunks`                       Split document into chunks for RAG (layout mode)
@@ -136,11 +137,11 @@ This class represents a document. It can be constructed from a file or from memo
 :meth:`Document.XrefIsFont`                     Check if `xref` is a font object
 :meth:`Document.XrefIsImage`                    Check if `xref` is a image object
 :meth:`Document.XrefIsStream`                   Check if `xref` is a stream object
-:meth:`Document.XrefIsXObject`                  Check if `xref` is a form xobject
+:meth:`Document.XrefIsXobject`                  Check if `xref` is a form xobject
 :meth:`Document.SetKeyXRef`                     PDF only: set the value of a dictionary key
 :meth:`Document.GetXrefStream`                  Get decompressed `xref` stream
 :meth:`Document.GetXrefStreamRaw`               PDF only: raw stream source at `xref`
-:meth:`Document.XrefXmlMetaData`                PDF only: return XML metadata :data:`xref` number
+:attr:`Document.XrefXmlMetadata`                PDF only: return XML metadata :data:`xref` number
 :meth:`Document.UpdateTocItem`                  Update bookmark by letting it point to nowhere
 :meth:`Document.UpdateObject`                   PDF only: Replace object definition of :data:`xref` with the provided string
 :meth:`Document.UpdateStream`                   Replace the stream of an object identified by *xref*, which must be a PDF dictionary
@@ -151,13 +152,14 @@ This class represents a document. It can be constructed from a file or from memo
 :attr:`Document.IsDirty`                        PDF only: has document been changed yet?
 :attr:`Document.IsEncrypted`                    Document (still) encrypted?
 :attr:`Document.IsFastWebaccess`                Is PDF linearized?
-:attr:`Document.IsFormPdf`                      Is this a Form PDF? (also IsFormPDF)
-:attr:`Document.IsPdf`                          Is this a PDF? (also IsPDF)
+:attr:`Document.IsFormPdf`                      Is this a Form PDF?
+:attr:`Document.FormRootFieldCount`             Root AcroForm field count, or -1 if not a PDF
+:attr:`Document.IsPdf`                          Is this a PDF?
 :attr:`Document.IsReflowable`                   Is this a reflowable document?
 :attr:`Document.IsRepaired`                     PDF only: has this PDF been repaired during open?
 :attr:`Document.Language`                       Document language
 :attr:`Document.LastLocation`                   (chapter, pno) of last page
-:attr:`Document.Metadata`                       Metadata (also MetaData)
+:attr:`Document.Metadata`                       Metadata
 :attr:`Document.MarkInfo`                       PDF MarkInfo value
 :attr:`Document.Name`                           Filename of document
 :attr:`Document.NeedsPass`                      Require password to access data?
@@ -240,6 +242,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     .. note:: Raster images with a wrong (but supported) file extension **are no problem**. MuPDF will determine the correct image type when file **content** is actually accessed and will process it without complaint. So ``Document.Open("file.jpg")`` will work even for a PNG image.
 
+    Example: :doc:`Open a PDF and read identity, encryption, and flags </examples/opendocument/index>`.
 
   .. method:: Open()
               Open(string fileName, string fileType: null, Rect rect: null, float width: 0, float height: 0, float fontSize: 11, Archive archive: null)
@@ -265,28 +268,28 @@ This class represents a document. It can be constructed from a file or from memo
 
     :return: A document object. If the document cannot be created, an exception is raised.
 
+              Example: :doc:`Open a PDF and read identity, encryption, and flags </examples/opendocument/index>`.
 
-  .. method:: GetOc(int xref)
-              GetOC(int xref)
+  .. method:: GetOC(int xref)
 
-    Return the cross reference number of an :data:`OCG` or :data:`OCMD` attached to an image or form XObject. ``GetOC`` is the same method.
+    Return the cross reference number of an :data:`OCG` or :data:`OCMD` attached to an image or form XObject.
 
     :arg int xref: the :data:`xref` of an image or form XObject. Valid such cross reference numbers are returned by :meth:`Document.GetPageImages`, resp. :meth:`Document.GetPageXobjects`. For invalid numbers, an exception is raised.
     :rtype: int
     :returns: the cross reference number of an optional contents object or zero if there is none.
 
-  .. method:: SetOc(int xref, int oc)
-              SetOC(int xref, int oc)
+  .. method:: SetOC(int xref, int oc)
 
-    If `xref` represents an image or form XObject, set or remove the cross reference number `oc` of an optional contents object. ``SetOC`` is the same method.
+    If `xref` represents an image or form XObject, set or remove the cross reference number `oc` of an optional contents object.
 
     :arg int xref: the :data:`xref` of an image or form xobject [#f5]_. Valid such cross reference numbers are returned by :meth:`Document.GetPageImages`, resp. :meth:`Document.GetPageXobjects`. For invalid numbers, an exception is raised.
     :arg int oc: the :data:`xref` number of an :data:`OCG` / :data:`OCMD`. If not zero, an invalid reference raises an exception. If zero, any OC reference is removed.
 
-
   .. method:: GetLayers()
 
     Show optional layer configurations. There always is a standard one, which is not included in the response.
+
+    Example: :ref:`Read optional content groups and layer UI <read-optional-content-groups-and-layer-ui>`.
 
   .. method:: AddLayer(string name, string creator: null, OCLayerConfig on: null)
 
@@ -296,23 +299,20 @@ This class represents a document. It can be constructed from a file or from memo
     :arg string creator: (optional) creating software.
     :arg OCLayerConfig on: a sequence of OCG :data:`xref` numbers which should be set to ON when this layer gets activated. All OCGs not listed here will be set to OFF.
 
-
   .. method:: Write()
 
     Writes the document to a bytes array.
 
     :rtype: byte[]
 
-
   .. method:: SwitchLayer(int config, int asDefault: 0)
 
     Switch to a document view as defined by the optional layer's configuration number. This is temporary, except if established as default.
 
-    :arg int number: config number as returned by :meth:`Document.LayerUIConfigs`.
+    :arg int number: config number as returned by :meth:`Document.LayerUiConfigs`.
     :arg int asDefault: make this the default configuration.
 
     Activates the ON / OFF states of OCGs as defined in the identified layer. If *asDefault=1*, then additionally all layers, including the standard one, are merged and the result is written back to the standard layer, and **all optional layers are deleted**.
-
 
   .. method:: AddOcg(string name, int config: -1, bool on: true, string intent: null, string usage: null)
 
@@ -328,6 +328,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     .. note:: Multiple OCGs with identical parameters may be created. This will not cause problems. Garbage option 3 of :meth:`Document.Save` will get rid of any duplicates.
 
+    Example: :ref:`Optional content (hide in a viewer) <attach-an-optional-content-group-so-a-viewer-can-hide-the-annotation>`.
+
   .. method:: ApplyCss(string css, bool append = true)
 
     * New in v3.28.0
@@ -339,12 +341,10 @@ This class represents a document. It can be constructed from a file or from memo
 
     .. note:: This method is primarily intended for use with :ref:`Markdown documents <The_Basics_Markdown_to_PDF>`.
 
-
-
   .. method:: SetOcmd(int xref: 0, List<int> ocgs: null, string policy: null, object ve: null)
-              SetOCMD(OCMD ocmd: null, int xref: 0, int[] ocgs: null, string policy: null, object[] ve: null)
+              SetOcmdInfo(OCMD ocmd: null, int xref: 0, int[] ocgs: null, string policy: null, object[] ve: null)
 
-    Create or update an :data:`OCMD`, **Optional Content Membership Dictionary.** ``SetOCMD`` is the same method; it also accepts an :data:`OCMD` object.
+    Create or update an :data:`OCMD`, **Optional Content Membership Dictionary.** :meth:`Document.SetOcmdInfo` accepts an :class:`OCMD` object.
 
     :arg int xref: :data:`xref` of the OCMD to be updated, or 0 for a new OCMD.
     :arg List<int> ocgs: a sequence of :data:`xref` numbers of existing :data:`OCG` PDF objects.
@@ -352,7 +352,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg object ve: a "visibility expression". This is a list of arbitrarily nested other lists -- see explanation below. Use as an alternative to the combination *ocgs* / *policy* if you need to formulate more complex conditions.
 
     :rtype: int
-    :returns: :data:`xref` of the OCMD. Use as `oc=xref` parameter in supporting objects, and respectively in :meth:`Document.SetOc` or :meth:`Annot.SetOC`.
+    :returns: :data:`xref` of the OCMD. Use as `oc=xref` parameter in supporting objects, and respectively in :meth:`Document.SetOC` or :meth:`Annot.SetOC`.
 
     .. note::
 
@@ -393,14 +393,13 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: `List<int>`
 
   .. method:: GetOcmd(int xref)
-              GetOCMD(int xref)
+              GetOcmdInfo(int xref)
 
-    Retrieve the definition of an :data:`OCMD`. ``GetOCMD`` is the same method and returns an :data:`OCMD` object.
+    Retrieve the definition of an :data:`OCMD`. :meth:`Document.GetOcmdInfo` returns an :class:`OCMD` object.
 
     :arg int xref: the :data:`xref` of the OCMD.
     :rtype: Dictionary<string, object>
-    :returns: a dictionary with the keys *xref*, *ocgs*, *policy* and *ve*. ``GetOCMD`` returns an :data:`OCMD` with the same fields.
-
+    :returns: a dictionary with the keys *xref*, *ocgs*, *policy* and *ve*. :meth:`Document.GetOcmdInfo` returns an :class:`OCMD` with the same fields.
 
   .. method:: GetLayer(int config: -1)
 
@@ -421,13 +420,14 @@ This class represents a document. It can be constructed from a file or from memo
 
     Values `null` will not change the corresponding PDF array.
 
-
   .. method:: GetOcgs()
 
     Details of all optional content groups. This is a dictionary of dictionaries, key is the OCG's :data:`xref`.
 
+    Example: :ref:`Read optional content groups and layer UI <read-optional-content-groups-and-layer-ui>`.
 
-  .. method:: LayerUIConfigs()
+  .. method:: LayerUiConfigs()
+              GetLayerUiConfigItems()
 
     Show the visibility status of optional content that is modifiable by the user interface of supporting PDF viewers.
 
@@ -441,7 +441,9 @@ This class represents a document. It can be constructed from a file or from memo
            - *Text:* text string or name field of the originating OCG
            - *Type:* one of "label" (set by a text string), "checkbox" (set by a single OCG) or "radiobox" (set by a set of connected OCGs)
 
-  .. method:: SetLayerUIConfig(dynamic number, int action: 0)
+              Example: :ref:`Read optional content groups and layer UI <read-optional-content-groups-and-layer-ui>`.
+
+  .. method:: SetLayerUiConfig(dynamic number, int action: 0)
 
     Modify OC visibility status of content groups. This is analog to what supporting PDF viewers would offer.
 
@@ -449,9 +451,10 @@ This class represents a document. It can be constructed from a file or from memo
 
       To make **permanent** changes, use :meth:`Document.SetLayer`.
 
-    :arg int/string number: either the sequence number of the item in list :meth:`Document.LayerUIConfigs` or the "text" of one of these items.
+    :arg int/string number: either the sequence number of the item in list :meth:`Document.LayerUiConfigs` or the "text" of one of these items.
     :arg int action: :ref:`PDF_OC_ON <OptionalContentCodes>` = set on (default), :ref:`PDF_OC_TOGGLE <OptionalContentCodes>` = toggle on/off, :ref:`PDF_OC_OFF <OptionalContentCodes>` = set off.
 
+    Example: :ref:`Optional content (hide in a viewer) <attach-an-optional-content-group-so-a-viewer-can-hide-the-annotation>`.
 
   .. method:: Authenticate(string password)
 
@@ -471,6 +474,8 @@ This class represents a document. It can be constructed from a file or from memo
 
         The document may be protected by an owner, but **not** by a user password. Detect this situation via `doc.Authenticate("") == 2`. This allows opening and reading the document without authentication, but, depending on the :attr:`Document.Permissions` value, other actions may be prohibited. MuPDF.NET (like MuPDF) in this case **ignores those restrictions**. So, -- in contrast to any PDF viewers -- you can for example extract text and add or modify content, even if the respective permission flags :ref:`PDF_PERM_COPY <PermissionCodes>`, :ref:`PDF_PERM_MODIFY <PermissionCodes>`, :ref:`PDF_PERM_ANNOTATE <PermissionCodes>`, etc. are set off! It is your responsibility building a legally compliant application where applicable.
 
+    Example: :doc:`Encrypt / decrypt AES-256 </examples/encrypt/index>`.
+
   .. method:: GetPageNumbers(string label, bool onlyOne: false)
 
      PDF only: Return a list of page numbers that have the specified label -- note that labels may not be unique in a PDF. This implies a sequential search through **all page numbers** to compare their labels.
@@ -482,12 +487,13 @@ This class represents a document. It can be constructed from a file or from memo
      :rtype: list of int
      :returns: list of page numbers that have this label. Empty if none found, no labels defined, etc.
 
-
   .. method:: GetPageLabels()
 
      PDF only: Extract the list of page label definitions. Typically used for modifications before feeding it into :meth:`Document.SetPageLabels`.
 
      :returns: ``List<Dictionary<string, object>>`` with keys ``startpage``, ``prefix``, ``style``, and ``firstpagenum``. The :meth:`Document.SetPageLabels` overload that takes :class:`Label` uses the same fields as :attr:`Label.StartPage`, :attr:`Label.Prefix`, :attr:`Label.Style`, and :attr:`Label.FirstPageNum`.
+
+     Example: :ref:`Read page label rules <read-page-label-rules>`.
 
   .. method:: SetPageLabels(List<Dictionary<string, object>> labels)
               SetPageLabels(List<Label> labels)
@@ -511,7 +517,6 @@ This class represents a document. It can be constructed from a file or from memo
 
      will generate the labels "A-10", "A-11", "A-12", "A-13", "1", "2", "3", ... for pages 6, 7 and so on until end of document. Pages 0 through 5 will have the label "".
 
-
   .. method:: MakeBookmark((int, int) locNumbers)
 
     Return a page pointer in a reflowable document. After re-layouting the document, the result of this method can be used to find the new location of the page.
@@ -523,7 +528,6 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: pointer
     :returns: a long integer in pointer format. To be used for finding the new location of the page after re-layouting the document. Do not touch or re-assign.
 
-
   .. method:: FindBookmark(int bm)
 
     Return the new page location after re-layouting the document.
@@ -532,7 +536,6 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: Location
     :returns: the new Location of the page.
-
 
   .. method:: GetChapterPageCount(int chapter)
 
@@ -543,6 +546,7 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: int
     :returns: number of pages in chapter. Relevant only for document types with chapter support (EPUB currently).
 
+    Example: :ref:`Read PDF structure: chapters, versions, xref length, and catalog <read-pdf-structure-chapters-versions-xref-length-and-catalog>`.
 
   .. method:: NextLocation((int, int) pageId)
 
@@ -552,7 +556,6 @@ This class represents a document. It can be constructed from a file or from memo
 
     :returns: The tuple of the following page, i.e. either *(chapter, pno + 1)* or *(chapter + 1, 0)*, **or** the empty tuple *()* if the argument was the last page. Relevant only for document types with chapter support (EPUB currently).
 
-
   .. method:: PrevLocation((int, int) pageId)
 
     Return the locator of the preceding page.
@@ -560,7 +563,6 @@ This class represents a document. It can be constructed from a file or from memo
     :arg Tuple(int, int) pageId: the current page id. This must be a tuple *(chapter, pno)* identifying an existing page.
 
     :returns: The tuple of the preceding page, i.e. either *(chapter, pno - 1)* or the last page of the preceding chapter, **or** the empty tuple *()* if the argument was the first page. Relevant only for document types with chapter support (EPUB currently).
-
 
   .. method:: GetPageNumberFromLocation(int chapter, int pno)
 
@@ -571,8 +573,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: int
 
-
   .. method:: GetLocationFromPageNumber(int pno)
+
   .. method:: LocationFromPageNumber(int pno)
 
     Convert a 0-based page number to ``(chapter, page)``.
@@ -581,12 +583,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: ``(int chapter, int page)``
 
-
-
-
-
   .. method:: LoadPage(int pageId)
-
 
     Create a :ref:`Page` object for further processing (like rendering, text searching, etc.).
 
@@ -598,6 +595,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: :ref:`Page`
 
+    Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
   .. note::
 
         Documents also support index access:
@@ -619,15 +617,14 @@ This class represents a document. It can be constructed from a file or from memo
 
       .. note:: In a typical use case, a page :ref:`Pixmap` should be taken after annotations / widgets have been added or changed. To force all those changes being reflected in the page structure, this method re-instates a fresh copy while keeping the object hierarchy "document -> page -> annotations/widgets" intact.
 
-
   .. method:: ForgetPage(Page page)
 
     Remove a page from a document page dictionary.
 
     :arg page: page object.
 
-
   .. method:: Recolor(int pageNum, int colorNum)
+
   .. method:: Recolor(int pageNum, string colorSpaceName)
 
     Recolor specific page of PDF with specific color mode.
@@ -636,13 +633,25 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int colorNum: the number of colorspace, which means bytes of pixel. "GRAY" = `1`, "RGB" = `3`, "CMYK" = `4`.
     :arg string colorSpaceName: the name of the colorspace, "GRAY", "RGB", "CMYK".
 
+    Example: :doc:`Convert a page to DeviceCMYK, RGB, or Gray </examples/recolor/index>`.
+
+  .. method:: RecalculateForm()
+
+    PDF only: Recalculate form fields that have ``/AA/C`` JavaScript. Locates widgets of fields in the AcroForm ``/CO`` array, removes existing appearances, runs the calculations, and regenerates widget appearance streams from the calculated values.
+
+    :meth:`FormFields.RecalculateForm` calls this method, so ``fields.RecalculateForm()`` and ``doc.RecalculateForm()`` are the same operation.
+
+    .. code-block:: cs
+
+        doc.RecalculateForm();
+
+    Example: :ref:`Rebuild widget appearances after JavaScript cross-field calculations <rebuild-widget-appearances-after-javascript-cross-field-calculations>`.
 
   .. method:: ExtendTocItems(List<Toc> items)
 
     Add info the TOC list.
 
     :arg List<Toc> items): A list of TOC items.
-
 
   .. method:: ResolveNames()
 
@@ -663,6 +672,7 @@ This class represents a document. It can be constructed from a file or from memo
     All names found in the catalog under keys "/Dests" and "/Names/Dests" are
     included.
 
+    Example: :ref:`Resolve named destinations <resolve-named-destinations>`.
 
   .. method:: RewriteImages(int dpiThreshold: 0, int dpiTarget: 0, bool lossy: true, bool lossless: true, bool bitonal: true, bool color: true, bool gray: true)
 
@@ -676,7 +686,6 @@ This class represents a document. It can be constructed from a file or from memo
 
     * Subsampling method is **FZ_SUBSAMPLE_AVERAGE**.
 
-    
     :arg int dpiThreshold: If `0` (the default) no resampling takes place. Otherwise images with a DPI value larger than this will be resampled to `dpiTarget` (which must be less than `dpiThreshold`).
 
     :arg int dpiTarget: Target DPI value for the resampled images. Ignored if `dpiThreshold` is `0`, otherwise must be less than `dpiThreshold` and positive.
@@ -693,6 +702,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     :arg bool gray: Include grayscale images.
 
+    Example: :doc:`Downsample / recompress images </examples/rewrite/index>`.
 
   .. method:: PageCropBox(int pno)
 
@@ -716,7 +726,6 @@ This class represents a document. It can be constructed from a file or from memo
 
     :returns: :data:`xref` of the page like :attr:`Page.Xref`.
 
-
   .. method:: LoadOutline()
 
     Loads the document outline.
@@ -733,6 +742,8 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int? step: stepping value. Must not be zero.
 
     :returns: ``IEnumerable<Page>`` from ``Pages``, or ``List<Page>`` from ``GetPages``. Example: ``doc.Pages(4, 9, 2)`` yields pages 4, 6, 8.
+
+    Example: :ref:`Walk every page with Pages() and read text by number <walk-every-page-with-pages-and-read-text-by-number>`.
 
   .. index::
      pair: fromPage; Document.ConvertToPdf
@@ -759,6 +770,8 @@ This class represents a document. It can be constructed from a file or from memo
       * XPS: appearance very good. Links work fine, outlines (bookmarks) are lost, but can easily be recovered [#f2]_.
       * EPUB, CBZ, FB2: similar to XPS.
       * SVG: medium. Roughly comparable to `svglib <https://github.com/deeplook/svglib>`_.
+
+    Example: :ref:`Convert an image to PDF with ConvertToPdf <convert-an-image-to-pdf-with-converttopdf>`.
 
   .. method:: GetToc(bool simple: true)
 
@@ -787,6 +800,7 @@ This class represents a document. It can be constructed from a file or from memo
         - collapse: true if sub-items are folded, or omitted. PDF only.
         - nameddest: target name if kind=4. PDF only.
 
+    Example: :ref:`Read the table of contents <read-the-table-of-contents>`.
 
   .. method:: GetKeysXref(int xref)
 
@@ -816,8 +830,10 @@ This class represents a document. It can be constructed from a file or from memo
     * A "bool", resp. "null" always equal either "true", "false", resp. "null".
     * "float" and "int" are represented by their string format -- and are thus not always distinguishable.
     * A "string" is converted to UTF-8 and may therefore deviate from what is stored in the PDF. For example, the PDF key "Author" may have a value of "<FEFF004A006F0072006A00200058002E0020004D0063004B00690065>" in the file, but the method will return `('string', 'Jorj X. McKie')`.
-  
-  .. method:: XrefIsXObject(int xref)
+
+              Example: :ref:`Inspect catalog OutputIntents and xref objects <inspect-catalog-outputintents-and-xref-objects>`.
+
+  .. method:: XrefIsXobject(int xref)
 
     Check if xref is a form xobject.
     :arg int xref: the :data:`xref`.
@@ -859,10 +875,12 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: :ref:`Pixmap`
 
-  .. method:: GetPageXobjects(int pno)
-              GetPageXObjects(int pno)
+    Example: :doc:`Render a page to a PNG pixmap </examples/render/index>`.
 
-    PDF only: Return a list of all XObjects referenced by a page. ``GetPageXObjects`` is the same method and returns ``List<Entry>``.
+  .. method:: GetPageXobjects(int pno)
+              GetPageXObjectEntries(int pno)
+
+    PDF only: Return a list of all XObjects referenced by a page. :meth:`Document.GetPageXObjectEntries` returns ``List<Entry>``.
 
     :arg int pno: page number, 0-based, `-∞ < pno < PageCount`.
 
@@ -874,6 +892,7 @@ This class represents a document. It can be constructed from a file or from memo
       * **invoker** (*int*) the :data:`xref` of the invoking XObject or zero if the page directly invokes it.
       * **bbox** (:ref:`Rect`) the boundary box of the XObject's location on the page **in untransformed coordinates**. To get actual, non-rotated page coordinates, multiply with the page's transformation matrix :attr:`Page.TransformationMatrix`. The bbox is now formatted as :ref:`Rect`.
 
+              Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
 
   .. method:: GetPageImages(int pno, bool full: false)
 
@@ -901,6 +920,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     .. note:: In general, this is not the list of images that are **actually displayed**. This method only parses several PDF objects to collect references to embedded images. It does not analyse the page's :data:`contents`, where all the actual image display commands are defined. To get this information, please use :meth:`Page.GetImageInfo`. Also have a look at the discussion in section :ref:`textpagedict`.
 
+    Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
 
   .. method:: GetPageFonts(int pno, bool full: false)
 
@@ -928,6 +948,8 @@ This class represents a document. It can be constructed from a file or from memo
         * This list has no duplicate entries: the combination of :data:`xref`, *name* and *referencer* is unique.
         * In general, this is a superset of the fonts actually in use by this page. The PDF creator may e.g. have specified some global list, of which each page only makes partial use.
 
+    Example: :ref:`Read each page's boxes, fonts, images, XObjects, and annotation xrefs <read-each-page-s-boxes-fonts-images-xobjects-and-annotation-xrefs>`.
+
   .. method:: GetPageText(int pno, string option: "text", Rect clip: null, int flags: 0, TextPage textPage: null, bool sort: false)
 
     Extracts the text of a page given its page number *pno* (zero-based). Invokes :meth:`Page.GetText`.
@@ -937,6 +959,8 @@ This class represents a document. It can be constructed from a file or from memo
     For other parameter refer to the page method.
 
     :rtype: `string`
+
+    Example: :doc:`Extract page text and search for a string </examples/text/index>`, :ref:`Walk every page with Pages() and read text by number <walk-every-page-with-pages-and-read-text-by-number>`.
 
   .. index::
      pair: ToMarkdown; Document
@@ -949,7 +973,7 @@ This class represents a document. It can be constructed from a file or from memo
 
      The methods :meth:`ToMarkdown`, :meth:`ToJson`, :meth:`ToText` and :meth:`ToChunks` prepare document content for LLM and RAG workflows. Several of them depend on the **layout pipeline**, which must be switched on first with :meth:`MuPDF4LLM.SetLayout` (`true`). Parameters marked *(layout mode)* only take effect when the layout pipeline is active. For RapidOCR, Tesseract, ``useOcr`` / ``forceOcr``, and :meth:`Page.GetTextPageOcr`, see :doc:`/ocr/index`.
 
-  .. method:: ToMarkdown(bool header: true, bool footer: true, List<int> pages: null, bool writeImages: false, bool embedImages: false, string imagePath: "", string imageFormat: "png", string filename: "", bool forceText: true, bool pageChunks: false, bool pageSeparators: false, int dpi: 150, int ocrDpi: 150, float pageWidth: 612, float? pageHeight: null, bool ignoreCode: false, bool showProgress: false, bool useOcr: true, string ocrLanguage: "eng", bool forceOcr: false, OcrPageFunction ocrFunction: null, string tableOutput: "markdown", float? edgeThreshold: null)
+  .. method:: ToMarkdown(bool header: true, bool footer: true, List<int> pages: null, bool writeImages: false, bool embedImages: false, string imagePath: "", string imageFormat: "png", string filename: "", bool forceText: true, bool pageChunks: false, bool pageSeparators: false, int dpi: 150, int ocrDpi: 150, float pageWidth: 612, float? pageHeight: null, bool ignoreCode: false, bool showProgress: false, bool useOcr: true, string ocrLanguage: "eng", bool forceOcr: false, OcrPageFunction ocrFunction: null, string tableOutput: "markdown", float? edgeThreshold: null, string invisibleText: null)
 
     Converts the document to Markdown. Text, headings, lists, tables, code blocks and (optionally) images are rendered as Markdown. Works with and without the layout pipeline.
 
@@ -976,6 +1000,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg OcrPageFunction ocrFunction: *(layout mode)* custom OCR callback with signature `void(Page page, int ocrDpi, string ocrLanguage, bool keepOcrText)`. `null` uses the built-in OCR engine. ``keepOcrText`` is whether to keep text from a previous OCR of the page (`true` skips OCR if OCR spans already exist; `false` replaces them). :meth:`ToMarkdown` always calls the adaptor with `keepOcrText: false`. See :doc:`/ocr/index`.
     :arg string tableOutput: `"markdown"` (default) or `"html"` table rendering. Any other value raises `ArgumentException`.
     :arg float? edgeThreshold: *(layout mode)* optional edge threshold passed to the layout analysis.
+    :arg string invisibleText: how to treat text drawn with fill alpha 0. ``null`` (default) and ``"IGNORE"`` omit it. ``"KEEP"`` includes it. ``"KEEP_UNLESS_VISIBLE_TEXT_EXISTS"`` includes it only when the page has no visible text.
 
     :rtype: `string`
     :returns: the Markdown text, or a JSON string of page chunks when *pageChunks* is `true`.
@@ -985,6 +1010,8 @@ This class represents a document. It can be constructed from a file or from memo
         Document doc = Document.Open("input.pdf");
         string md = doc.ToMarkdown(pages: new List<int> { 0, 1 });
         File.WriteAllText("output.md", md);
+
+    Example: :doc:`Convert a PDF to Markdown </examples/markdown/index>`.
 
   .. method:: ToJson(int imageDpi: 150, string imageFormat: "png", string imagePath: "", List<int> pages: null, int ocrDpi: 150, bool writeImages: false, bool embedImages: false, bool showProgress: false, bool forceText: true, bool useOcr: true, string ocrLanguage: "eng", bool forceOcr: false, OcrPageFunction ocrFunction: null, string tableOutput: "markdown", float? edgeThreshold: null)
 
@@ -1010,6 +1037,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: `string`
     :returns: the document layout as a JSON string.
+
+    Example: :doc:`Convert a PDF to layout JSON </examples/json/index>`.
 
   .. method:: ToText(string filename: "", bool header: true, bool footer: true, List<int> pages: null, bool ignoreCode: false, bool showProgress: false, bool forceText: true, int ocrDpi: 150, bool useOcr: true, string ocrLanguage: "eng", string tableFormat: "grid", bool pageChunks: false, int tableMaxWidth: 100, int tableMinColWidth: 10, bool forceOcr: false, OcrPageFunction ocrFunction: null, float? edgeThreshold: null)
 
@@ -1037,6 +1066,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: `string`
     :returns: the plain text, or a JSON string of page chunks when *pageChunks* is `true`.
+
+    Example: :doc:`Convert a PDF to plain text </examples/totext/index>`.
 
   .. method:: ToChunks(int maxTokens: 400, int minTokens: 120, float breakpointThreshold: 0.5f, bool mergeSmallChunks: true, string tableMode: "preserve", bool respectSectionStarts: true, string headerFooterMode: "exclude", string sentenceSplitter: "default", object tokenizer: null, Dictionary<string, float> weights: null, List<int> pages: null, string tableOutput: "markdown", bool extractImages: false, int dpi: 150, float? edgeThreshold: null, bool forceText: true, bool useOcr: true, bool forceOcr: false, OcrPageFunction ocrFunction: null)
 
@@ -1077,6 +1108,8 @@ This class represents a document. It can be constructed from a file or from memo
         foreach (Chunk chunk in chunks)
             Console.WriteLine($"{chunk.Id}: {chunk.Text}");
 
+    Example: :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`, :ref:`Split into chunks and read Id, Text, and pages <split-into-chunks-and-read-id-text-and-pages>`.
+
   .. method:: GetKeyValues(bool includeXrefs: false)
 
     PDF only: Extracts the form fields of the document and their current values. Push buttons are skipped. Returns an empty dictionary if the document is not a PDF, is closed, or has no form fields.
@@ -1091,6 +1124,8 @@ This class represents a document. It can be constructed from a file or from memo
         * `"terminal"`: `true` if the field has no named child fields.
         * `"xref"`: only if *includeXrefs* is `true`. The field's :data:`xref`, or a `List<int>` if several fields share the same name.
 
+    Example: :doc:`Extract form field names and values </examples/getkeyvalues/index>`.
+
   .. index::
      pair: fontSize; Document.SetLayout
      pair: rect; Document.SetLayout
@@ -1098,7 +1133,7 @@ This class represents a document. It can be constructed from a file or from memo
      pair: height; Document.SetLayout
 
   .. method:: SetLayout(Rect rect: null, float width: 0, float height: 0, int fontSize: 11)
-    
+
     Re-paginate ("reflow") the document based on the given page dimension and fontSize. This only affects some document types like e-books and HTML. Ignored if not supported. Supported documents have *true* in property :attr:`Document.IsReflowable`.
 
     :arg Rect rect: desired page size. Must be finite, not empty and start at point (0, 0).
@@ -1111,7 +1146,6 @@ This class represents a document. It can be constructed from a file or from memo
     Sets the document language.
 
     :arg string language: the language locale you want to set.
-
 
   .. method:: Select(int[] pages)
 
@@ -1127,6 +1161,7 @@ This class represents a document. It can be constructed from a file or from memo
 
         * When dealing with only a few pages, methods :meth:`CopyPage`, :meth:`MovePage`, :meth:`DeletePage` are easier to use. In fact, they are also **much faster** -- by at least one order of magnitude when the document has many pages.
 
+    Example: :doc:`Reorder / delete / select pages </examples/pageops/index>`.
 
   .. method:: SetMetadata(Dictionary<string, string> m)
 
@@ -1135,6 +1170,8 @@ This class represents a document. It can be constructed from a file or from memo
     :arg Dictionary<string, string> m: A dictionary with the same keys as *Metadata* (see below). All keys are optional. A PDF's format and encryption method cannot be set or changed and will be ignored. If any value should not contain data, do not specify its key or set the value to ``null``. If you use an empty dictionary all metadata information will be cleared to the string *"none"*. If you want to selectively change only some values, modify a copy of ``doc.Metadata`` and use it as the argument. Arbitrary unicode values are possible if specified as UTF-8-encoded.
 
     Empty values or "none" are not written, but completely omitted.
+
+    Example: :doc:`Read and update PDF metadata </examples/metadata/index>`.
 
   .. method:: GetMetadata(string key)
 
@@ -1151,14 +1188,16 @@ This class represents a document. It can be constructed from a file or from memo
     PDF only: Get the document XML metadata.
 
     :rtype: string
+
     :returns: XML metadata of the document. Empty string if not present or not a PDF.
 
-  .. method:: SetXmlMetaData(string metadata)
+    Example: :ref:`Read the XMP metadata stream <read-the-xmp-metadata-stream>`.
+
+  .. method:: SetXmlMetadata(string metadata)
 
     PDF only: Sets or updates XML metadata of the document.
 
     :arg string metadata: the new XML metadata. Should be XML syntax, however no checking is done by this method and any string is accepted.
-
 
   .. method:: SetPageLayout(string value)
 
@@ -1166,20 +1205,17 @@ This class represents a document. It can be constructed from a file or from memo
 
     :arg string value: one of the strings "SinglePage", "OneColumn", "TwoColumnLeft", "TwoColumnRight", "TwoPageLeft", "TwoPageRight". Lower case is supported.
 
-
   .. method:: SetPageMode(string value)
 
     PDF only: Set the `/PageMode`.
 
     :arg string value: one of the strings "UseNone", "UseOutlines", "UseThumbs", "FullScreen", "UseOC", "UseAttachments". Lower case is supported.
 
-
   .. method:: SetMarkInfo(Dictionary<string, bool> value)
 
     PDF only: Set the `/MarkInfo` values.
 
     :arg Dictionary<string, bool> value: a dictionary like this one: `{"Marked": false, "UserProperties": false, "Suspects": false}`. This dictionary contains information about the usage of Tagged PDF conventions. For details please see the `PDF specifications <https://opensource.adobe.com/dc-acrobat-sdk-docs/standards/pdfstandards/pdf/PDF32000_2008.pdf>`_.
-
 
   .. method:: SetToc(TocResult toc, int collapse: 1)
               SetToc(IEnumerable<(int level, string title, int page, Dictionary<string, object> link)> toc, int collapse: 1)
@@ -1226,6 +1262,8 @@ This class represents a document. It can be constructed from a file or from memo
         newDoc.InsertPdf(pdf);
         newDoc.SetToc(pdf.GetToc(simple: false));
 
+              Example: :doc:`Build a table of contents and an internal link </examples/outline/index>`.
+
   .. method:: DeleteTocItem(int idx)
 
     PDF only: Remove this TOC item. This is a high-speed method, which **disables** the respective item, but leaves the overall TOC structure intact. Physically, the item still exists in the TOC tree, but is shown grayed-out and will no longer point to any destination.
@@ -1233,7 +1271,6 @@ This class represents a document. It can be constructed from a file or from memo
     This also implies that you can reassign the item to a new destination using :meth:`Document.SetTocItem`, when required.
 
     :arg int idx: the index of the item in list :meth:`Document.GetToc`.
-
 
   .. method:: SetTocItem(int idx, Dictionary<string, object> destDict: null, int? kind: null, int? pno: null, string uri: null, string title: null, Point to: null, string filename: null, float zoom: 0)
 
@@ -1260,23 +1297,25 @@ This class represents a document. It can be constructed from a file or from memo
   .. method:: Bake(bool annots: true, bool widgets: true)
 
     PDF only: Convert annotations and / or widgets to become permanent parts of the pages. The PDF **will be changed** by this method. If `widgets` is `true`, the document will also no longer be a "Form PDF".
-    
+
     All pages will look the same, but will no longer have annotations, respectively fields. The visible parts will be converted to standard text, vector graphics or images as required.
 
     The method may thus be a viable **alternative for PDF-to-PDF conversions** using :meth:`Document.ConvertToPdf`.
 
     Please consider that annotations are complex objects and may consist of more data "underneath" their visual appearance. Examples are "Text" and "FileAttachment" annotations. When "baking in" annotations / widgets with this method, all this underlying information (attached files, comments, associated PopUp annotations, etc.) will be lost irrevocably and be removed on next garbage collection.
 
-    Use this feature for instance for methods :meth:`Document.InsertPdf` (which supports no copying of widgets) or :meth:`Page.ShowPdfPage` (which supports neither annotations nor widgets) when the source pages should look exactly the same in the target.
-
+    Use this feature for instance for :meth:`Page.ShowPdfPage` (which supports neither annotations nor widgets) when the source pages should look exactly the same in the target. :meth:`Document.InsertPdf` can copy widgets when ``widgets`` is `true`.
 
     :arg bool annots: convert annotations.
     :arg bool widgets: convert fields / widgets. After execution, the document will no longer be a "Form PDF".
 
+    Example: :ref:`Bake a circle annotation into page content <bake-a-circle-annotation-into-page-content>`, :ref:`Bake form widgets so the PDF is no longer a form <bake-form-widgets-so-the-pdf-is-no-longer-a-form>`.
 
   .. method:: CanSaveIncrementally()
 
     Check whether the document can be saved incrementally. Use it to choose the right option without encountering exceptions.
+
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
 
   .. method:: Scrub(bool attachedFiles: true, bool cleanPages: true, bool embeddedFiles: true, bool hiddenText: true, bool javascript: true, bool metadata: true, bool redactions: true, int redactImages: 0, bool removeLinks: true, bool resetFields: true, bool resetResponses: true, bool thumbnails: true, bool xmlMetadata: true)
 
@@ -1296,6 +1335,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg bool thumbnails: Remove thumbnail images from pages.
     :arg bool xmlMetadata: Remove XML metadata.
 
+    Example: :ref:`Scrub metadata, embedded files, and links <scrub-metadata-embedded-files-and-links>`.
 
   .. method:: Save(string filename, int garbage: 0, int clean: 0, int deflate: 0, int deflateImages: 0, int deflateFonts: 0, int incremental: 0, int ascii: 0, int expand: 0, int linear: 0, int noNewId: 0, int pretty: 0, int encryption: PDF_ENCRYPT_NONE, int permissions: 4095, string ownerPW: null, string userPW: null, int preserveMetadata: 1, int useObjstms: 0, compressionEffort: 0, raiseOnRepair: false)
 
@@ -1316,7 +1356,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int deflate: Deflate (compress) uncompressed streams. See: :ref:`Compressing Files <CompressingFiles>` for full details on this parameter.
     :arg int deflateImages: Deflate (compress) uncompressed image streams [#f4]_.
     :arg int deflateFonts: Deflate (compress) uncompressed fontFile streams [#f4]_.
- 
+
     :arg int incremental: Only save changes to the PDF. Excludes "garbage" and "linear". Can only be used if *outfile* is a string path equal to :attr:`Document.Name`. Cannot be used for files that are decrypted or repaired and also in some other cases. To be sure, check :meth:`Document.CanSaveIncrementally`. If this is false, saving to a new file is required.
 
     :arg int ascii: convert binary data to ASCII.
@@ -1333,7 +1373,7 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int noNewId: Suppress the update of the file's `/ID` field. If the file happens to have no such field at all, also suppress creation of a new one. Default is `false`, so every save will lead to an updated file identification.
 
     :arg int pretty: Prettify the document source for better readability. PDF objects will be reformatted to look like the default output of :meth:`Document.GetXrefObject`.
-    
+
     :arg int permissions: Set the desired permission levels. See :ref:`PermissionCodes` for possible values. Default is granting all.
 
     :arg int encryption: Set the desired encryption method. See :ref:`EncryptionMethods` for possible values.
@@ -1345,13 +1385,13 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int useObjstms: Compression option that converts eligible PDF object definitions to information that is stored in some other object's :data:`stream` data. Depending on the `deflate` parameter value, the converted object definitions will be compressed -- which can lead to very significant file size reductions. See: :ref:`Compressing Files <CompressingFiles>` for full details on this parameter.
 
     :arg int compressionEffort:
-    
+
       * 0 for default
       * 1 for minimum effort.
       * 100 for maximum effort.
 
       See: :ref:`Compressing Files <CompressingFiles>` for full details on this parameter.
-    
+
     :arg bool raiseOnRepair: If `true` we raise an exception if the save caused a repair. This is useful because repairs can cause changes to be lost.
 
     .. warning:: The method does not check, whether a file of that name already exists, will hence not ask for confirmation, and overwrite the file. It is your responsibility as a programmer to handle this.
@@ -1365,16 +1405,19 @@ This class represents a document. It can be constructed from a file or from memo
 
       1. "Lossy" file size reduction in essence must give up something with respect to images, like (a) remove all images (b) replace images by their grayscale versions (c) reduce image resolutions.
 
+    Example: :ref:`Write a full copy of the open PDF <write-a-full-copy-of-the-open-pdf>`.
+
   .. method:: EzSave(string filename)
 
     PDF only: Saves the document in its **current state** with a set of options that are known to reduce file size without losing any information.
 
     This is a convenience abbreviation for `doc.Save(filename, garbage: 3, deflate: 1, useObjstms: 1)`
 
+    Example: :ref:`Save with the size-reducing EzSave defaults <save-with-the-size-reducing-ezsave-defaults>`.
+
   .. method:: SaveIncremental()
 
     PDF only: saves the document incrementally. This is a convenience abbreviation for `doc.Save(doc.Name, incremental: 1, encryption: PDF_ENCRYPT_KEEP)`.
-
   .. note::
 
       Saving incrementally may be required if the document contains verified signatures which would be invalidated by saving to a new file.
@@ -1387,9 +1430,13 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: byte[]
     :returns: a bytes object containing the complete document.
 
+    Example: :ref:`Write the PDF to a byte array instead of a path <write-the-pdf-to-a-byte-array-instead-of-a-path>`.
+
   .. method:: SearchPageFor(int pno, string text, bool quads: false, Rect clip: null, int flags: (int)(TextFlags.TEXT_DEHYPHENATE | TextFlags.TEXT_PRESERVE_WHITESPACE | TextFlags.TEXT_PRESERVE_LIGATURES | TextFlags.TEXT_MEDIABOX_CLIP)
 
      Search for "text" on page number "pno". Works exactly like the corresponding :meth:`Page.SearchFor`. Any integer `-∞ < pno < PageCount` is acceptable.
+
+     Example: :doc:`Extract page text and search for a string </examples/text/index>`.
 
   .. index::
      pair: append; Document.InsertPdf
@@ -1401,11 +1448,13 @@ This class represents a document. It can be constructed from a file or from memo
      pair: rotate; Document.InsertPdf
      pair: links; Document.InsertPdf
      pair: annots; Document.InsertPdf
+     pair: widgets; Document.InsertPdf
+     pair: joinDuplicates; Document.InsertPdf
      pair: showProgress; Document.InsertPdf
 
-  .. method:: InsertPdf(Document docsrc, int fromPage: -1, int toPage: -1, int startAt: -1, int rotate: -1, bool links: true, bool annots: true, int showProgress: 0, int final: 1, GraftMap gmap: null)
+  .. method:: InsertPdf(Document docsrc, int fromPage: -1, int toPage: -1, int startAt: -1, int rotate: -1, bool links: true, bool annots: true, bool widgets: true, bool joinDuplicates: false, int showProgress: 0, int final: 1, Graftmap gmap: null)
 
-    PDF only: Copy the page range **[fromPage, toPage]** (including both) of PDF document *docsrc* into the current one. Inserts will start with page number *startAt*. Value -1 indicates default values. All pages thus copied will be rotated as specified. Links and annotations can be excluded in the target, see below. All page numbers are 0-based.
+    PDF only: Copy the page range **[fromPage, toPage]** (including both) of PDF document *docsrc* into the current one. Inserts will start with page number *startAt*. Value -1 indicates default values. All pages thus copied will be rotated as specified. Links, annotations and widgets can be excluded in the target, see below. All page numbers are 0-based.
 
     :arg docsrc: An opened PDF *Document* which must not be the current document. However, it may refer to the same underlying file.
     :type docsrc: *Document*
@@ -1419,18 +1468,20 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int rotate: All copied pages will be rotated by the provided value (degrees, integer multiple of 90).
 
     :arg bool links: Choose whether (internal and external) links should be included in the copy. Default is `true`. *Named* links (:data:`LINK_NAMED`) and internal links to outside the copied page range are **always excluded**. 
-    :arg bool annots: Choose whether annotations should be included in the copy. Form **fields can never be copied** -- see below.
+    :arg bool annots: Choose whether annotations should be included in the copy.
+    :arg bool widgets: Choose whether form fields / widgets should be included in the copy. If `true` and at least one of the source pages contains form fields, the target PDF will be turned into a Form PDF (if it is not already one). Source pages are repaired for flat radio-button groups before the copy.
+    :arg bool joinDuplicates: How to handle duplicate root field names in the source pages. Ignored if ``widgets`` is `false`. Default `false` adds a unifying suffix to colliding source root names. `true` turns duplicates into kids of a shared parent, so they behave as instances of the same field.
     :arg int showProgress: Specify an interval size greater zero to see progress messages on the console. After each interval, a message like ``Inserted 30 of 47 pages.`` will be printed.
     :arg int final: Controls whether the list of already copied objects should be **dropped** after this method, default *true*. Set it to 0 except for the last one of multiple insertions from the same source PDF. This saves target file size and speeds up execution considerably.
 
+    Example: :doc:`Merge and split PDF pages </examples/pages/index>`.
   .. note::
 
-     1. This is a page-based method. Document-level information of source documents is therefore ignored. Examples include Optional Content, Embedded Files, `StructureElem`, `AcroForm`, table of contents, page labels, metadata, named destinations (and other named entries) and some more. As a consequence, specifically, **Form Fields (widgets) can never be copied** -- although they seem to appear on pages only. Look at :meth:`Document.Bake` for converting a source document if you need to retain at least widget **appearances.**
+     1. This is a page-based method. Document-level information of source documents is therefore mostly ignored. Examples include Optional Content, Embedded Files, `StructureElem`, table of contents, page labels, metadata, named destinations (and other named entries) and some more. Widgets are copied when ``widgets`` is `true` (the default). :meth:`InsertPdf` no longer empties the source ``/AcroForm/Fields`` when that array is an indirect object, so a later copy from the same source still gets widgets. Look at :meth:`Document.Bake` if you need widget **appearances** without live fields.
 
      2. If `fromPage > toPage`, pages will be **copied in reverse order**. If `0 <= fromPage == toPage`, then one page will be copied.
 
      3. `docsrc` TOC entries **will not be copied**. Recover them with ``newDoc.SetToc(pdf.GetToc(simple: false))``.
-
 
   .. index::
      pair: append; Document.InsertFile
@@ -1450,7 +1501,6 @@ This class represents a document. It can be constructed from a file or from memo
 
     :arg string infile: the input document to insert. May be a filename specification as is valid for creating a :ref:`Document` or a :ref:`Pixmap`.
 
-
   .. index::
      pair: width; Document.NewPage
      pair: height; Document.NewPage
@@ -1466,6 +1516,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: :ref:`Page`
     :returns: the created page object.
+
+    Example: :doc:`Build a table of contents and an internal link </examples/outline/index>`, :ref:`Insert pages that already contain a line of text <insert-pages-that-already-contain-a-line-of-text>`.
 
   .. index::
      pair: fontSize; Document.InsertPage
@@ -1489,11 +1541,17 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: Page
     :returns: the new page.
 
+    Example: :ref:`Insert pages that already contain a line of text <insert-pages-that-already-contain-a-line-of-text>`.
+
   .. method:: DeletePage(int pno: -1)
 
     PDF only: Delete a page given by its 0-based number in `-∞ < pno < PageCount - 1`.
 
     :arg int pno: the page to be deleted. Negative number count backwards from the end of the document (like with indices). Default is the last page.
+
+    Named GoTo destinations that cannot be read (for example invalid UTF-16) are ignored instead of throwing. Only links that clearly target a deleted page are removed.
+
+    Example: :doc:`Reorder / delete / select pages </examples/pageops/index>`.
 
   .. method:: DeletePages(params int[] pages)
               DeletePages(int fromPage, int toPage)
@@ -1522,6 +1580,7 @@ This class represents a document. It can be constructed from a file or from memo
 
       In general, the performance of this method is dependent on the number of remaining pages -- **not** on the number of deleted pages: in the above example, **deleting all pages except** those 20, will need much less time.
 
+    Example: :doc:`Reorder / delete / select pages </examples/pageops/index>`.
 
   .. method:: CopyPage(int pno, int to: -1)
 
@@ -1532,6 +1591,8 @@ This class represents a document. It can be constructed from a file or from memo
     :arg int to: the page number in front of which to copy. The default inserts **after** the last page.
 
     .. note:: Only a new **reference** to the page object will be created -- not a new page object, all copied pages will have identical attribute values, including the :attr:`Page.Xref`. This implies that any changes to one of these copies will appear on all of them.
+
+    Example: :ref:`Copy a page reference (same xref on both pages) <copy-a-page-reference-same-xref-on-both-pages>`.
 
   .. method:: FullCopyPage(int pno, int to: -1)
               CopyFullPage(int pno, int to: -1)
@@ -1548,6 +1609,8 @@ This class represents a document. It can be constructed from a file or from memo
 
         * Any Popup and "IRT" ("in response to") annotations are **not copied** to avoid potentially incorrect situations.
 
+    Example: :ref:`Duplicate a page into a new object <duplicate-a-page-into-a-new-object>`.
+
   .. method:: MovePage(int pno, int to: -1)
 
     PDF only: Move (copy and then delete original) a page within the document.
@@ -1556,6 +1619,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     :arg int to: the page number in front of which to insert the moved page. The default moves **after** the last page.
 
+    Example: :doc:`Reorder / delete / select pages </examples/pageops/index>`.
 
   .. attribute:: NeedAppearances
 
@@ -1564,6 +1628,8 @@ This class represents a document. It can be constructed from a file or from memo
     *false* if this is not a Form PDF, the property is missing, or the flag is off.
 
     :type: bool
+
+    Example: :ref:`Read catalog viewer settings <read-catalog-viewer-settings>`.
 
   .. method:: SetNeedAppearances(bool value)
 
@@ -1576,10 +1642,13 @@ This class represents a document. It can be constructed from a file or from memo
     PDF only: Return whether the document contains signature fields. This is an optional PDF property: if not present (return value -1), no conclusions can be drawn -- the PDF creator may just not have bothered using it.
 
     :rtype: int
+
     :returns:
        * -1: not a Form PDF / no signature fields recorded / no *SigFlags* found.
        * 1: at least one signature field exists.
        * 3:  contains signatures that may be invalidated if the file is saved (written) in a way that alters its previous contents, as opposed to an incremental update.
+
+    Example: :ref:`Read catalog viewer settings <read-catalog-viewer-settings>`.
 
   .. index::
      pair: filename; Document.AddEmbeddedFile
@@ -1601,10 +1670,13 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: int
     :returns: The method now returns the :data:`xref` of the inserted file. In addition, the file object now will be automatically given the PDF keys `/CreationDate` and `/ModDate` based on the current date-time.
 
+              Example: :doc:`Attach a file to a PDF </examples/embedded/index>`.
 
   .. method:: GetEmbfileCount()
 
     PDF only: Return the number of embedded files.
+
+    Example: :ref:`List embedded file names <list-embedded-file-names>`.
 
   .. method:: GetEmbfile(int item)
 
@@ -1614,6 +1686,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: byte[]
 
+    Example: :doc:`Attach a file to a PDF </examples/embedded/index>`.
+
   .. method:: DeleteEmbfile(string item)
 
     PDF only: Remove an entry from `/EmbeddedFiles`. As always, physical deletion of the embedded file content (and file space regain) will occur only when the document is saved to a new file with a suitable garbage option.
@@ -1621,6 +1695,8 @@ This class represents a document. It can be constructed from a file or from memo
     :arg string item: index or name of entry.
 
     .. warning:: When specifying an entry name, this function will only **delete the first item** with that name. Be aware that PDFs not created with MuPDF.NET may contain duplicate names. So you may want to take appropriate precautions.
+
+    Example: :doc:`Attach a file to a PDF </examples/embedded/index>`.
 
   .. method:: GetEmbfileInfo(object item)
 
@@ -1642,11 +1718,15 @@ This class represents a document. It can be constructed from a file or from memo
         * *Collection* -- (*int*) :data:`xref` of the associated PDF portfolio item if any, else zero.
         * *Checksum* -- (*string*) a hashcode of the stored file content as a hexadecimal string. Should be MD5 according to PDF specifications, but be prepared to see other hashing algorithms.
 
+    Example: :doc:`Attach a file to a PDF </examples/embedded/index>`.
+
   .. method:: GetEmbfileNames()
 
     PDF only: Return a list of embedded file names. The sequence of the names equals the physical sequence in the document.
 
     :rtype: list
+
+    Example: :ref:`List embedded file names <list-embedded-file-names>`.
 
   .. index::
      pair: filename; Document.UpdateEmbeddedFile
@@ -1674,6 +1754,8 @@ This class represents a document. It can be constructed from a file or from memo
   .. method:: GetXrefLength()
 
     Get length of xref table.
+
+    Example: :ref:`Read PDF structure: chapters, versions, xref length, and catalog <read-pdf-structure-chapters-versions-xref-length-and-catalog>`.
 
   .. method:: GetNewXref()
 
@@ -1710,10 +1792,13 @@ This class represents a document. It can be constructed from a file or from memo
 
     PDF only: Return the :data:`xref` number of the PDF catalog (or root) object. Use that number with :meth:`Document.GetXrefObject` to see its source. ``GetPdfCatelog`` is the same method.
 
+              Example: :ref:`Read PDF structure: chapters, versions, xref length, and catalog <read-pdf-structure-chapters-versions-xref-length-and-catalog>`.
 
   .. method:: GetPdfTrailer(int compressed: 0, int ascii: 0)
 
     PDF only: Return the trailer source of the PDF,  which is usually located at the PDF file's end. This is :meth:`Document.GetXrefObject` with an *xref* argument of -1.
+
+    Example: :ref:`Read the PDF trailer dictionary <read-the-pdf-trailer-dictionary>`.
 
   .. method:: XrefIsFont(int xref)
 
@@ -1742,6 +1827,7 @@ This class represents a document. It can be constructed from a file or from memo
     :rtype: `bool`
     :returns: `true`if the xref is a stream.
 
+    Example: :ref:`Inspect catalog OutputIntents and xref objects <inspect-catalog-outputintents-and-xref-objects>`.
 
   .. method:: GetXrefStream(int xref)
 
@@ -1846,6 +1932,8 @@ This class represents a document. It can be constructed from a file or from memo
 
     .. note:: There is a functional overlap with ``pix = new Pixmap(doc, xref)``, followed by ``pix.ToBytes()``. Main differences are that :meth:`Document.ExtractImage`, **(1)** does not always deliver PNG image formats, **(2)** is **very** much faster with non-PNG images, **(3)** usually results in much less disk storage for extracted images, **(4)** returns ``null`` in error cases (generates no exception). Look at the following example images within the same PDF.
 
+       A CMYK JPEG that has a soft mask is kept in its original encoding. Earlier versions re-encoded that combination as JPEG-with-alpha.
+
        * `xref` 1186 is a JPEG -- :meth:`Document.ExtractImage` is **many times faster** and produces a **much smaller** output (2.48 MB vs. 0.35 MB)::
 
           Pixmap pix = new Pixmap(doc, 1186);
@@ -1854,6 +1942,7 @@ This class represents a document. It can be constructed from a file or from memo
           Console.WriteLine(png.Length);       // 2599433
           Console.WriteLine(img.Image.Length); // 371177
 
+    Example: :doc:`Extract embedded images to files </examples/extract/index>`.
 
   .. method:: Document.ExtractFont(int xref)
               Document.ExtractFont(int xref, int infoOnly: 0, string named: null)
@@ -1870,7 +1959,6 @@ This class represents a document. It can be constructed from a file or from memo
           * empty ``name``, ``ext``, ``type``, and empty ``content`` -- invalid ``xref`` or ``xref`` is not a (valid) font object.
           * ``ext`` is ``"n/a"`` -- the font is not embedded and thus cannot be extracted. This is the case for e.g. the :ref:`Base-14 fonts <inbuilt_fonts>` and Type 3 fonts.
 
-
     .. warning:: The name is returned unchanged from the PDF. So it may contain characters (such as blanks) which may disqualify it as a filename for your operating system. Take appropriate action.
 
     .. note::
@@ -1879,11 +1967,13 @@ This class represents a document. It can be constructed from a file or from memo
 
             var (name, ext, type, content) = doc.ExtractFont(xref);
 
+    Example: :ref:`Write each embedded font to a file <write-each-embedded-font-to-a-file>`.
 
-  .. method:: XrefXmlMetaData()
+  .. attribute:: XrefXmlMetadata
 
     PDF only: Return the :data:`xref` of the document's XML metadata.
 
+    Example: :ref:`Read the XMP metadata stream <read-the-xmp-metadata-stream>`.
 
   .. method:: HasLinks()
 
@@ -1893,6 +1983,7 @@ This class represents a document. It can be constructed from a file or from memo
 
     :returns: *true* / *false*. As opposed to fields, which are also stored in a central place of a PDF document, the existence of links / annotations can only be detected by parsing each page. These methods are tuned to do this efficiently and will immediately return, if the answer is *true* for a page. For PDFs with many thousand pages however, an answer may take some time [#f6]_ if no link, resp. no annotation is found.
 
+    Example: :ref:`Check whether the PDF has any annotations or links <check-whether-the-pdf-has-any-annotations-or-links>`.
 
   .. method:: SubsetFonts()
 
@@ -1901,11 +1992,10 @@ This class represents a document. It can be constructed from a file or from memo
     Use this method immediately before saving the document.
 
     The greatest benefit can be achieved when creating new PDFs using large fonts like is typical for Asian scripts. When using the :ref:`Story` class or method :meth:`Page.InsertHtmlBox`, multiple fonts may automatically be included -- without the programmer becoming aware of it.
-    
+
     In all these cases, the set of actually used unicodes mostly is very small compared to the number of glyphs available in the used fonts. Using this method can easily reduce the embedded font binaries by two orders of magnitude -- from several megabytes down to a low two-digit kilobyte amount.
 
     Creating font subsets leaves behind a large number of large, now unused PDF objects ("ghosts"). Therefore, make sure to compress and garbage-collect when saving the file. We recommend to use garbage option 3 or 4 and deflate.
-
 
   .. method:: IsEnabledJournal()
 
@@ -1913,20 +2003,25 @@ This class represents a document. It can be constructed from a file or from memo
 
     :rtype: `bool`
 
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
 
   .. method:: JournalEnable()
 
     PDF only: Enable journalling. Use this before you start logging operations.
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`.
+
   .. method:: JournalStartOp(string name)
 
     PDF only: Start journalling an *"operation"* identified by a string "name". Updates will fail for a journal-enabled PDF, if no operation has been started.
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`.
 
   .. method:: JournalStopOp()
 
     PDF only: Stop the current operation. The updates between start and stop of an operation belong to the same unit of work and will be undone / redone together.
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`.
 
   .. method:: JournalPosition()
 
@@ -1934,11 +2029,13 @@ This class represents a document. It can be constructed from a file or from memo
 
     :returns: a Tuple `(int, int)` containing the current operation number and the total number of operations in the journal. If **step** is 0, we are at the top of the journal. If **step** equals **steps**, we are at the bottom. Updating the PDF with anything other than undo or redo will automatically remove all journal entries after the current one and the new update will become the new last entry in the journal. The updates corresponding to the removed journal entries will be permanently lost.
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`, :ref:`Undo, then redo <undo-then-redo>`.
 
   .. method:: JournalOpName(int step)
 
     PDF only: Return the name of operation number *step.*
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`.
 
   .. method:: JournalCanDo()
 
@@ -1946,16 +2043,19 @@ This class represents a document. It can be constructed from a file or from memo
 
     :returns: a Tuple `{"undo": bool, "redo": bool}`. The respective method is available if its value is `true`.
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`, :ref:`Undo, then redo <undo-then-redo>`.
 
   .. method:: JournalUndo()
 
     PDF only: Revert (undo) the current step in the journal. This moves towards the journal's top.
 
+    Example: :ref:`Undo, then redo <undo-then-redo>`.
 
   .. method:: JournalRedo()
 
     PDF only: Re-apply (redo) the current step in the journal. This moves towards the journal's bottom.
 
+    Example: :ref:`Undo, then redo <undo-then-redo>`.
 
   .. method:: JournalSave(string filename)
 
@@ -1963,13 +2063,13 @@ This class represents a document. It can be constructed from a file or from memo
 
     :arg string filename: either a filename as string.
 
+    Example: :ref:`Enable the journal and log an insert <enable-the-journal-and-log-an-insert>`.
 
   .. method:: JournalLoad(string filename)
 
     PDF only: Load journal from a file. Enables journalling for the document. If journalling is already enabled, an exception is raised.
 
     :arg string filename: the filename (string) of the journal.
-
 
   .. method:: SaveSnapshot(string filename)
 
@@ -1985,12 +2085,13 @@ This class represents a document. It can be constructed from a file or from memo
 
     :returns: *true* if the object definition is followed by data wrapped in keyword pair *stream*, *endstream*.
 
-
   .. attribute:: PageCount
 
       Gets the page count of the document.
 
       :rtype: int
+
+      Example: :ref:`Open a PDF and read its page count and kind <open-a-pdf-and-read-its-page-count-and-kind>`.
 
   .. attribute:: Language
 
@@ -1998,11 +2099,15 @@ This class represents a document. It can be constructed from a file or from memo
 
       :rtype: string
 
+      Example: :ref:`Read catalog viewer settings <read-catalog-viewer-settings>`.
+
   .. attribute:: Outline
 
     Contains the first :ref:`Outline` entry of the document (or `null`). Can be used as a starting point to walk through all outline items. Accessing this property for encrypted, not authenticated documents will raise an *AttributeError*.
 
     :type: :ref:`Outline`
+
+    Example: :doc:`Build a table of contents and an internal link </examples/outline/index>`.
 
   .. attribute:: IsClosed
 
@@ -2010,25 +2115,33 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: bool
 
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
+
   .. attribute:: IsDirty
 
     *true* if this is a PDF document and contains unsaved changes, else *false*.
 
     :type: bool
 
-  .. attribute:: IsPdf
-                 IsPDF
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
 
-    *true* if this is a PDF document, else *false*. ``IsPDF`` is the same attribute.
+  .. attribute:: IsPdf
+
+    *true* if this is a PDF document, else *false*.
 
     :type: bool
 
+    Example: :ref:`Open a PDF and read its page count and kind <open-a-pdf-and-read-its-page-count-and-kind>`.
+
   .. attribute:: IsFormPdf
-                 IsFormPDF
 
-    ``IsFormPdf`` is *true* if this is a PDF with form fields, else *false*.
+    *true* if this is a PDF with form fields, else *false*.
 
-    ``IsFormPDF`` is the legacy integer form: *-1* if not a PDF, otherwise the number of root form fields (0 if none).
+  .. attribute:: FormRootFieldCount
+
+    *-1* if not a PDF, otherwise the number of root form fields (0 if none).
+
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
 
   .. attribute:: IsReflowable
 
@@ -2036,11 +2149,15 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: bool
 
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
+
   .. attribute:: IsRepaired
 
     *true* if PDF has been repaired during open (because of major structure issues). Always *false* for non-PDF documents. If true, :meth:`Document.CanSaveIncrementally` will return *false*.
 
     :type: bool
+
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
 
   .. attribute:: IsFastWebaccess
 
@@ -2048,11 +2165,15 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: bool
 
+    Example: :ref:`Read document state flags <read-document-state-flags>`.
+
   .. attribute:: MarkInfo
 
     A `Dictionary<string, bool>` indicating the `/MarkInfo` value. If not specified or not a PDF, the empty dictionary is returned.
 
     :type: Dictionary
+
+    Example: :ref:`Read MarkInfo flags from the catalog <read-markinfo-flags-from-the-catalog>`.
 
   .. attribute:: PageMode
 
@@ -2060,11 +2181,15 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: string
 
+    Example: :ref:`Read catalog viewer settings <read-catalog-viewer-settings>`.
+
   .. attribute:: PageLayout
 
     A string containing the `/PageLayout` value. If not specified, the default "SinglePage" is returned. If not a PDF, `null` is returned.
 
     :type: string
+
+    Example: :ref:`Read catalog viewer settings <read-catalog-viewer-settings>`.
 
   .. attribute:: VersionCount
 
@@ -2072,11 +2197,15 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: int
 
+    Example: :ref:`Read PDF structure: chapters, versions, xref length, and catalog <read-pdf-structure-chapters-versions-xref-length-and-catalog>`.
+
   .. attribute:: NeedsPass
 
     Indicates whether the document is password-protected against access. This indicator remains unchanged -- **even after the document has been authenticated**. Precludes incremental saves if true.
 
     :type: bool
+
+    Example: :ref:`See whether the PDF is encrypted or still needs a password <see-whether-the-pdf-is-encrypted-or-still-needs-a-password>`.
 
   .. attribute:: IsEncrypted
 
@@ -2084,16 +2213,19 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: bool
 
+    Example: :ref:`See whether the PDF is encrypted or still needs a password <see-whether-the-pdf-is-encrypted-or-still-needs-a-password>`.
+
   .. attribute:: Permissions
 
     Contains the permissions to access the document. This is an integer containing bool values in respective bit positions. For example, if *doc.Permissions & PermissionCodes.PDF_PERM_MODIFY > 0*, you may change the document. See :ref:`PermissionCodes` for details.
 
     :type: int
 
-  .. attribute:: Metadata
-                 MetaData
+    Example: :ref:`Read the permission bitmask <read-the-permission-bitmask>`.
 
-    Contains the document's meta data as a dictionary or `null` (if *IsEncrypted=true* and *NeedPass=true*). ``MetaData`` is the same attribute. Keys are *format*, *encryption*, *title*, *author*, *subject*, *keywords*, *creator*, *producer*, *creationDate*, *modDate*, *trapped*. All item values are strings or `null`.
+  .. attribute:: Metadata
+
+    Contains the document's meta data as a dictionary or `null` (if *IsEncrypted=true* and *NeedPass=true*). Keys are *format*, *encryption*, *title*, *author*, *subject*, *keywords*, *creator*, *producer*, *creationDate*, *modDate*, *trapped*. All item values are strings or `null`.
 
     Except *format* and *encryption*, for PDF documents, the key names correspond in an obvious way to the PDF keys */Creator*, */Producer*, */CreationDate*, */ModDate*, */Title*, */Author*, */Subject*, */Trapped* and */Keywords* respectively.
 
@@ -2111,11 +2243,15 @@ This class represents a document. It can be constructed from a file or from memo
 
     :type: Dictionary<string, string>
 
+    Example: :doc:`Read and update PDF metadata </examples/metadata/index>`.
+
   .. attribute:: Name
 
     Contains the *filename* or *filetype* value with which *Document* was created.
 
     :type: string
+
+    Example: :ref:`Open a PDF and read its page count and kind <open-a-pdf-and-read-its-page-count-and-kind>`.
 
   .. Attribute:: PageCount
 
@@ -2128,6 +2264,8 @@ This class represents a document. It can be constructed from a file or from memo
     Contains the number of chapters in the document. Always at least 1. Relevant only for document types with chapter support (EPUB currently). Other documents will return 1.
 
     :type: int
+
+    Example: :ref:`Read PDF structure: chapters, versions, xref length, and catalog <read-pdf-structure-chapters-versions-xref-length-and-catalog>`.
 
   .. Attribute:: LastLocation
 
@@ -2150,14 +2288,16 @@ This class represents a document. It can be constructed from a file or from memo
         foreach (string name in fields.FieldNames())
             Console.WriteLine(name);
 
+    Example: :doc:`List AcroForm fields </examples/listformfields/index>`.
   .. Attribute:: FormFonts
 
     A list of form field font names defined in the */AcroForm* object. `null` if not a PDF.
 
     :type: List<string>
 
-.. NOTE:: For methods that change the structure of a PDF (:meth:`Document.InsertPdf`, :meth:`Document.Select`, :meth:`Document.CopyPage`, :meth:`Document.DeletePage` and others), be aware that objects or properties in your program may have been invalidated or orphaned. Examples are :ref:`Page` objects and their children (links, annotations, widgets), variables holding old page counts, tables of content and the like. Remember to keep such variables up to date or delete orphaned objects.
+    Example: :ref:`List AcroForm font names <list-acroform-font-names>`.
 
+.. NOTE:: For methods that change the structure of a PDF (:meth:`Document.InsertPdf`, :meth:`Document.Select`, :meth:`Document.CopyPage`, :meth:`Document.DeletePage` and others), be aware that objects or properties in your program may have been invalidated or orphaned. Examples are :ref:`Page` objects and their children (links, annotations, widgets), variables holding old page counts, tables of content and the like. Remember to keep such variables up to date or delete orphaned objects.
 
 Output structures
 ------------------

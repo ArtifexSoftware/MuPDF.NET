@@ -53,7 +53,6 @@ Quads can **be obtained** as results of text search methods (:meth:`Page.SearchF
 
       Without parameters, a quad consisting of 4 copies of *Point(0, 0)* is created.
 
-
    .. method:: Transform(Matrix matrix)
 
       Modify the quadrilateral by transforming each of its corners with a matrix.
@@ -67,7 +66,6 @@ Quads can **be obtained** as results of text search methods (:meth:`Page.SearchF
       :arg Point p: the point.
       :arg Matrix m: the matrix.
       :returns: a new quad (no operation if this is the infinite quad).
-
 
    .. attribute:: Rect
 
@@ -133,6 +131,5 @@ Quads can **be obtained** as results of text search methods (:meth:`Page.SearchF
       The maximum length of the left and the right side.
 
       :type: float
-
 
 .. include:: ../footer.rst

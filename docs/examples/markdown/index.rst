@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-32-ToMarkdown
+Convert a PDF to Markdown
 ==============================
 
 Convert a PDF to Markdown with ``Document.ToMarkdown``.
@@ -10,7 +10,7 @@ GitHub: `32-ToMarkdown <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tr
 
 ``bulletin.pdf`` is a one-page North Pier bulletin (500×460): two-column copy and a ruled berth table. ``MuPDF4LLM.SetLayout(false)`` selects the classic extract path (no layout worker). The 20 pt title becomes ``#``, 14 pt section heads become ``##``, and the berth grid becomes a Markdown table. ``useOcr`` is ``false`` because this PDF is already text. The ``.md`` file is UTF-8 without a BOM.
 
-To **extract plain text** with :meth:`Page.GetText`, see :doc:`04-TextExtractSearch </examples/text/index>`. To **search with typos** on this PDF, see :doc:`42-SearchForFuzzy </examples/searchfuzzy/index>`. For a **table as Markdown**, see :doc:`11-Tables </examples/tables/index>`. For **layout JSON** from the same PDF, see :doc:`33-ToJsonLayout </examples/json/index>`. For **layout plain text**, see :doc:`34-ToText </examples/totext/index>`. For **retrieval chunks**, see :doc:`35-ToChunks </examples/chunks/index>`. For **OCR on a scan**, see :doc:`36-Ocr </examples/ocr/index>`. For **one LlamaIndex document per page**, see :doc:`38-LlamaMarkdownReader </examples/llamareader/index>`. To **render Markdown as a PDF**, see :doc:`40-MarkdownToPdf </examples/markdowntopdf/index>`.
+To **extract plain text** with :meth:`Page.GetText`, see :doc:`Extract page text and search for a string </examples/text/index>`. To **search with typos** on this PDF, see :doc:`Approximate text search </examples/searchfuzzy/index>`. For a **table as Markdown**, see :doc:`Detect a table and extract Markdown </examples/detecttable/index>`. For **layout JSON** from the same PDF, see :doc:`Convert a PDF to layout JSON </examples/json/index>`. For **layout plain text**, see :doc:`Convert a PDF to plain text </examples/totext/index>`. For **retrieval chunks**, see :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`. For **OCR on a scan**, see :doc:`OCR an image-only scan </examples/ocrscan/index>`. For **one LlamaIndex document per page**, see :doc:`Load LlamaIndex documents (one per page) </examples/llamareader/index>`. To **render Markdown as a PDF**, see :doc:`Render Markdown as a PDF </examples/markdowntopdf/index>`.
 
 .. code-block:: cs
 
@@ -48,8 +48,17 @@ API: :meth:`Document.Open`, :meth:`MuPDF4LLM.SetLayout` (also :meth:`Utils.SetLa
 
 Markdown written to ``to-markdown.md``:
 
+.. raw:: html
+
+   <details class="example-result">
+   <summary>Show result</summary>
+
 .. literalinclude:: to-markdown.md
    :language: markdown
+
+.. raw:: html
+
+   </details>
 
 
 .. include:: ../../footer.rst

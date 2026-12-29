@@ -1,0 +1,114 @@
+doc.ChapterCount = 1
+doc.ChapterPageCount(0) = 10
+doc.VersionCount = 1
+doc.XrefLength = 71
+doc.PdfCatalog = 1
+doc.PdfTrailer() = <<
+  /Size 71
+  /Info 53 0 R
+  /Root 1 0 R
+  /ID [ <C39515C29F4F4BC393C28762C3B2605A> <D4486B8CCCEA7393000CAA0747E34901> ]
+  /Encrypt <<
+    /Filter /Standard
+    /R 6
+    /V 5
+    /Length 256
+    /P -4
+    /EncryptMetadata true
+    /StmF /StdCF
+    /StrF /StdCF
+    /CF <<
+      /StdCF <<
+        /AuthEvent /DocOpen
+        /CFM /AESV3
+        /Length 32
+      >>
+    >>
+    /O <BFE752C94A6D1D472C34E4DDF72BE160B242D20E290101F4C5C4F08C76650A3A243C3D7A8CD3BC3E14E6D3B741F15E3C>
+    /U <564EC99246112A7ED018458A7F573C3FB8625ADF725914B742A3B23B5B529FA003AFDDD23D91A172F2D963CF8D450F9D>
+    /OE <0B117049104436C9A212FD4FEE86C4B2FD614A053DCA9654C3BB2DF70E4B1C6C>
+    /UE <6DDA8EF0986825AC71A1B6306071EC0620962817B60996F793974CAD2745D09D>
+    /Perms <7B134FFB9D42EED79FF641A34B173800>
+  >>
+>>
+doc.FormFonts = 1 item(s)
+  Helv
+doc.EmbeddedFileCount = 1
+doc.GetEmbeddedFileNames(): notes.txt
+doc.HasAnnots() = True
+doc.HasLinks() = True
+doc.MarkInfo.Count = 3
+doc.MarkInfo["Marked"] = True
+doc.MarkInfo["UserProperties"] = False
+doc.MarkInfo["Suspects"] = False
+doc.GetPageLabels().Count = 3
+  startpage = 0
+  prefix = Cover-
+  firstpagenum = 1
+  style = D
+  startpage = 1
+  prefix = A-
+  firstpagenum = 1
+  style = D
+  startpage = 5
+  prefix = B-
+  firstpagenum = 1
+  style = D
+doc.GetToc().Count = 12
+  level=1 title=Cover page=1
+  level=1 title=Chapter A page=2
+  level=2 title=A.1 Overview page=2
+  level=2 title=A.2 Setup page=3
+  level=2 title=A.3 Details page=4
+  level=2 title=A.4 Notes page=5
+  level=1 title=Chapter B page=6
+  level=2 title=B.1 Examples page=6
+  level=2 title=B.2 Images page=7
+  level=2 title=B.3 Forms page=8
+  level=2 title=B.4 Layers page=9
+  level=2 title=B.5 Appendix page=10
+doc.ResolveNames().Count = 4
+  Cover
+    page = 0
+    to = (72, 770)
+    zoom = 0
+  ChapterA
+    page = 1
+    to = (72, 770)
+    zoom = 0
+  ChapterB
+    page = 5
+    to = (72, 770)
+    zoom = 0
+  Appendix
+    page = 9
+    to = (72, 770)
+    zoom = 0
+doc.GetOcgs().Count = 2
+  xref=3
+    name = Header
+    intent = System.Collections.Generic.List`1[System.String]
+    on = True
+    usage = Artwork
+  xref=4
+    name = Watermark
+    intent = System.Collections.Generic.List`1[System.String]
+    on = True
+    usage = Artwork
+doc.GetLayers().Count = 1
+  number = 0
+  name = Default
+  creator = MuPDF.NET.Examples
+doc.LayerUiConfigs().Count = 2
+  number = 0
+  text = Header
+  depth = 0
+  type = checkbox
+  on = True
+  locked = False
+  number = 1
+  text = Watermark
+  depth = 0
+  type = checkbox
+  on = True
+  locked = False

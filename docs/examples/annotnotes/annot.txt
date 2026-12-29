@@ -1,0 +1,11 @@
+flags=28
+isOpen=True
+hasPopup=True
+popupRect=200,240,360,320
+popupXref=6
+infoTitle=North Pier
+infoContent=Berth 4 is open.
+irtXref=8
+beforeDelete=3
+afterDelete=2
+

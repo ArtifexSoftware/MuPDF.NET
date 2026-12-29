@@ -1,5 +1,6 @@
 .. include:: ../header.rst
 
+.. _ColorSpace:
 .. _Colorspace:
 
 ================
@@ -15,6 +16,7 @@ Represents the color space of a :ref:`Pixmap`.
 .. class:: ColorSpace
 
    .. method:: ColorSpace(int type)
+
    .. method:: ColorSpace(ColorSpace cs)
 
       Constructor
@@ -27,12 +29,13 @@ Represents the color space of a :ref:`Pixmap`.
 
       :type: string
 
+      Example: :ref:`Print colorspace name, channel count, and colorants <print-colorspace-name-channel-count-and-colorants>`.
+
    .. attribute:: N
 
       The number of bytes required to define the color of one pixel.
 
       :type: int
-
 
     **Predefined ColorSpaces**
 
@@ -41,5 +44,7 @@ Represents the color space of a :ref:`Pixmap`.
     * :data:`csRGB`  = *new ColorSpace(Utils.CS_RGB)*
     * :data:`csGRAY` = *new ColorSpace(Utils.CS_GRAY)*
     * :data:`csCMYK` = *new ColorSpace(Utils.CS_CMYK)*
+
+      Example: :ref:`Print colorspace name, channel count, and colorants <print-colorspace-name-channel-count-and-colorants>`.
 
 .. include:: ../footer.rst

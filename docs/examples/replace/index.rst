@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-17-ReplaceImage
+Swap an existing image xref
 ==============================
 
 Replace the first image on a page with :meth:`Page.ReplaceImage`.
@@ -25,6 +25,7 @@ GitHub: `17-ReplaceImage <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/
             DumpImage(page, xref);
 
             // ReplaceImage copies the new image onto the same xref (draw matrix stays).
+            // circle.png is Device RGB; MuPDF 1.28.7 writes /DeviceRGB, not /ICCBased.
             page.ReplaceImage(xref, filename: replacementPath);
 
             Console.WriteLine("---after---");

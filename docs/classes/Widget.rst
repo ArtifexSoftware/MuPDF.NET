@@ -33,7 +33,6 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
          Console.WriteLine($"{field.FieldName} {field.ButtonStates()}");
          // Gender, down: Male, Off; normal: Male, Off
 
-
     .. method:: OnState
 
        Return the value of the "ON" state of check boxes and radio buttons. For check boxes this is always the value "Yes". For radio buttons, this is the value to select / activate the button.
@@ -52,7 +51,6 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
          field.FieldValue = field.OnState();
          Console.WriteLine(field.FieldValue == field.OnState());
          // true
-
 
     .. method:: Update
 
@@ -90,6 +88,8 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
 
        A mandatory string defining the field's name. No checking for duplicates takes place.
 
+       Example: :doc:`List AcroForm widgets on a page </examples/widgets/index>`.
+
     .. attribute:: FieldLabel
 
        An optional string containing an "alternate" field name. Typically used for any notes, help on field usage, etc. Default is the field name.
@@ -97,6 +97,8 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
     .. attribute:: FieldValue
 
        The value of the field.
+
+       Example: :doc:`List AcroForm widgets on a page </examples/widgets/index>`.
 
     .. attribute:: FieldFlags
 
@@ -109,6 +111,8 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
     .. attribute:: FieldTypeString
 
        A string describing (and derived from) the field type.
+
+       Example: :doc:`List AcroForm widgets on a page </examples/widgets/index>`.
 
     .. attribute:: FillColor
 
@@ -165,15 +169,15 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
        Button on-state name for checkbox and radio widgets.
 
     .. attribute:: Script
-       
+
        JavaScript text (unicode) for an action associated with the widget, or ``null``. This is the only script action supported for **button type** widgets.
 
     .. attribute:: ScriptStroke
-       
+
        JavaScript text (unicode) to be performed when the user types a key-stroke into a text field or combo box or modifies the selection in a scrollable list box. This action can check the keystroke for validity and reject or modify it. ``null`` if not present.
 
     .. attribute:: ScriptFormat
-       
+
        JavaScript text (unicode) to be performed before the field is formatted to display its current value. This action can modify the field's value before formatting. ``null`` if not present.
 
     .. attribute:: ScriptChange
@@ -185,13 +189,12 @@ MuPDF no longer treats widgets as a subset of general annotations. Consequently,
        JavaScript text (unicode) to be performed to recalculate the value of this field when that of another field changes. ``null`` if not present.
 
     .. attribute:: ScriptBlur
-       
+
        JavaScript text (unicode) to be performed on losing the focus of this field. ``null`` if not present.
 
     .. attribute:: ScriptFocus
-       
-       JavaScript text (unicode) to be performed on focusing this field. ``null`` if not present.
 
+       JavaScript text (unicode) to be performed on focusing this field. ``null`` if not present.
     .. note::
 
        1. For **adding** or **changing** one of the above scripts,

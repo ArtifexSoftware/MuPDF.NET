@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-23-RotateCrop
+Rotate a page / set CropBox
 ==============================
 
 Rotate a page with :meth:`Page.SetRotation` and crop it with :meth:`Page.SetCropBox`.

@@ -41,6 +41,8 @@ Use :meth:`AiDocumentCollection.AskAsync` to answer a question from retrieved ex
      :rtype: Task<string>
      :returns: the answer text.
 
+     Example: :ref:`Ask, Summarize, and Search <ask-summarize-and-search>`.
+
   .. method:: SummarizeAsync(string filePathOrName, CancellationToken cancellationToken: default, int? pageNumber: null)
 
      Summarize one loaded document. Long documents are summarized in batches, then combined.
@@ -51,6 +53,8 @@ Use :meth:`AiDocumentCollection.AskAsync` to answer a question from retrieved ex
 
      :rtype: Task<string>
      :returns: the summary text.
+
+     Example: :ref:`Ask, Summarize, and Search <ask-summarize-and-search>`.
 
   .. method:: SearchAsync(string query, int? topK: null, string? sourceFileName: null, CancellationToken cancellationToken: default)
 
@@ -64,13 +68,19 @@ Use :meth:`AiDocumentCollection.AskAsync` to answer a question from retrieved ex
      :rtype: Task<IReadOnlyList<SearchResult>>
      :returns: ranked chunks.
 
+     Example: :ref:`Ask, Summarize, and Search <ask-summarize-and-search>`.
+
   .. method:: AddDocumentsAsync(IEnumerable<string> pdfPaths, CancellationToken cancellationToken: default)
 
      Extract, embed, and upsert more PDFs, replacing any previous chunks from the same files.
 
+     Example: :ref:`AddDocumentsAsync — index another PDF <adddocumentsasync-index-another-pdf>`.
+
   .. method:: RemoveDocumentAsync(string filePathOrName, CancellationToken cancellationToken: default)
 
      Remove one source PDF from the collection and the vector index.
+
+     Example: :ref:`RemoveDocumentAsync — drop one source <removedocumentasync-drop-one-source>`.
 
   .. attribute:: ChunkCount
 
@@ -78,11 +88,14 @@ Use :meth:`AiDocumentCollection.AskAsync` to answer a question from retrieved ex
 
      :type: int
 
+     Example: :ref:`Ask, Summarize, and Search <ask-summarize-and-search>`.
+
   .. attribute:: SourceFiles
 
      Source file names that were indexed.
 
      :type: IReadOnlyList<string>
 
+     Example: :ref:`Ask, Summarize, and Search <ask-summarize-and-search>`.
 
 .. include:: ../footer.rst

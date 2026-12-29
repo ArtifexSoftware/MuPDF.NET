@@ -39,6 +39,7 @@ A LlamaIndex-compatible reader. Create one with :meth:`Utils.LlamaMarkdownReader
      :rtype: List<LlamaIndexDocument>
      :returns: one document per page. :attr:`LlamaIndexDocument.Text` is that page's Markdown. :attr:`LlamaIndexDocument.ExtraInfo` includes ``page`` (1-based), ``total_pages``, ``file_path``, and PDF metadata.
 
+     Example: :ref:`Default reader (no parameters) <default-reader-no-parameters>`.
 
 .. class:: LlamaIndexDocument
 
@@ -48,11 +49,14 @@ A LlamaIndex-compatible reader. Create one with :meth:`Utils.LlamaMarkdownReader
 
      :type: string
 
+     Example: :ref:`Default reader (no parameters) <default-reader-no-parameters>`.
+
   .. attribute:: ExtraInfo
 
      Page metadata (``page``, ``total_pages``, ``file_path``, and PDF metadata).
 
      :type: Dictionary<string, object>
 
+     Example: :ref:`extraInfo — merge your own keys <extrainfo-merge-your-own-keys>`.
 
 .. include:: ../footer.rst

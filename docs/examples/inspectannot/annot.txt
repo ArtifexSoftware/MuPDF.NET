@@ -1,0 +1,11 @@
+type=Circle
+rect=72,72,160,160
+bounds=71,71,161,161
+xref=7
+parentPage=0
+rectFallback=True
+strikeRect=70.45,499.1,184.55,526.93
+strikeBounds=70.45,499.1,184.55,526.93
+annots=Circle,StrikeOut
+annotCount=2
+

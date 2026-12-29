@@ -55,6 +55,8 @@ Result of :meth:`Page.FindTables`: the tables detected on a page, plus the setti
 
      :type: List<Table>
 
+     Example: :ref:`FindTables with refine: header rows, section rows, and placements <findtables-with-refine-header-rows-section-rows-and-placements>`.
+
   .. attribute:: Settings
 
      Active settings used during detection.
@@ -66,6 +68,5 @@ Result of :meth:`Page.FindTables`: the tables detected on a page, plus the setti
      Text page used by table detection.
 
      :type: :ref:`TextPage`
-
 
 .. include:: ../footer.rst

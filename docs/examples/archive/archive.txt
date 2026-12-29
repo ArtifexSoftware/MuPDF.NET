@@ -1,0 +1,13 @@
+entryCount=2
+hasNote=True
+hasLogo=True
+hasFolderNote=True
+hasMissing=False
+noteBytes=42
+noteText=MuPDF.NET.Examples embedded file payload.
+logoBytes=59275
+logoSha=e3cf36f0d5c561c189389da207e3d36e2263596258953442d73e11918c220a98
+fmt=tree	path=	entries=logo.png,note.txt
+fmt=dir	path=files	entries=note.txt
+spare=32.6
+scale=1

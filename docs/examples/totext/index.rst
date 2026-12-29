@@ -1,16 +1,16 @@
 .. include:: ../../header.rst
 
 ==============================
-34-ToText
+Convert a PDF to plain text
 ==============================
 
 Convert a PDF to plain text with ``Document.ToText``.
 
 GitHub: `34-ToText <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/main/MuPDF.NET/34-ToText>`_ in `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_.
 
-``bulletin.pdf`` is the same one-page North Pier bulletin as :doc:`32-ToMarkdown </examples/markdown/index>` (500×460). ``MuPDF4LLM.SetLayout(true)`` selects the layout path. ``Document.ToText`` writes ``bulletin.txt`` as UTF-8 without a BOM. Tables use the default ``grid`` format. ``useOcr`` is ``false`` because this PDF is already text. Without a layout worker, the method prints ``LAYOUT_UNAVAILABLE`` and skips text.
+``bulletin.pdf`` is the same one-page North Pier bulletin as :doc:`Convert a PDF to Markdown </examples/markdown/index>` (500×460). ``MuPDF4LLM.SetLayout(true)`` selects the layout path. ``Document.ToText`` writes ``bulletin.txt`` as UTF-8 without a BOM. Tables use the default ``grid`` format. ``useOcr`` is ``false`` because this PDF is already text. Without a layout worker, the method prints ``LAYOUT_UNAVAILABLE`` plus the ``MuPDFNetSetupLayoutPython`` / ``MuPDFNetVerifyLayoutPython`` msbuild commands, then skips text.
 
-To **extract plain text** with :meth:`Page.GetText`, see :doc:`04-TextExtractSearch </examples/text/index>`. To **convert the same PDF to Markdown** with layout off, see :doc:`32-ToMarkdown </examples/markdown/index>`. For **layout JSON**, see :doc:`33-ToJsonLayout </examples/json/index>`. For **retrieval chunks**, see :doc:`35-ToChunks </examples/chunks/index>`.
+To **extract plain text** with :meth:`Page.GetText`, see :doc:`Extract page text and search for a string </examples/text/index>`. To **convert the same PDF to Markdown** with layout off, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`. For **layout JSON**, see :doc:`Convert a PDF to layout JSON </examples/json/index>`. For **retrieval chunks**, see :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`.
 
 .. code-block:: cs
 
@@ -22,13 +22,14 @@ To **extract plain text** with :meth:`Page.GetText`, see :doc:`04-TextExtractSea
         try
         {
             // ToText requires UseLayout=true and a registered layout worker.
+            MuPDF4LLM.SetLayout(true);
             if (!MuPDF4LLM.LayoutAvailable)
             {
                 Console.WriteLine("LAYOUT_UNAVAILABLE");
+                Console.WriteLine("Install: dotnet msbuild -t:MuPDFNetSetupLayoutPython");
+                Console.WriteLine("Check:   dotnet msbuild -t:MuPDFNetVerifyLayoutPython");
                 return;
             }
-
-            MuPDF4LLM.SetLayout(true);
 
             using var doc = Document.Open(inputPath);
             string text = doc.ToText(showProgress: false, useOcr: false) ?? "";
@@ -54,8 +55,17 @@ API: :meth:`Document.Open`, :attr:`MuPDF4LLM.LayoutAvailable` (also :attr:`Utils
 
 Text written to ``bulletin.txt``:
 
+.. raw:: html
+
+   <details class="example-result">
+   <summary>Show result</summary>
+
 .. literalinclude:: bulletin.txt
    :language: text
+
+.. raw:: html
+
+   </details>
 
 
 .. include:: ../../footer.rst

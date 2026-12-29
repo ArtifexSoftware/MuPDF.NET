@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-40-MarkdownToPdf
+Render Markdown as a PDF
 ==============================
 
 Render a Markdown file to PDF with ``Utils.MarkdownToPdf``.
@@ -10,7 +10,7 @@ GitHub: `40-MarkdownToPdf <https://github.com/ArtifexSoftware/MuPDF.NET.Examples
 
 ``north-pier.md`` is a short North Pier notice (heading, paragraph, list, berth table). ``Utils.MarkdownToPdf`` converts Markdown to HTML and lays it out with Story. ``pageRect`` is 500×400 with 36 pt margins so the page is compact for this image (the API default is A4). When ``outputPath`` is set, the PDF is written to disk and the return value is null. The ``.md`` file is UTF-8 without a BOM.
 
-To **convert a PDF to Markdown**, see :doc:`32-ToMarkdown </examples/markdown/index>`. To **lay out HTML with Story**, see :doc:`06-StoryHtmlBox </examples/story/index>`.
+To **convert a PDF to Markdown**, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`. To **lay out HTML with Story**, see :doc:`Lay out HTML into a page rectangle </examples/story/index>`.
 
 .. code-block:: cs
 

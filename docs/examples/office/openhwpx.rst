@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-02-OpenHwpxDocx
+Open DOCX and HWPX
 ==============================
 
 Unlock Office, then open DOCX and HWPX with ``Document.Open``.
@@ -10,7 +10,7 @@ GitHub: `02-OpenHwpxDocx <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/
 
 ``pier-notice.docx`` is a three-page North Pier notice (standing orders, berth schedule, tide note). Restricted mode still loads all three pages. ``pier-notice.hwpx`` is a one-page Hancom HWPX berth notice. Call :meth:`MuPDFOffice.Unlock` first so the Office document handler is registered. Empty / unset ``MUPDF_OFFICE_KEY`` is restricted mode (first 3 pages). The sample never prints the key. ``fontPathAuto`` is ``true``. Page text in the listing is collapsed whitespace so the baseline stays portable. The listing is UTF-8 without a BOM.
 
-To **unlock and inspect font directories**, see :doc:`01-Unlock </examples/office/unlock>`.
+To **unlock and inspect font directories**, see :doc:`Unlock Office document support </examples/office/unlock>`.
 
 .. code-block:: cs
 

@@ -44,20 +44,28 @@ Archives are currently only used by :ref:`Story` objects to specify where to loo
       * a sequence: This is a convenience format to specify any combination of the above.
 
       If provided, `path` must be a string.
-      
+
       * If `content` is either binary data or a file name, this parameter is mandatory and must be the name under which the data can be found.
 
       * Otherwise this parameter is optional. It can be used to simulate a folder name or a mount point, under which this sub-archive's elements can be found. For example this specification `Archive((data, "name"), "path")` means that `data` will be found using the element name `"path/name"`. Similar is true for other sub-archives: to retrieve members of a ZIP sub-archive, their names must be prefixed with `"path/"`. The main purpose of this parameter probably is to differentiate between duplicate names.
 
       .. note:: If duplicate entry names exist in the archive, always the last entry with that name will be found / retrieved. During archive creation, or appending more data to an archive (see :meth:`Archive.Add`) no check for duplicates will be made. Use the `path` parameter to prevent this from happening.
 
+      Example: :ref:`Add bytes, a file, and a folder <add-bytes-a-file-and-a-folder>`.
+
    .. method:: Add(string content, string path)
+
    .. method:: Add(ZipArchive content, string path)
+
    .. method:: Add(TarReader content, string path)
+
    .. method:: Add(FzArchive content, string path)
+
    .. method:: Add(byte[] content, string path)
 
       Append a sub-archive. The meaning of the parameters are exactly the same as explained above. Of course, parameter `content` is not optional here.
+
+      Example: :ref:`Add bytes, a file, and a folder <add-bytes-a-file-and-a-folder>`, :ref:`Use the archive with InsertHtmlBox <use-the-archive-with-inserthtmlbox>`.
 
    .. method:: HasEntry(string name)
 
@@ -67,6 +75,8 @@ Archives are currently only used by :ref:`Story` objects to specify where to loo
 
       :returns: `true` or `false`.
 
+      Example: :ref:`Check a name, then read the bytes <check-a-name-then-read-the-bytes>`.
+
    .. method:: ReadEntry(string name)
 
       Retrieve the data of an entry.
@@ -75,6 +85,8 @@ Archives are currently only used by :ref:`Story` objects to specify where to loo
 
       :returns: The binary data (`bytes`) of the entry. If not found, an exception is raised.
 
+      Example: :ref:`Check a name, then read the bytes <check-a-name-then-read-the-bytes>`.
+
    .. attribute:: EntryList
 
       A list of the archive's sub-archives. Each list item is a dictionary with the following keys:
@@ -82,5 +94,7 @@ Archives are currently only used by :ref:`Story` objects to specify where to loo
       * `entries` -- a list of (top-level) entry names in this sub-archive.
       * `fmt` -- the format of the sub-archive. This is one of the strings "dir" (file folder), "zip" (ZIP archive), "tar" (TAR archive), or "tree" for single binary entries or file content.
       * `path` -- the value of the `path` parameter under which this sub-archive was added.
+
+      Example: :ref:`Walk the sub-archives in EntryList <walk-the-sub-archives-in-entrylist>`.
 
 .. include:: ../footer.rst

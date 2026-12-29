@@ -1,16 +1,16 @@
 .. include:: ../../header.rst
 
 ==============================
-33-ToJsonLayout
+Convert a PDF to layout JSON
 ==============================
 
 Convert a PDF to layout JSON with ``Document.ToJson``.
 
 GitHub: `33-ToJsonLayout <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/tree/main/MuPDF.NET/33-ToJsonLayout>`_ in `MuPDF.NET.Examples <https://github.com/ArtifexSoftware/MuPDF.NET.Examples>`_.
 
-``bulletin.pdf`` is the same one-page North Pier bulletin as :doc:`32-ToMarkdown </examples/markdown/index>` (500×460). ``MuPDF4LLM.SetLayout(true)`` selects the layout path. ``Document.ToJson`` writes ``bulletin.json`` with per-page ``boxes`` (``boxclass``, bbox, text). ``useOcr`` is ``false`` because this PDF is already text. Without a layout worker, the method prints ``LAYOUT_UNAVAILABLE`` and skips JSON.
+``bulletin.pdf`` is the same one-page North Pier bulletin as :doc:`Convert a PDF to Markdown </examples/markdown/index>` (500×460). ``MuPDF4LLM.SetLayout(true)`` selects the layout path. ``Document.ToJson`` writes ``bulletin.json`` with per-page ``boxes`` (``boxclass``, bbox, text). ``useOcr`` is ``false`` because this PDF is already text. Without a layout worker, the method prints ``LAYOUT_UNAVAILABLE`` plus the ``MuPDFNetSetupLayoutPython`` / ``MuPDFNetVerifyLayoutPython`` msbuild commands, then skips JSON.
 
-To **convert the same PDF to Markdown** with layout off, see :doc:`32-ToMarkdown </examples/markdown/index>`. For **layout plain text**, see :doc:`34-ToText </examples/totext/index>`. For **retrieval chunks**, see :doc:`35-ToChunks </examples/chunks/index>`.
+To **convert the same PDF to Markdown** with layout off, see :doc:`Convert a PDF to Markdown </examples/markdown/index>`. For **layout plain text**, see :doc:`Convert a PDF to plain text </examples/totext/index>`. For **retrieval chunks**, see :doc:`Split a PDF into retrieval chunks </examples/chunks/index>`.
 
 .. code-block:: cs
 
@@ -22,13 +22,14 @@ To **convert the same PDF to Markdown** with layout off, see :doc:`32-ToMarkdown
         try
         {
             // ToJson requires UseLayout=true and a registered layout worker.
+            MuPDF4LLM.SetLayout(true);
             if (!MuPDF4LLM.LayoutAvailable)
             {
                 Console.WriteLine("LAYOUT_UNAVAILABLE");
+                Console.WriteLine("Install: dotnet msbuild -t:MuPDFNetSetupLayoutPython");
+                Console.WriteLine("Check:   dotnet msbuild -t:MuPDFNetVerifyLayoutPython");
                 return;
             }
-
-            MuPDF4LLM.SetLayout(true);
 
             using var doc = Document.Open(inputPath);
             string json = doc.ToJson(showProgress: false, useOcr: false) ?? "";
@@ -53,8 +54,17 @@ API: :meth:`Document.Open`, :attr:`MuPDF4LLM.LayoutAvailable` (also :attr:`Utils
 
 Layout boxes written to ``bulletin.json``:
 
+.. raw:: html
+
+   <details class="example-result">
+   <summary>Show result</summary>
+
 .. literalinclude:: layout.txt
    :language: text
+
+.. raw:: html
+
+   </details>
 
 
 .. include:: ../../footer.rst

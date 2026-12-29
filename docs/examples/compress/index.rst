@@ -1,7 +1,7 @@
 .. include:: ../../header.rst
 
 ==============================
-25-CompressSave
+Compress PDF streams on save
 ==============================
 
 Compare a plain :meth:`Document.Save` with a compressed save (``garbage``, ``deflate``, ``useObjstms``).
@@ -10,7 +10,7 @@ GitHub: `25-CompressSave <https://github.com/ArtifexSoftware/MuPDF.NET.Examples/
 
 ``compress-save.pdf`` is a one-page bulletin: header, checklist text, three option cards, a ruled table, vector shapes, and an uncompressed harbor raster, plus 40 duplicate unused objects. A default ``Save`` stays 216,067 bytes. ``garbage: 4`` drops unused/duplicate objects, ``deflate: 1`` Flate-compresses streams, and ``useObjstms: 1`` packs object definitions into those streams — 10,910 bytes (5.0%).
 
-The **page looks the same**. Compression does not change pixels or layout. For downsampling embedded images instead, see :doc:`20-RewriteImages </examples/rewrite/index>`.
+The **page looks the same**. Compression does not change pixels or layout. For downsampling embedded images instead, see :doc:`Downsample / recompress images </examples/rewrite/index>`.
 
 .. code-block:: cs
 
